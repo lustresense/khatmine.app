@@ -1,0 +1,16 @@
+{
+  "name": "khatmine-template-renderer",
+  "version": "1.0.0",
+  "description": "Template renderer untuk Khatmine dengan dukungan Puppeteer",
+  "main": "render.js",
+  "scripts": {
+    "test": "node render.js",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "puppeteer": "^20.0.0"
+  },
+  "keywords": ["template", "renderer", "puppeteer", "khatmine"],
+  "author": "",
+  "license": "MIT"
+}

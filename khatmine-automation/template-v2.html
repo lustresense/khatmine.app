@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khatmine Template v2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Main Canvas */
+        .canvas-container {
+            position: relative;
+            width: 1080px;
+            height: 1350px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Background Layer */
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .bg-layer.blue {
+            background: linear-gradient(135deg, #2A4D87 0%, #1e3a5f 100%);
+        }
+
+        .bg-layer.white {
+            background: linear-gradient(135deg, #EBEBEB 0%, #f5f5f5 100%);
+        }
+
+        /* Decorative Elements Layer */
+        .decorative-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            opacity: 0.15;
+        }
+
+        /* Header Section */
+        .header {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            z-index: 3;
+            text-align: center;
+            padding: 0 30px;
+        }
+
+        .header-brand {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .header.blue .header-brand {
+            color: #FFFFFF;
+        }
+
+        .header.white .header-brand {
+            color: #2A4D87;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .header.blue .header-subtitle {
+            color: #FFFFFF;
+        }
+
+        .header.white .header-subtitle {
+            color: #7C94B8;
+        }
+
+        /* Main Content Area */
+        .content-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            width: 90%;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: 0.5px;
+            word-wrap: break-word;
+            transition: all 0.3s ease;
+        }
+
+        .canvas-container.blue .quote-text {
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .canvas-container.white .quote-text {
+            color: #0A1AFF;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Footer Section */
+        .footer {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            right: 0;
+            z-index: 3;
+            text-align: center;
+            padding: 0 30px;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .footer-subtext {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+
+        .footer.blue .footer-text,
+        .footer.blue .footer-subtext {
+            color: #FFFFFF;
+            opacity: 0.9;
+        }
+
+        .footer.white .footer-text,
+        .footer.white .footer-subtext {
+            color: #2A4D87;
+            opacity: 0.85;
+        }
+
+        /* Accent Line */
+        .accent-line {
+            position: absolute;
+            z-index: 3;
+        }
+
+        .accent-line.header-divider {
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+        }
+
+        .canvas-container.blue .accent-line {
+            background: #7C94B8;
+        }
+
+        .canvas-container.white .accent-line {
+            background: #7C94B8;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .quote-text {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container" id="canvas">
+        <!-- Background -->
+        <div class="bg-layer blue"></div>
+
+        <!-- Decorative Layer -->
+        <div class="decorative-layer"></div>
+
+        <!-- Header -->
+        <div class="header blue">
+            <div class="header-brand">KHATAM</div>
+            <div class="header-subtitle">AL-QUR'AN</div>
+            <div class="accent-line header-divider"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-area">
+            <div class="quote-text" id="quoteText">
+                Al-Quran dan Sunnah adalah panduan hidup
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer blue">
+            <div class="footer-text">Ramadan ends. But Your</div>
+            <div class="footer-subtext">KHATAM</div>
+            <div class="footer-text">doesn't have to.</div>
+        </div>
+    </div>
+
+    <script>
+        const TemplateController = {
+            init() {
+                console.log('Template initialized');
+                this.setTheme('blue');
+            },
+
+            setTheme(theme) {
+                const canvas = document.getElementById('canvas');
+                const header = document.querySelector('.header');
+                const footer = document.querySelector('.footer');
+                const bgLayer = document.querySelector('.bg-layer');
+
+                // Remove old classes
+                canvas.classList.remove('blue', 'white');
+                header.classList.remove('blue', 'white');
+                footer.classList.remove('blue', 'white');
+                bgLayer.classList.remove('blue', 'white');
+
+                // Add new classes
+                const themeClass = theme === 'white' ? 'white' : 'blue';
+                canvas.classList.add(themeClass);
+                header.classList.add(themeClass);
+                footer.classList.add(themeClass);
+                bgLayer.classList.add(themeClass);
+
+                if (themeClass === 'white') {
+                    bgLayer.style.background = 'linear-gradient(135deg, #EBEBEB 0%, #f5f5f5 100%)';
+                } else {
+                    bgLayer.style.background = 'linear-gradient(135deg, #2A4D87 0%, #1e3a5f 100%)';
+                }
+
+                return {
+                    getCurrentTheme: () => themeClass,
+                    getText: () => document.getElementById('quoteText').textContent
+                };
+            },
+
+            setText(text) {
+                document.getElementById('quoteText').textContent = text;
+            },
+
+            getText() {
+                return document.getElementById('quoteText').textContent;
+            },
+
+            getCurrentTheme() {
+                return document.getElementById('canvas').classList.contains('white') ? 'white' : 'blue';
+            }
+        };
+
+        // Auto-initialize
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => TemplateController.init());
+        } else {
+            TemplateController.init();
+        }
+    </script>
+</body>
+</html>

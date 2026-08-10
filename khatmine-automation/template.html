@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khatmine Template</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 1080px;
+            height: 1350px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .svg-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .svg-background.blue-bg {
+            background-image: url('biru.svg');
+        }
+
+        .svg-background.white-bg {
+            background-image: url('putih.svg');
+        }
+
+        .text-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            max-width: 80%;
+            word-wrap: break-word;
+            line-height: 1.6;
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Theme: Blue */
+        .theme-blue .svg-background {
+            background-image: url('biru.svg');
+        }
+
+        .theme-blue .text-overlay {
+            color: #FFFFFF;
+        }
+
+        /* Theme: White */
+        .theme-white .svg-background {
+            background-image: url('putih.svg');
+        }
+
+        .theme-white .text-overlay {
+            color: #0A1AFF;
+        }
+
+        /* Utility classes */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container theme-blue" id="canvas">
+        <div class="svg-background blue-bg"></div>
+        <div class="text-overlay" id="quoteText">{{QUOTE}}</div>
+    </div>
+
+    <script>
+        /**
+         * Khatmine Template Controller
+         * Mengelola switching tema dan placeholder teks
+         */
+        
+        const TemplateController = {
+            THEMES: {
+                BLUE: 'theme-blue',
+                WHITE: 'theme-white'
+            },
+
+            /**
+             * Initialize template
+             */
+            init() {
+                this.canvas = document.getElementById('canvas');
+                this.quoteText = document.getElementById('quoteText');
+                return this;
+            },
+
+            /**
+             * Set tema (blue atau white)
+             * @param {string} theme - 'blue' atau 'white'
+             */
+            setTheme(theme) {
+                const themeClass = theme === 'white' ? this.THEMES.WHITE : this.THEMES.BLUE;
+                this.canvas.className = `canvas-container ${themeClass}`;
+                return this;
+            },
+
+            /**
+             * Set teks/quote di tengah canvas
+             * @param {string} text - Teks yang akan ditampilkan
+             */
+            setText(text) {
+                this.quoteText.textContent = text;
+                return this;
+            },
+
+            /**
+             * Get tema saat ini
+             * @returns {string} 'blue' atau 'white'
+             */
+            getCurrentTheme() {
+                return this.canvas.classList.contains(this.THEMES.WHITE) ? 'white' : 'blue';
+            },
+
+            /**
+             * Get teks saat ini
+             * @returns {string}
+             */
+            getText() {
+                return this.quoteText.textContent;
+            }
+        };
+
+        // Initialize langsung saat DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                TemplateController.init();
+            });
+        } else {
+            // DOM sudah ready (saat script dijalankan)
+            TemplateController.init();
+        }
+    </script>
+</body>
+</html>
