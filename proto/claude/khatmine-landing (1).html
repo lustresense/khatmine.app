@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Khatmine - Khatam Planner. Jadwalkan khatam kamu, mulai dari titik mana pun kamu berdiri sekarang.">
+<title>Khatmine - Khatam Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var dark = false;
+  try { dark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  var th = dark ? 'dark' : 'light', lg = 'id';
+  try {
+    var t = localStorage.getItem('khatmine-theme'); if (t === 'light' || t === 'dark') th = t;
+    var l = localStorage.getItem('khatmine-lang'); if (l === 'en' || l === 'id') lg = l;
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', th);
+  document.documentElement.lang = lg;
+})();
+</script>
+<style>
+/* ───────── Tokens: Cream Meadow (terang) ───────── */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+
+  --font: 'Libre Baskerville', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+
+  --bg-app: #F1F3DC;
+  --bg-panel: #FBFCF1;
+  --bg-soft: #E9EED0;
+  --bg-hover: #E3EACB;
+  --bg-selected: #DCE6C2;
+  --border: #D3DDB8;
+  --border-strong: #B3C497;
+  --text: #1E2B22;
+  --text-2: #3D5043;
+  --text-3: #506453;
+  --accent: #3E7A47;
+  --accent-2: #5E9A5F;
+  --accent-soft: #DDE8C4;
+  --accent-ink: #FFFFFF;
+  --accent-text: #2B6436;
+  --spark: #E8873A;
+  --ink: #1E2B22;
+  --ink-on: #F1F3DC;
+  --frame: #F6F8E7;
+
+  --glass: rgba(251, 252, 241, .66);
+  --glass-2: rgba(247, 250, 234, .72);
+  --glass-3: rgba(226, 236, 200, .62);
+  --glass-line: rgba(30, 43, 34, .12);
+  --glass-hi: rgba(255, 255, 255, .75);
+  --blur: blur(18px) saturate(140%);
+  --blur-lg: blur(26px) saturate(150%);
+  --scrim: rgba(30, 43, 34, .38);
+  --shadow: 0 18px 50px rgba(30, 50, 30, .16);
+  --line: rgba(61, 80, 67, .38);
+  --track: rgba(30, 43, 34, .13);
+
+  --panel-dark: #24402D;
+  --pd-text: #F1F3DC;
+  --pd-t2: #C9D6B3;
+  --pd-accent: #B9D98E;
+  --banner: #1E2B22;
+  --banner-text: #F1F3DC;
+
+  --logo-a: #3E7A47;
+  --logo-b: #F0B429;
+  --pill-logo: #BFDD96;
+
+  --il-base: #4B8A50;
+  --il-base2: #54925A;
+  --il-mid: #8BAE5F;
+  --il-sand: #E2E4C3;
+  --il-sand-in: #D0D3AB;
+  --il-dark: #25331F;
+  --il-cream: #F3F5DF;
+  --il-tea: #7A5230;
+  --il-fig: #E8873A;
+  --il-done: rgba(30, 43, 34, .36);
+
+  --mesh:
+    radial-gradient(1000px 620px at 8% -120px, rgba(86, 128, 78, .55), transparent 66%),
+    radial-gradient(900px 560px at 100% -60px, rgba(139, 174, 95, .55), transparent 62%),
+    radial-gradient(900px 520px at 70% 640px, rgba(139, 174, 95, .20), transparent 60%),
+    radial-gradient(800px 600px at 0% 62%, rgba(172, 196, 128, .28), transparent 62%),
+    radial-gradient(900px 600px at 100% 100%, rgba(120, 160, 100, .25), transparent 60%);
+}
+
+/* ───────── Tokens: Moss Night (gelap, tetap pastel) ───────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-app: #121A15;
+    --bg-panel: #1B261F;
+    --bg-soft: #222F27;
+    --bg-hover: #2B3A31;
+    --bg-selected: #2F4235;
+    --border: #35463B;
+    --border-strong: #4B6154;
+    --text: #EEF2DC;
+    --text-2: #C3CDB4;
+    --text-3: #A9B59D;
+    --accent: #B5D58A;
+    --accent-2: #8FBF7E;
+    --accent-soft: #2E4333;
+    --accent-ink: #14200F;
+    --accent-text: #B5D58A;
+    --spark: #F2A766;
+    --ink: #EEF2DC;
+    --ink-on: #16211A;
+    --frame: #18231C;
+
+    --glass: rgba(27, 38, 31, .62);
+    --glass-2: rgba(34, 47, 39, .58);
+    --glass-3: rgba(47, 66, 53, .50);
+    --glass-line: rgba(238, 242, 220, .10);
+    --glass-hi: rgba(238, 242, 220, .07);
+    --scrim: rgba(6, 10, 8, .62);
+    --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+    --line: rgba(195, 205, 180, .34);
+    --track: rgba(238, 242, 220, .14);
+
+    --panel-dark: #223329;
+    --pd-text: #EEF2DC;
+    --pd-t2: #C3CDB4;
+    --pd-accent: #B9D98E;
+    --banner: #0E1510;
+    --banner-text: #EEF2DC;
+
+    --logo-a: #A9D68B;
+    --logo-b: #F6C945;
+    --pill-logo: #3E7A47;
+
+    --il-base: #2F4A38;
+    --il-base2: #355340;
+    --il-mid: #587B4B;
+    --il-sand: #C9CDA5;
+    --il-sand-in: #B3B88E;
+    --il-dark: #0F1712;
+    --il-cream: #E3E8C8;
+    --il-tea: #6B4A2C;
+    --il-fig: #F2A766;
+    --il-done: rgba(0, 0, 0, .34);
+
+    --mesh:
+      radial-gradient(1000px 620px at 8% -120px, rgba(88, 123, 75, .42), transparent 66%),
+      radial-gradient(900px 560px at 100% -60px, rgba(181, 213, 138, .12), transparent 62%),
+      radial-gradient(900px 520px at 70% 640px, rgba(88, 123, 75, .20), transparent 60%),
+      radial-gradient(800px 600px at 0% 62%, rgba(47, 66, 53, .55), transparent 62%),
+      radial-gradient(900px 600px at 100% 100%, rgba(88, 123, 75, .20), transparent 60%);
+  }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-app: #121A15;
+    --bg-panel: #1B261F;
+    --bg-soft: #222F27;
+    --bg-hover: #2B3A31;
+    --bg-selected: #2F4235;
+    --border: #35463B;
+    --border-strong: #4B6154;
+    --text: #EEF2DC;
+    --text-2: #C3CDB4;
+    --text-3: #A9B59D;
+    --accent: #B5D58A;
+    --accent-2: #8FBF7E;
+    --accent-soft: #2E4333;
+    --accent-ink: #14200F;
+    --accent-text: #B5D58A;
+    --spark: #F2A766;
+    --ink: #EEF2DC;
+    --ink-on: #16211A;
+    --frame: #18231C;
+
+    --glass: rgba(27, 38, 31, .62);
+    --glass-2: rgba(34, 47, 39, .58);
+    --glass-3: rgba(47, 66, 53, .50);
+    --glass-line: rgba(238, 242, 220, .10);
+    --glass-hi: rgba(238, 242, 220, .07);
+    --scrim: rgba(6, 10, 8, .62);
+    --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+    --line: rgba(195, 205, 180, .34);
+    --track: rgba(238, 242, 220, .14);
+
+    --panel-dark: #223329;
+    --pd-text: #EEF2DC;
+    --pd-t2: #C3CDB4;
+    --pd-accent: #B9D98E;
+    --banner: #0E1510;
+    --banner-text: #EEF2DC;
+
+    --logo-a: #A9D68B;
+    --logo-b: #F6C945;
+    --pill-logo: #3E7A47;
+
+    --il-base: #2F4A38;
+    --il-base2: #355340;
+    --il-mid: #587B4B;
+    --il-sand: #C9CDA5;
+    --il-sand-in: #B3B88E;
+    --il-dark: #0F1712;
+    --il-cream: #E3E8C8;
+    --il-tea: #6B4A2C;
+    --il-fig: #F2A766;
+    --il-done: rgba(0, 0, 0, .34);
+
+    --mesh:
+      radial-gradient(1000px 620px at 8% -120px, rgba(88, 123, 75, .42), transparent 66%),
+      radial-gradient(900px 560px at 100% -60px, rgba(181, 213, 138, .12), transparent 62%),
+      radial-gradient(900px 520px at 70% 640px, rgba(88, 123, 75, .20), transparent 60%),
+      radial-gradient(800px 600px at 0% 62%, rgba(47, 66, 53, .55), transparent 62%),
+      radial-gradient(900px 600px at 100% 100%, rgba(88, 123, 75, .20), transparent 60%);
+  }
+
+/* ───────── Base ───────── */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 92px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg-app);
+  background-image: var(--mesh);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, figure, blockquote, ul, ol { margin: 0; }
+h1, h2, h3, p, blockquote, figcaption { overflow-wrap: anywhere; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+.ic { display: block; flex-shrink: 0; }
+::selection { background: var(--accent-soft); color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip {
+  position: absolute; left: 14px; top: -80px; z-index: 100;
+  background: var(--ink); color: var(--ink-on); padding: 10px 16px; border-radius: 10px;
+  font-weight: 700; font-size: 14px; text-decoration: none;
+}
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 10px); }
+
+/* scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+/* ───────── Buttons ───────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 14px; font-weight: 700; line-height: 1.2;
+  padding: 13px 20px; border-radius: 14px;
+  border: 1px solid var(--border-strong); background: var(--glass-2); color: var(--text);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .15s, filter .15s;
+}
+.btn:hover { border-color: var(--accent-2); background: var(--glass-3); }
+.btn:active { transform: translateY(1px); }
+.btn.ink { background: var(--ink); color: var(--ink-on); border-color: var(--ink); }
+.btn.ink:hover { filter: brightness(1.14); background: var(--ink); }
+.btn.lg { padding: 16px 28px; font-size: 15px; }
+
+.ibtn {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--text-2); cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.ibtn:hover { background: var(--glass-3); border-color: var(--accent-2); color: var(--text); }
+
+.seg {
+  display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px;
+  background: var(--glass-2); border: 1px solid var(--glass-line);
+}
+.seg button {
+  min-height: 30px; padding: 6px 12px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--text-2); font-size: 12.5px; font-weight: 700; line-height: 1; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ───────── Nav ───────── */
+.nav-wrap {
+  position: sticky; z-index: 60;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  margin: 10px 22px 0;
+}
+.nav {
+  max-width: 1180px; margin-inline: auto; display: flex; align-items: center; gap: 8px;
+  padding: 8px; border-radius: 18px;
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+.bm, .bm svg { display: block; }
+.brand {
+  --logo-a: var(--pill-logo); --logo-b: var(--pill-logo);
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 8px 11px;
+  border-radius: 12px; background: var(--ink); color: var(--ink-on);
+  font-size: 15px; font-weight: 700; letter-spacing: -.02em; line-height: 1; text-decoration: none; white-space: nowrap;
+}
+.links { display: flex; gap: 6px; margin: 0 0 0 8px; padding: 0; list-style: none; flex: 1; }
+.links a {
+  display: block; padding: 9px 16px; border-radius: 12px; border: 1px solid var(--border-strong);
+  font-size: 13.5px; line-height: 1.2; text-decoration: none; color: var(--text); white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.links a:hover { background: var(--glass-3); border-color: var(--accent-2); }
+.links a[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent-2); color: var(--accent-text); font-weight: 700; }
+.tools { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.menu-btn { display: grid; }
+.nav-box { max-width: 1180px; margin-inline: auto; position: relative; }
+.menu:not([hidden]) { display: block; }
+.menu {
+  display: none; position: absolute; right: 0; top: calc(100% + 8px); width: min(320px, 100%); margin: 0; padding: 8px; border-radius: 18px;
+  background: var(--glass); -webkit-backdrop-filter: var(--blur-lg); backdrop-filter: var(--blur-lg);
+  border: 1px solid var(--glass-line); box-shadow: var(--shadow);
+  animation: drop .24s cubic-bezier(.215, .61, .355, 1) both;
+}
+.menu a {
+  display: block; padding: 15px 16px; border-radius: 12px; text-decoration: none; font-size: 16px; color: var(--text);
+}
+.menu a:hover { background: var(--glass-3); }
+.menu a[aria-current="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; }
+
+/* ───────── Hero ───────── */
+.hero { padding: 14px 22px 0; }
+.frame {
+  max-width: 1180px; margin: 0 auto; padding: 14px; border-radius: 28px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  min-height: 640px; min-height: clamp(600px, 80svh, 780px);
+  background: var(--frame); border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi);
+}
+.hero-left { display: flex; flex-direction: column; padding: 24px 18px 14px 22px; min-width: 0; container-type: inline-size; }
+.hero-sub {
+  margin: auto 0; align-self: flex-end; text-align: right; max-width: 19em;
+  font-size: clamp(17px, 1.6vw, 20px); line-height: 1.65;
+}
+.hero-bottom { display: flex; flex-direction: column; gap: 22px; }
+.wm { margin: 0; font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.wm .w { display: block; white-space: nowrap; color: var(--accent); font-size: clamp(48px, 7.6vw, 92px); font-size: 17.6cqw; }
+.wm .w i { color: var(--spark); font-style: normal; }
+.kp { display: block; margin-top: 16px; font-style: italic; font-weight: 400; font-size: clamp(17px, 1.6vw, 20px); color: var(--text-2); letter-spacing: 0; line-height: 1.3; }
+.cta-row { order: -1; display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.hero-art { position: relative; border-radius: 18px; overflow: hidden; min-height: 0; background: var(--il-base); }
+.hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.il-base { fill: var(--il-base); }
+.il-base2 { fill: var(--il-base2); }
+.il-mid { fill: var(--il-mid); }
+.il-sand { fill: url(#sand); stroke: var(--il-mid); stroke-width: 24; stroke-linejoin: round; }
+.il-s0 { stop-color: var(--il-sand-in); }
+.il-s1 { stop-color: var(--il-sand); }
+.il-dark { fill: var(--il-dark); }
+.il-cream { fill: var(--il-cream); }
+.il-fig { fill: var(--il-fig); }
+.il-done { stroke: var(--il-done); }
+.il-ahead { stroke: var(--il-cream); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes slidein { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .5s cubic-bezier(.215, .61, .355, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+
+/* ───────── Sections ───────── */
+.sec { padding: clamp(60px, 9vw, 112px) 22px 0; }
+h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.12; letter-spacing: -.02em; font-weight: 700; }
+h3 { font-size: clamp(23px, 2.8vw, 32px); line-height: 1.28; letter-spacing: -.01em; font-weight: 400; }
+.lede { margin-top: 14px; max-width: 34em; font-size: clamp(16px, 1.5vw, 19px); color: var(--text-2); }
+
+/* Latar belakang */
+.bg1 {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px);
+  margin-top: clamp(28px, 4vw, 48px); align-items: start;
+}
+.bg1-head { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 100px); }
+.bg1-body > p { margin-bottom: 1.1em; max-width: 34em; color: var(--text-2); }
+.callout {
+  margin: 1.6em 0; padding: 20px 22px; border-radius: 18px;
+  background: var(--glass-2); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+.callout p { color: var(--text); }
+.pull { font-style: italic; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; color: var(--accent-text); max-width: 20em; }
+
+.verse-panel {
+  margin-top: clamp(40px, 6vw, 80px); padding: clamp(26px, 5vw, 60px); border-radius: 28px;
+  background: var(--panel-dark); color: var(--pd-text);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
+}
+.verse-panel h3 { color: var(--pd-text); }
+.vp-copy p { margin-top: 18px; color: var(--pd-t2); max-width: 30em; }
+.vp-quote blockquote::before {
+  content: "\201C"; display: block; font-style: normal; font-size: 84px; line-height: .7; color: var(--pd-accent); margin-bottom: 6px;
+}
+.vp-quote blockquote { font-style: italic; font-size: clamp(20px, 2.3vw, 27px); line-height: 1.5; }
+.vp-quote figcaption { margin-top: 16px; font-size: 14px; color: var(--pd-t2); }
+.vp-quote figcaption::before { content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 10px; }
+.strip { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding-top: 6px; font-size: 14px; font-style: italic; color: var(--pd-t2); }
+.strip .dots { flex: 1; height: 12px; background: radial-gradient(circle, var(--pd-accent) 2.6px, transparent 3.2px) 0 50% / 20px 12px repeat-x; opacity: .85; }
+.strip .e1, .strip .e2 { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.strip .e1 { background: var(--pd-accent); }
+.strip .e2 { background: var(--spark); }
+
+/* Fitur (preview) */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+.card {
+  display: flex; flex-direction: column; gap: 10px; padding: 10px 10px 26px; border-radius: 22px; min-width: 0;
+  background: var(--glass-2); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+.card > h3, .card > p { margin-inline: 12px; }
+.card-art { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 360 / 170; background: var(--il-base); margin-bottom: 8px; }
+.card-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.card h3 { font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -.005em; }
+.card h3 .num { margin-right: 10px; font-style: italic; font-weight: 400; color: var(--accent-text); }
+.card > p { font-size: 15px; line-height: 1.75; color: var(--text-2); }
+
+.prof-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 64px); align-items: stretch; }
+.prof-intro h2 { font-size: clamp(28px, 3.4vw, 42px); }
+.prof-intro .card-art { margin-top: 28px; margin-bottom: 0; border-radius: 20px; }
+.pf-list { list-style: none; padding: 0; margin: 0; display: grid; grid-auto-rows: 1fr; gap: 12px; }
+.pf-list li {
+  display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 18px; min-width: 0;
+  background: var(--glass-2); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+.p-ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; border: 1.5px solid var(--accent-2); color: var(--accent-text); background: var(--bg-panel); }
+.p-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 16px; line-height: 1.5; }
+.p-txt b { font-weight: 700; color: var(--text); }
+.p-txt span { color: var(--text-2); font-size: 14.5px; line-height: 1.6; }
+@media (max-width: 860px) {
+  .bento { grid-template-columns: 1fr; }
+  .card-art { aspect-ratio: 360 / 160; }
+  .prof-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .pf-list li { padding: 14px 16px; gap: 14px; }
+}
+
+/* Cara kerja */
+.path {
+  position: relative; list-style: none; padding: 0; margin: clamp(28px, 4vw, 48px) 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 56px; gap: clamp(16px, 3vw, 40px);
+}
+.path::before { content: ""; position: absolute; left: 28px; right: 28px; top: 28px; border-top: 2px dashed var(--line); }
+.path > li { position: relative; z-index: 1; }
+.step { display: flex; flex-direction: column; gap: 8px; }
+.stone {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; position: relative; z-index: 1;
+  background: var(--bg-panel); border: 2px solid var(--accent-2); color: var(--accent-text);
+  font-size: 22px; font-weight: 700; transition: background .15s;
+}
+.step b { font-size: 20px; line-height: 1.3; }
+.step .d { color: var(--text-2); font-size: 15px; max-width: 20em; }
+.finish { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-panel); border: 2px solid var(--spark); color: var(--spark); }
+
+/* Penutup */
+.closing .wrap { max-width: 780px; text-align: center; }
+.verse blockquote::before { content: "\201C"; display: block; font-style: normal; font-size: 96px; line-height: .6; color: var(--accent-2); margin-bottom: 8px; }
+.verse blockquote { font-style: italic; font-size: clamp(24px, 3.6vw, 40px); line-height: 1.38; letter-spacing: -.01em; }
+.verse figcaption { margin-top: 16px; font-size: 14px; color: var(--text-3); }
+.c-lines { margin-top: clamp(24px, 4vw, 40px); }
+.c-lines p { font-size: clamp(17px, 1.8vw, 21px); line-height: 1.6; margin-bottom: .5em; }
+.finale {
+  margin: clamp(24px, 3vw, 36px) 0; padding: clamp(22px, 3vw, 34px); border-radius: 22px;
+  background: var(--accent-soft); border: 1px solid var(--border-strong);
+  font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; line-height: 1.55;
+}
+
+/* Footer */
+.foot { padding: clamp(64px, 9vw, 112px) 22px 28px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.foot-copy h2 { font-size: clamp(28px, 3.2vw, 38px); }
+.foot-copy p { margin-top: 14px; color: var(--text-2); max-width: 22em; }
+.pcard { padding: 16px; border-radius: 36px; background: var(--bg-panel); border: 1.5px solid var(--text); }
+.banner {
+  position: relative; overflow: hidden; container-type: inline-size; border-radius: 24px;
+  aspect-ratio: 10 / 3.6; background: var(--banner);
+}
+.banner-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.banner-wm {
+  position: absolute; left: 5%; top: 50%; transform: translateY(-54%); white-space: nowrap;
+  font-weight: 700; letter-spacing: -.045em; line-height: 1; color: var(--banner-text);
+  font-size: clamp(42px, 10.8vw, 130px); font-size: 11.8cqw;
+}
+.banner-wm .o { color: var(--spark); }
+.char { position: absolute; bottom: -4%; height: 76%; width: auto; aspect-ratio: 300 / 360; transform: translateX(-50%); }
+.char-f { left: 77%; }
+.char-m { left: 90%; }
+.p-tags { margin-top: 4px; font-size: 15px; color: var(--accent-text); }
+.avatar svg { width: 62%; height: auto; }
+.avatar {
+  position: relative; z-index: 2; width: 104px; height: 104px; margin: -52px 0 0 22px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--bg-panel); border: 1.5px solid var(--text);
+}
+.p-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 14px 14px 8px; }
+.p-name { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.p-handle { font-size: 15px; color: var(--text-3); line-height: 1.4; }
+.p-bio { margin-top: 12px; font-size: 16px; max-width: 24em; }
+.p-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.out {
+  display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 999px; text-decoration: none;
+  font-size: 15px; font-weight: 700; line-height: 1.2; border: 1.5px solid var(--text); color: var(--text); background: transparent;
+  transition: background .15s;
+}
+.out:hover { background: var(--accent-soft); }
+.legal {
+  max-width: 1180px; margin: clamp(28px, 4vw, 44px) auto 0; padding-top: 18px; border-top: 1px solid var(--glass-line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; font-size: 13.5px; color: var(--text-3);
+}
+.legal i { font-style: italic; }
+
+/* ───────── Responsive ───────── */
+@media (max-width: 960px) {
+  .nav-wrap { margin-inline: 14px; }
+  .hero { padding-inline: 14px; }
+  .sec, .foot { padding-inline: 14px; }
+  .frame { grid-template-columns: 1fr; min-height: 0; padding: 10px; border-radius: 24px; }
+  .hero-left { padding: 16px 10px 12px; gap: 22px; }
+  .hero-bottom { display: contents; }
+  .wm-block { order: 1; }
+  .hero-sub { order: 2; margin: 0; align-self: flex-start; text-align: left; }
+  .cta-row { order: 3; }
+  .cta-row .btn { flex: 1 1 180px; }
+  .hero-art { aspect-ratio: 10 / 11; }
+  .bg1 { grid-template-columns: 1fr; }
+  .bg1-head { position: static; }
+  .verse-panel { grid-template-columns: 1fr; border-radius: 24px; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .foot-copy p { max-width: 34em; }
+}
+@media (max-width: 700px) {
+  .path { grid-template-columns: 1fr; gap: 28px; }
+  .path::before { left: 27px; right: auto; top: 28px; bottom: 28px; border-top: 0; border-left: 2px dashed var(--line); }
+  .step { display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; row-gap: 4px; }
+  .stone { grid-row: span 3; margin: 0; }
+  .finish { margin: 0; }
+}
+@media (max-width: 600px) {
+  .card { padding: 10px 10px 20px; }
+  .pcard { padding: 10px; border-radius: 28px; }
+  .banner { border-radius: 20px; aspect-ratio: 4 / 2.3; }
+  .trail { display: none; }
+  .avatar { width: 84px; height: 84px; margin: -42px 0 0 12px; }
+  .p-row { padding: 12px 8px 6px; }
+  .out { flex: 1 1 140px; justify-content: center; }
+  .p-actions { width: 100%; }
+}
+@media (max-width: 420px) {
+  .brand .bt { display: none; }
+  .brand { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Lewati ke konten</a>
+
+<header class="nav-wrap">
+  <div class="nav-box"><nav class="nav" data-i18n-attr="aria-label:nav_label" aria-label="Navigasi utama">
+    <a class="brand" href="#top" aria-label="Khatmine">
+      <span class="bm" data-mark="20"></span><span class="bt">Khatmine</span>
+    </a>
+    <div class="tools">
+      <div class="seg" role="group" data-i18n-attr="aria-label:lang_label" aria-label="Bahasa">
+        <button type="button" data-lang="id" aria-pressed="true" lang="id">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button class="ibtn" id="themeBtn" type="button"></button>
+      <button class="ibtn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"></button>
+    </div>
+  </nav>
+  <div class="menu" id="menu" hidden>
+    <a href="#background" data-nav="background" data-i18n="nav_bg">Latar Belakang</a>
+    <a href="#features" data-nav="features" data-i18n="nav_feat">Fitur Unggulan</a>
+    <a href="#how" data-nav="how" data-i18n="nav_how">Cara Kerja</a>
+    <a href="#contact" data-nav="contact" data-i18n="nav_contact">Get in Touch</a>
+  </div></div>
+</header>
+
+<main id="main">
+
+  <!-- ───────── Hero ───────── -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="frame">
+      <div class="hero-left">
+        <p class="hero-sub rise" style="--i:1" data-i18n="hero_sub">Jadwalkan khatam kamu. Mulai dari titik mana pun kamu berdiri sekarang.</p>
+        <div class="hero-bottom">
+          <div class="wm-block">
+            <h1 id="hero-title" class="wm" aria-label="Khatmine - Khatam Planner">
+              <span class="w rise" style="--i:2" aria-hidden="true">Khatmine<i>.</i></span>
+              <span class="kp rise" style="--i:3" aria-hidden="true" data-i18n="hero_kp">Khatam Planner</span>
+            </h1>
+          </div>
+          <div class="cta-row rise" style="--i:5">
+            <a class="btn ink" href="https://app.khatmine.com" target="_blank" rel="noopener noreferrer"><span data-i18n="cta_start">Mulai sekarang</span><span data-icon="arrow-right" data-size="16"></span></a>
+            <a class="btn" href="#how"><span data-i18n="cta_how">Lihat caranya</span><span data-icon="arrow-down" data-size="16"></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art rise" style="--i:2">
+        <svg viewBox="0 0 520 640" preserveAspectRatio="xMidYMid slice" role="img" data-i18n-attr="aria-label:art_alt" aria-label="Ilustrasi pembaca di tengah jalur menuju bendera khatam">
+          <defs>
+            <pattern id="mow" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+              <rect width="110" height="110" class="il-base"/>
+              <rect width="55" height="110" class="il-base2"/>
+            </pattern>
+            <radialGradient id="sand" cx="50%" cy="48%" r="62%">
+              <stop offset="0" class="il-s0"/><stop offset="1" class="il-s1"/>
+            </radialGradient>
+            <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+              <feColorMatrix in="n" type="saturate" values="0"/>
+            </filter>
+          </defs>
+
+          <rect width="520" height="640" fill="url(#mow)"/>
+          <circle cx="322" cy="376" r="262" class="il-mid"/>
+
+          <!-- bantal / bunker krem -->
+          <path d="M-30 -20 H160 C196 58 150 150 66 168 C14 178 -30 152 -30 152 Z" class="il-sand"/>
+          <path d="M-30 520 C30 470 110 480 130 540 C146 590 100 660 40 668 H-30 Z" class="il-sand"/>
+
+          <!-- jalur: sudah dibaca (gelap) dan yang akan datang (krem) -->
+          <path d="M110 570 C130 520 150 470 205 420" fill="none" class="il-done" stroke-width="9" stroke-linecap="round" stroke-dasharray=".1 24"/>
+          <path d="M205 420 C260 372 330 395 345 330 C360 262 290 240 345 190 C372 165 395 150 408 138" fill="none" class="il-ahead" stroke-width="9" stroke-linecap="round" stroke-dasharray=".1 24"/>
+
+          <!-- cangkir teh -->
+          <g transform="translate(172 296)">
+            <circle cx="3" cy="5" r="21" fill="#000" opacity=".18"/>
+            <circle r="19" class="il-cream"/>
+            <circle r="13.5" style="fill:var(--il-tea)"/>
+            <path d="M17 -6 H25 a6 6 0 0 1 0 12 H17" fill="none" style="stroke:var(--il-cream)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <!-- tasbih -->
+          <g transform="translate(432 486)">
+            <circle cx="3" cy="5" r="27" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="9" stroke-dasharray=".1 10.5" stroke-linecap="round"/>
+            <circle r="27" fill="none" style="stroke:var(--il-cream)" stroke-width="9" stroke-dasharray=".1 10.5" stroke-linecap="round"/>
+            <path d="M0 30 l-3.5 24 h7 z" class="il-fig"/>
+          </g>
+
+          <!-- bendera khatam -->
+          <path d="M408 138 L348 160 L357 166 Z" fill="#000" opacity=".24"/>
+          <ellipse cx="408" cy="138" rx="12" ry="7.5" class="il-dark"/>
+          <line x1="408" y1="138" x2="408" y2="56" style="stroke:var(--il-cream)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M409 56 L448 71 L409 86 Z" class="il-fig"/>
+
+          <!-- pembaca -->
+          <g transform="translate(205 420)">
+            <ellipse cx="24" cy="22" rx="48" ry="27" transform="rotate(-24 24 22)" fill="#000" opacity=".2"/>
+            <ellipse cx="0" cy="4" rx="29" ry="15" transform="rotate(-22)" class="il-fig"/>
+            <path d="M-17 8 L8 26 M17 -1 L26 24" fill="none" style="stroke:var(--il-cream)" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(22 32) rotate(-24)">
+              <rect x="-24" y="-15" width="24" height="30" rx="3" fill="#F6F8E6"/>
+              <rect x="0" y="-15" width="24" height="30" rx="3" fill="#E7EBCB"/>
+              <path d="M-17 -7h11M-17 0h11M-17 7h11M6 -7h11M6 0h11M6 7h11" stroke="#A5B67E" stroke-width="2" stroke-linecap="round"/>
+              <path d="M-1.5 14v13l3-3 3 3V14z" class="il-fig"/>
+            </g>
+            <circle cx="0" cy="-3" r="12.5" class="il-dark"/>
+          </g>
+
+          <rect width="520" height="640" filter="url(#grain)" style="mix-blend-mode:soft-light" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Latar belakang ───────── -->
+  <section class="sec" id="background" aria-labelledby="bg-h">
+    <div class="wrap">
+      <h2 id="bg-h" data-i18n="bg_title">Latar Belakang</h2>
+
+      <div class="bg1">
+        <div class="bg1-head"><h3 data-i18n="bg1_title"></h3></div>
+        <div class="bg1-body">
+          <p data-i18n="bg1_p1"></p>
+          <p data-i18n="bg1_p2"></p>
+          <div class="callout"><p data-i18n="bg1_p3"></p></div>
+          <p class="pull" data-i18n="bg1_pull"></p>
+        </div>
+      </div>
+
+      <article class="verse-panel">
+        <div class="vp-copy">
+          <h3 data-i18n="bg2_title"></h3>
+          <p data-i18n="bg2_p"></p>
+        </div>
+        <figure class="vp-quote">
+          <blockquote><p data-i18n="bg2_quote"></p></blockquote>
+          <figcaption data-i18n="bg2_src"></figcaption>
+        </figure>
+        <div class="strip" aria-hidden="true"><span class="e1"></span><span>Ramadan</span><i class="dots"></i><span>Ramadan</span><span class="e2"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── Fitur (preview) ───────── -->
+  <section class="sec" id="features" aria-labelledby="feat-h">
+    <div class="wrap">
+      <h2 id="feat-h" data-i18n="feat_title"></h2>
+      <p class="lede" data-i18n="feat_desc"></p>
+
+      <div class="bento">
+        <!-- 01 -->
+        <article class="card c1">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice">
+              <rect width="360" height="170" fill="url(#mow)"/>
+              <ellipse cx="190" cy="128" rx="200" ry="110" class="il-mid"/>
+              <path d="M26 144 C70 128 112 104 160 90" fill="none" class="il-done" stroke-width="8" stroke-linecap="round" stroke-dasharray=".1 20"/>
+              <path d="M160 90 C214 74 238 128 288 102 C312 90 326 70 336 46" fill="none" class="il-ahead" stroke-width="8" stroke-linecap="round" stroke-dasharray=".1 20"/>
+              <ellipse cx="166" cy="94" rx="12" ry="4" fill="#000" opacity=".2"/>
+              <path d="M160 90 C160 90 140 76 140 62 C140 51 149 43 160 43 C171 43 180 51 180 62 C180 76 160 90 160 90 Z" class="il-fig"/>
+              <circle cx="160" cy="62" r="7" class="il-cream"/>
+              <g transform="translate(40 128) rotate(-18)">
+                <rect x="-20" y="-13" width="20" height="26" rx="3" fill="#F6F8E6"/><rect x="0" y="-13" width="20" height="26" rx="3" fill="#E7EBCB"/>
+                <path d="M-14 -6h9M-14 0h9M-14 6h9M5 -6h9M5 0h9M5 6h9" stroke="#A5B67E" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <rect width="360" height="170" filter="url(#grain)" style="mix-blend-mode:soft-light" opacity=".5"/>
+            </svg>
+          </div>
+          <h3><span class="num">01</span><span class="tt" data-i18n="f1_title"></span></h3>
+          <p data-i18n="f1_desc"></p>
+        </article>
+
+        <!-- 02 -->
+        <article class="card c2">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice">
+              <rect width="360" height="170" fill="url(#mow)"/>
+              <ellipse cx="180" cy="150" rx="210" ry="110" class="il-mid"/>
+              <ellipse cx="186" cy="94" rx="86" ry="14" fill="#000" opacity=".16" transform="translate(0 66)"/>
+              <rect x="100" y="20" width="160" height="130" rx="16" class="il-cream"/>
+              <path d="M100 36 a16 16 0 0 1 16 -16 h128 a16 16 0 0 1 16 16 v18 h-160 z" class="il-dark"/>
+              <rect x="136" y="12" width="8" height="18" rx="4" class="il-cream"/><rect x="216" y="12" width="8" height="18" rx="4" class="il-cream"/>
+              <circle cx="122" cy="40" r="6" class="il-fig"/>
+              <path d="M242 30 A11 11 0 1 0 248 48 A8.5 8.5 0 1 1 242 30 Z" class="il-cream"/>
+              <g style="fill:var(--il-mid)">
+                <circle cx="124" cy="78" r="5"/><circle cx="152" cy="78" r="5"/><circle cx="180" cy="78" r="5"/><circle cx="208" cy="78" r="5"/><circle cx="236" cy="78" r="5"/>
+                <circle cx="124" cy="102" r="5"/><circle cx="152" cy="102" r="5"/><circle cx="180" cy="102" r="5"/><circle cx="236" cy="102" r="5"/>
+                <circle cx="124" cy="126" r="5"/><circle cx="152" cy="126" r="5"/><circle cx="180" cy="126" r="5"/><circle cx="208" cy="126" r="5"/><circle cx="236" cy="126" r="5"/>
+              </g>
+              <circle cx="208" cy="102" r="12" class="il-fig"/>
+              <line x1="208" y1="102" x2="208" y2="86" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M208.5 86 L220 91 L208.5 96 Z" fill="#fff"/>
+              <rect width="360" height="170" filter="url(#grain)" style="mix-blend-mode:soft-light" opacity=".5"/>
+            </svg>
+          </div>
+          <h3><span class="num">02</span><span class="tt" data-i18n="f2_title"></span></h3>
+          <p data-i18n="f2_desc"></p>
+        </article>
+
+        <!-- 03 -->
+        <article class="card c4">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice">
+              <rect width="360" height="170" fill="url(#mow)"/>
+              <ellipse cx="180" cy="170" rx="240" ry="130" class="il-mid"/>
+              <g>
+                <rect x="70" y="18" width="220" height="30" rx="10" class="il-cream"/>
+                <rect x="70" y="56" width="220" height="30" rx="10" class="il-cream"/>
+                <rect x="70" y="94" width="220" height="30" rx="10" class="il-cream"/>
+                <rect x="78" y="25" width="16" height="16" rx="5" class="il-dark"/><path d="M82 33l3.4 3.4L91 29.6" fill="none" stroke="#F3F5DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="78" y="63" width="16" height="16" rx="5" class="il-dark"/><path d="M82 71l3.4 3.4L91 67.6" fill="none" stroke="#F3F5DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="79" y="102" width="14" height="14" rx="4.5" fill="none" stroke="#25331F" stroke-width="2"/>
+                <rect x="106" y="29" width="104" height="8" rx="4" style="fill:var(--il-mid)"/><rect x="106" y="67" width="84" height="8" rx="4" style="fill:var(--il-mid)"/><rect x="106" y="105" width="94" height="8" rx="4" style="fill:var(--il-mid)"/>
+                <rect x="244" y="29" width="30" height="8" rx="4" style="fill:var(--il-sand-in)"/><rect x="244" y="67" width="30" height="8" rx="4" style="fill:var(--il-sand-in)"/><rect x="244" y="105" width="30" height="8" rx="4" style="fill:var(--il-sand-in)"/>
+              </g>
+              <rect x="70" y="140" width="220" height="10" rx="5" fill="#000" opacity=".2"/>
+              <rect x="70" y="140" width="132" height="10" rx="5" class="il-fig"/>
+              <rect width="360" height="170" filter="url(#grain)" style="mix-blend-mode:soft-light" opacity=".5"/>
+            </svg>
+          </div>
+          <h3><span class="num">03</span><span class="tt" data-i18n="f4_title"></span></h3>
+          <p data-i18n="f4_desc"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <!-- ───────── Profil membaca (bagian kedua fitur) ───────── -->
+  <section class="sec" id="profiles" aria-labelledby="prof-h">
+    <div class="wrap">
+      <div class="prof-panel">
+        <div class="prof-intro">
+          <h2 id="prof-h" data-i18n="f3_title"></h2>
+          <p class="lede" data-i18n="f3_desc"></p>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice">
+              <rect width="360" height="170" fill="url(#mow)"/>
+              <ellipse cx="180" cy="170" rx="230" ry="120" class="il-mid"/>
+              <path d="M46 70 C110 14 250 14 314 70" fill="none" class="il-ahead" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 15" opacity=".8"/>
+              <circle cx="46" cy="72" r="13" class="il-fig"/>
+              <path d="M326 56 A15 15 0 1 0 330 82 A11.5 11.5 0 1 1 326 56 Z" class="il-cream"/>
+              <g class="il-cream">
+                <rect x="74" y="104" width="34" height="46" rx="10"/>
+                <rect x="124" y="82" width="34" height="68" rx="10"/>
+                <rect x="174" y="96" width="34" height="54" rx="10"/>
+                <rect x="224" y="112" width="34" height="38" rx="10"/>
+                <rect x="274" y="74" width="34" height="76" rx="10"/>
+              </g>
+              <g style="fill:var(--il-mid)" opacity=".9"><circle cx="91" cy="118" r="5"/><circle cx="141" cy="96" r="5"/><circle cx="191" cy="110" r="5"/><circle cx="241" cy="126" r="5"/><circle cx="291" cy="88" r="5"/></g>
+              <rect width="360" height="170" filter="url(#grain)" style="mix-blend-mode:soft-light" opacity=".5"/>
+            </svg>
+          </div>
+        </div>
+        <ul class="pf-list" data-i18n-attr="aria-label:f3_title" aria-label="Profil membaca">
+            <li><span class="p-ic" data-icon="grad" data-size="17"></span><span class="p-txt"><b data-i18n="p_santri_n"></b><span data-i18n="p_santri_d"></span></span></li>
+            <li><span class="p-ic" data-icon="brief" data-size="17"></span><span class="p-txt"><b data-i18n="p_pekerja_n"></b><span data-i18n="p_pekerja_d"></span></span></li>
+            <li><span class="p-ic" data-icon="moon" data-size="17"></span><span class="p-txt"><b data-i18n="p_night_n"></b><span data-i18n="p_night_d"></span></span></li>
+            <li><span class="p-ic" data-icon="scale" data-size="17"></span><span class="p-txt"><b data-i18n="p_merata_n"></b><span data-i18n="p_merata_d"></span></span></li>
+            <li><span class="p-ic" data-icon="cog" data-size="17"></span><span class="p-txt"><b data-i18n="p_custom_n"></b><span data-i18n="p_custom_d"></span></span></li>
+          </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Cara kerja ───────── -->
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" data-i18n="how_title"></h2>
+      <p class="lede" data-i18n="how_desc"></p>
+      <ol class="path">
+        <li class="step"><span class="stone">1</span><b data-i18n="w1_title"></b><span class="d" data-i18n="w1_desc"></span></li>
+        <li class="step"><span class="stone">2</span><b data-i18n="w2_title"></b><span class="d" data-i18n="w2_desc"></span></li>
+        <li class="step"><span class="stone">3</span><b data-i18n="w3_title"></b><span class="d" data-i18n="w3_desc"></span></li>
+        <li aria-hidden="true"><span class="finish" data-icon="flag" data-size="22"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────── Penutup ───────── -->
+  <section class="sec closing" id="closing" aria-label="Penutup">
+    <div class="wrap">
+      <figure class="verse">
+        <blockquote><p data-i18n="conc_quote"></p></blockquote>
+        <figcaption data-i18n="conc_src"></figcaption>
+      </figure>
+      <div class="c-lines">
+        <p data-i18n="conc_p1"></p>
+        <p data-i18n="conc_p2"></p>
+      </div>
+      <div class="finale"><p data-i18n="conc_high"></p></div>
+      <a class="btn ink lg" href="https://app.khatmine.com" target="_blank" rel="noopener noreferrer"><span data-i18n="cta_start">Mulai sekarang</span><span data-icon="arrow-right" data-size="18"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ───────── Footer (struktur profil Mayshop, isi Khatmine) ───────── -->
+<footer class="foot" id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-copy">
+      <h2 data-i18n="contact_title">Get in Touch</h2>
+      <p data-i18n="contact_desc"></p>
+    </div>
+
+    <div class="pcard">
+      <div class="banner">
+        <svg class="banner-bg" viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="hizb" width="72" height="72" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="#B9D98E" stroke-opacity=".11" stroke-width="1.6">
+                <rect x="16" y="16" width="40" height="40"/>
+                <rect x="16" y="16" width="40" height="40" transform="rotate(45 36 36)"/>
+              </g>
+            </pattern>
+          </defs>
+          <rect width="1000" height="360" fill="url(#hizb)"/>
+          <g class="trail">
+            <path d="M-10 336 C130 336 190 262 320 272 C440 282 500 214 590 150 C606 138 614 118 620 100" fill="none" stroke="#B9D98E" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" stroke-dasharray=".1 20"/>
+            <ellipse cx="620" cy="102" rx="11" ry="6.5" fill="#0E1510" opacity=".7"/>
+            <line x1="620" y1="102" x2="620" y2="44" stroke="#F1F3DC" stroke-width="4" stroke-linecap="round"/>
+            <path d="M621 44 L656 57 L621 70 Z" fill="#E8873A"/>
+          </g>
+        </svg>
+        <span class="banner-wm" aria-hidden="true">Khatmine<span class="o">.</span></span>
+        <svg class="char char-f" viewBox="0 0 300 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g><path d="M-10 360 C-10 262 60 238 150 238 C240 238 310 262 310 360 Z" fill="#9CC36F"/></g><g><path d="M60 150 C58 70 104 28 150 28 C196 28 242 70 240 150 C240 206 216 246 190 264 C170 277 130 277 110 264 C84 246 60 206 60 150 Z" fill="#E0782F"/></g><g><ellipse cx="150" cy="148" rx="54" ry="62" fill="#C7641E"/></g><g><ellipse cx="150" cy="148" rx="48" ry="56" fill="#9B6440"/></g><g><circle cx="118" cy="164" r="9" fill="#D9715E" opacity=".45"/><circle cx="182" cy="164" r="9" fill="#D9715E" opacity=".45"/></g><g><path d="M123 140 q9 -10 18 0 M159 140 q9 -10 18 0" fill="none" stroke="#2A1A12" stroke-width="4" stroke-linecap="round"/></g><g><path d="M148 154 q2 7 7 6" fill="none" stroke="#6E4128" stroke-width="3" stroke-linecap="round"/></g><g><path d="M125 168 Q150 204 175 168 Z" fill="#FFFFFF"/><path d="M125 168 Q150 204 175 168" fill="none" stroke="#5A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><rect x="212" y="276" width="14" height="124" rx="3" fill="#F4F6E2"/></g><g><rect x="80" y="272" width="140" height="130" rx="10" fill="#2F5A3B"/><path d="M90 272 H94 V402 H90 A10 10 0 0 1 80 392 V282 A10 10 0 0 1 90 272 Z" fill="#244A30"/><rect x="102" y="282" width="108" height="110" rx="6" fill="none" stroke="#F2C14E" stroke-width="2"/></g><g><g transform="translate(117.00 296) scale(0.3695)"><path d="M19.15 86.41C17.80 85.73 15.01 83.31 13.14 81.19C2.29 68.90 0.95 54.48 9.73 44.68C14.56 39.30 20.76 35.74 28.27 34.05C32.02 33.20 32.18 33.08 34.21 29.81C36.82 25.62 39.66 22.37 40.72 22.37C41.27 22.38 41.70 22.77 42.51 23.97C43.85 25.96 45.05 26.94 49.69 29.84C53.77 32.38 57.97 35.80 60.15 38.35C65.51 44.62 68.68 46.02 78.50 46.50C89.33 47.02 92.67 47.38 96.52 48.44C102.27 50.03 105.85 51.89 109.00 54.95C110.82 56.71 111.20 56.92 111.67 56.39C112.85 55.09 110.68 50.61 106.57 45.81C97.50 35.24 97.16 33.31 103.25 27.08C107.15 23.09 108.06 22.94 109.19 26.12C110.16 28.82 110.83 29.80 115.56 35.38C122.75 43.87 124.43 47.83 123.05 53.04C122.20 56.22 120.63 58.25 113.63 65.27C106.85 72.06 106.97 72.00 105.50 69.38C101.85 62.85 94.06 59.76 80.30 59.38C75.55 59.25 70.63 58.85 67.76 58.36C65.31 57.94 64.88 58.21 64.07 60.67C62.42 65.71 57.23 72.02 53.60 73.40C52.25 73.91 51.25 73.60 48.83 71.89C47.02 70.63 44.52 68.96 42.25 67.51C33.09 61.66 29.56 57.21 28.87 50.67C28.50 47.16 27.55 46.81 23.92 48.86C11.64 55.78 9.68 69.53 18.97 83.69C20.89 86.62 20.94 87.30 19.15 86.41ZM160.07 70.87C150.24 69.75 142.01 60.87 139.20 48.35C138.57 45.54 137.54 37.59 136.82 29.88C135.88 19.97 135.38 16.95 134.36 14.98C133.18 12.71 131.76 11.73 129.13 11.38C126.79 11.06 126.69 10.23 128.72 8.18C134.31 2.55 141.95 2.69 146.45 8.52C148.41 11.06 149.09 13.56 149.76 20.62C149.89 22.10 150.14 24.61 150.31 26.19C150.47 27.77 150.65 29.46 150.69 29.94C152.19 46.40 155.51 55.02 161.44 57.83C163.76 58.94 164.30 58.66 167.47 54.66C171.14 50.04 172.25 48.71 174.35 46.47C176.47 44.20 179.81 40.97 181.82 39.24C184.69 36.77 184.18 36.18 179.19 36.20C174.23 36.21 172.62 36.88 170.02 39.99C168.16 42.22 167.52 42.01 167.51 39.19C167.48 32.43 171.63 26.64 177.38 25.41C178.76 25.12 182.69 25.12 189.06 25.41C200.39 25.93 204.06 25.94 208.44 25.49C213.09 25.02 213.38 25.50 211.38 30.44C209.36 35.43 209.20 35.62 206.29 36.07C194.32 37.92 184.81 45.20 172.75 61.75C167.72 68.65 167.10 69.40 165.72 70.13C164.33 70.87 162.34 71.13 160.07 70.87ZM55.58 58.80C56.91 57.48 54.14 51.21 50.63 47.57C47.84 44.69 42.44 40.88 41.15 40.88C38.73 40.88 39.13 46.61 41.78 49.87C43.10 51.49 45.82 53.59 51.12 57.10C54.27 59.18 54.95 59.43 55.58 58.80Z" fill="#A9D68B" fill-rule="evenodd"/><path d="M96.32 8.18Q98.20 6.30 100.08 8.18L103.32 11.42Q105.20 13.30 103.32 15.18L100.08 18.42Q98.20 20.30 96.32 18.42L93.08 15.18Q91.20 13.30 93.08 11.42ZM111.32 8.18Q113.20 6.30 115.08 8.18L118.32 11.42Q120.20 13.30 118.32 15.18L115.08 18.42Q113.20 20.30 111.32 18.42L108.08 15.18Q106.20 13.30 108.08 11.42ZM180.02 7.98Q181.90 6.10 183.78 7.98L187.02 11.22Q188.90 13.10 187.02 14.98L183.78 18.22Q181.90 20.10 180.02 18.22L176.78 14.98Q174.90 13.10 176.78 11.22Z" fill="#A9D68B"/><path d="M85.8 72.6 C89.5 97 130.5 97 134.2 72.6 C127 89 93 89 85.8 72.6 Z" fill="#F6C945"/></g></g><g><ellipse cx="78" cy="338" rx="16" ry="22" fill="#9B6440"/><ellipse cx="97" cy="324" rx="12" ry="7" fill="#9B6440" transform="rotate(-20 97 324)"/><ellipse cx="222" cy="338" rx="16" ry="22" fill="#9B6440"/><ellipse cx="203" cy="324" rx="12" ry="7" fill="#9B6440" transform="rotate(20 203 324)"/></g></svg>
+        <svg class="char char-m" viewBox="0 0 300 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g><path d="M-10 360 C-10 262 60 238 150 238 C240 238 310 262 310 360 Z" fill="#E6ECD0"/></g><g><path d="M126 200 h48 v44 h-48 z" fill="#99633A"/></g><g><path d="M118 240 Q150 270 182 240 L190 256 Q150 290 110 256 Z" fill="#CBD8AC"/></g><g><ellipse cx="99" cy="148" rx="8" ry="12" fill="#B07448"/><ellipse cx="201" cy="148" rx="8" ry="12" fill="#B07448"/></g><g><ellipse cx="150" cy="142" rx="50" ry="58" fill="#B07448"/></g><g><path d="M100 150 C98 198 124 216 150 216 C176 216 202 198 200 150 C192 172 176 176 150 176 C124 176 108 172 100 150 Z" fill="#3A2318"/></g><g><circle cx="116" cy="160" r="9" fill="#D9715E" opacity=".4"/><circle cx="184" cy="160" r="9" fill="#D9715E" opacity=".4"/></g><g><path d="M118 124 q12 -7 24 0 M158 124 q12 -7 24 0" fill="none" stroke="#3A2318" stroke-width="5" stroke-linecap="round"/></g><g><path d="M121 140 q9 -10 18 0 M161 140 q9 -10 18 0" fill="none" stroke="#2A1A12" stroke-width="4" stroke-linecap="round"/></g><g><path d="M148 152 q2 7 7 6" fill="none" stroke="#6E4128" stroke-width="3" stroke-linecap="round"/></g><g><path d="M127 183 Q150 211 173 183 Z" fill="#FFFFFF"/><path d="M127 183 Q150 211 173 183" fill="none" stroke="#5A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M97 112 Q92 138 100 160 L108 156 Q104 134 106 114 Z" fill="#3A2318"/><path d="M203 112 Q208 138 200 160 L192 156 Q196 134 194 114 Z" fill="#3A2318"/></g><g><path d="M96 112 L103 56 Q150 42 197 56 L204 112 Q150 98 96 112 Z" fill="#25282B"/><path d="M98 104 Q150 90 202 104" fill="none" stroke="#4A5049" stroke-width="5" stroke-linecap="round"/></g><g><rect x="212" y="276" width="14" height="124" rx="3" fill="#F4F6E2"/></g><g><rect x="80" y="272" width="140" height="130" rx="10" fill="#2F5A3B"/><path d="M90 272 H94 V402 H90 A10 10 0 0 1 80 392 V282 A10 10 0 0 1 90 272 Z" fill="#244A30"/><rect x="102" y="282" width="108" height="110" rx="6" fill="none" stroke="#F2C14E" stroke-width="2"/></g><g><g transform="translate(117.00 296) scale(0.3695)"><path d="M19.15 86.41C17.80 85.73 15.01 83.31 13.14 81.19C2.29 68.90 0.95 54.48 9.73 44.68C14.56 39.30 20.76 35.74 28.27 34.05C32.02 33.20 32.18 33.08 34.21 29.81C36.82 25.62 39.66 22.37 40.72 22.37C41.27 22.38 41.70 22.77 42.51 23.97C43.85 25.96 45.05 26.94 49.69 29.84C53.77 32.38 57.97 35.80 60.15 38.35C65.51 44.62 68.68 46.02 78.50 46.50C89.33 47.02 92.67 47.38 96.52 48.44C102.27 50.03 105.85 51.89 109.00 54.95C110.82 56.71 111.20 56.92 111.67 56.39C112.85 55.09 110.68 50.61 106.57 45.81C97.50 35.24 97.16 33.31 103.25 27.08C107.15 23.09 108.06 22.94 109.19 26.12C110.16 28.82 110.83 29.80 115.56 35.38C122.75 43.87 124.43 47.83 123.05 53.04C122.20 56.22 120.63 58.25 113.63 65.27C106.85 72.06 106.97 72.00 105.50 69.38C101.85 62.85 94.06 59.76 80.30 59.38C75.55 59.25 70.63 58.85 67.76 58.36C65.31 57.94 64.88 58.21 64.07 60.67C62.42 65.71 57.23 72.02 53.60 73.40C52.25 73.91 51.25 73.60 48.83 71.89C47.02 70.63 44.52 68.96 42.25 67.51C33.09 61.66 29.56 57.21 28.87 50.67C28.50 47.16 27.55 46.81 23.92 48.86C11.64 55.78 9.68 69.53 18.97 83.69C20.89 86.62 20.94 87.30 19.15 86.41ZM160.07 70.87C150.24 69.75 142.01 60.87 139.20 48.35C138.57 45.54 137.54 37.59 136.82 29.88C135.88 19.97 135.38 16.95 134.36 14.98C133.18 12.71 131.76 11.73 129.13 11.38C126.79 11.06 126.69 10.23 128.72 8.18C134.31 2.55 141.95 2.69 146.45 8.52C148.41 11.06 149.09 13.56 149.76 20.62C149.89 22.10 150.14 24.61 150.31 26.19C150.47 27.77 150.65 29.46 150.69 29.94C152.19 46.40 155.51 55.02 161.44 57.83C163.76 58.94 164.30 58.66 167.47 54.66C171.14 50.04 172.25 48.71 174.35 46.47C176.47 44.20 179.81 40.97 181.82 39.24C184.69 36.77 184.18 36.18 179.19 36.20C174.23 36.21 172.62 36.88 170.02 39.99C168.16 42.22 167.52 42.01 167.51 39.19C167.48 32.43 171.63 26.64 177.38 25.41C178.76 25.12 182.69 25.12 189.06 25.41C200.39 25.93 204.06 25.94 208.44 25.49C213.09 25.02 213.38 25.50 211.38 30.44C209.36 35.43 209.20 35.62 206.29 36.07C194.32 37.92 184.81 45.20 172.75 61.75C167.72 68.65 167.10 69.40 165.72 70.13C164.33 70.87 162.34 71.13 160.07 70.87ZM55.58 58.80C56.91 57.48 54.14 51.21 50.63 47.57C47.84 44.69 42.44 40.88 41.15 40.88C38.73 40.88 39.13 46.61 41.78 49.87C43.10 51.49 45.82 53.59 51.12 57.10C54.27 59.18 54.95 59.43 55.58 58.80Z" fill="#A9D68B" fill-rule="evenodd"/><path d="M96.32 8.18Q98.20 6.30 100.08 8.18L103.32 11.42Q105.20 13.30 103.32 15.18L100.08 18.42Q98.20 20.30 96.32 18.42L93.08 15.18Q91.20 13.30 93.08 11.42ZM111.32 8.18Q113.20 6.30 115.08 8.18L118.32 11.42Q120.20 13.30 118.32 15.18L115.08 18.42Q113.20 20.30 111.32 18.42L108.08 15.18Q106.20 13.30 108.08 11.42ZM180.02 7.98Q181.90 6.10 183.78 7.98L187.02 11.22Q188.90 13.10 187.02 14.98L183.78 18.22Q181.90 20.10 180.02 18.22L176.78 14.98Q174.90 13.10 176.78 11.22Z" fill="#A9D68B"/><path d="M85.8 72.6 C89.5 97 130.5 97 134.2 72.6 C127 89 93 89 85.8 72.6 Z" fill="#F6C945"/></g></g><g><ellipse cx="78" cy="338" rx="16" ry="22" fill="#B07448"/><ellipse cx="97" cy="324" rx="12" ry="7" fill="#B07448" transform="rotate(-20 97 324)"/><ellipse cx="222" cy="338" rx="16" ry="22" fill="#B07448"/><ellipse cx="203" cy="324" rx="12" ry="7" fill="#B07448" transform="rotate(20 203 324)"/></g></svg>
+      </div>
+      <div class="avatar" data-mark="28"></div>
+      <div class="p-row">
+        <div>
+          <p class="p-name">Khatmine</p>
+          <p class="p-handle">@khatmine.app</p>
+          <p class="p-bio" data-i18n="tagline">Plan Your Khatam, Anytime.</p>
+          <p class="p-tags">#khatam #mengaji</p>
+        </div>
+        <div class="p-actions">
+          <a class="out" href="https://tiktok.com/@khatmine.app" target="_blank" rel="noopener noreferrer"><span data-icon="video" data-size="18"></span>TikTok</a>
+          <a class="out" href="https://instagram.com/khatmine.app" target="_blank" rel="noopener noreferrer"><span data-icon="insta" data-size="18"></span>Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="legal"><span>&copy; <span id="year">2026</span> Khatmine</span><i data-i18n="tagline">Plan Your Khatam, Anytime.</i></p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────── util ───────── */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ───────── ikon & logo ───────── */
+  var ICON = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    'arrow-right': '<path d="M5 12h14M12 5l7 7-7 7"/>',
+    'arrow-down': '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+    'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    minus: '<path d="M5 12h14"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    grad: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    brief: '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    cog: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    video: '<path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/>',
+    insta: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+    flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>'
+  };
+  function ic(name, size) {
+    size = size || 16;
+    return '<svg class="ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[name] || '') + '</svg>';
+  }
+  var LOGO = {"w": 216.5, "h": 94.125, "letters": "M19.15 86.41C17.80 85.73 15.01 83.31 13.14 81.19C2.29 68.90 0.95 54.48 9.73 44.68C14.56 39.30 20.76 35.74 28.27 34.05C32.02 33.20 32.18 33.08 34.21 29.81C36.82 25.62 39.66 22.37 40.72 22.37C41.27 22.38 41.70 22.77 42.51 23.97C43.85 25.96 45.05 26.94 49.69 29.84C53.77 32.38 57.97 35.80 60.15 38.35C65.51 44.62 68.68 46.02 78.50 46.50C89.33 47.02 92.67 47.38 96.52 48.44C102.27 50.03 105.85 51.89 109.00 54.95C110.82 56.71 111.20 56.92 111.67 56.39C112.85 55.09 110.68 50.61 106.57 45.81C97.50 35.24 97.16 33.31 103.25 27.08C107.15 23.09 108.06 22.94 109.19 26.12C110.16 28.82 110.83 29.80 115.56 35.38C122.75 43.87 124.43 47.83 123.05 53.04C122.20 56.22 120.63 58.25 113.63 65.27C106.85 72.06 106.97 72.00 105.50 69.38C101.85 62.85 94.06 59.76 80.30 59.38C75.55 59.25 70.63 58.85 67.76 58.36C65.31 57.94 64.88 58.21 64.07 60.67C62.42 65.71 57.23 72.02 53.60 73.40C52.25 73.91 51.25 73.60 48.83 71.89C47.02 70.63 44.52 68.96 42.25 67.51C33.09 61.66 29.56 57.21 28.87 50.67C28.50 47.16 27.55 46.81 23.92 48.86C11.64 55.78 9.68 69.53 18.97 83.69C20.89 86.62 20.94 87.30 19.15 86.41ZM160.07 70.87C150.24 69.75 142.01 60.87 139.20 48.35C138.57 45.54 137.54 37.59 136.82 29.88C135.88 19.97 135.38 16.95 134.36 14.98C133.18 12.71 131.76 11.73 129.13 11.38C126.79 11.06 126.69 10.23 128.72 8.18C134.31 2.55 141.95 2.69 146.45 8.52C148.41 11.06 149.09 13.56 149.76 20.62C149.89 22.10 150.14 24.61 150.31 26.19C150.47 27.77 150.65 29.46 150.69 29.94C152.19 46.40 155.51 55.02 161.44 57.83C163.76 58.94 164.30 58.66 167.47 54.66C171.14 50.04 172.25 48.71 174.35 46.47C176.47 44.20 179.81 40.97 181.82 39.24C184.69 36.77 184.18 36.18 179.19 36.20C174.23 36.21 172.62 36.88 170.02 39.99C168.16 42.22 167.52 42.01 167.51 39.19C167.48 32.43 171.63 26.64 177.38 25.41C178.76 25.12 182.69 25.12 189.06 25.41C200.39 25.93 204.06 25.94 208.44 25.49C213.09 25.02 213.38 25.50 211.38 30.44C209.36 35.43 209.20 35.62 206.29 36.07C194.32 37.92 184.81 45.20 172.75 61.75C167.72 68.65 167.10 69.40 165.72 70.13C164.33 70.87 162.34 71.13 160.07 70.87ZM55.58 58.80C56.91 57.48 54.14 51.21 50.63 47.57C47.84 44.69 42.44 40.88 41.15 40.88C38.73 40.88 39.13 46.61 41.78 49.87C43.10 51.49 45.82 53.59 51.12 57.10C54.27 59.18 54.95 59.43 55.58 58.80Z", "dots": "M96.32 8.18Q98.20 6.30 100.08 8.18L103.32 11.42Q105.20 13.30 103.32 15.18L100.08 18.42Q98.20 20.30 96.32 18.42L93.08 15.18Q91.20 13.30 93.08 11.42ZM111.32 8.18Q113.20 6.30 115.08 8.18L118.32 11.42Q120.20 13.30 118.32 15.18L115.08 18.42Q113.20 20.30 111.32 18.42L108.08 15.18Q106.20 13.30 108.08 11.42ZM180.02 7.98Q181.90 6.10 183.78 7.98L187.02 11.22Q188.90 13.10 187.02 14.98L183.78 18.22Q181.90 20.10 180.02 18.22L176.78 14.98Q174.90 13.10 176.78 11.22Z", "smile": "M85.8 72.6 C89.5 97 130.5 97 134.2 72.6 C127 89 93 89 85.8 72.6 Z"};
+  function mark(h) {
+    var w = Math.round(h * LOGO.w / LOGO.h * 10) / 10;
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + LOGO.w + ' ' + LOGO.h + '" aria-hidden="true">' +
+      '<path d="' + LOGO.letters + '" fill-rule="evenodd" style="fill:var(--logo-a)"/>' +
+      '<path d="' + LOGO.dots + '" style="fill:var(--logo-a)"/>' +
+      '<path d="' + LOGO.smile + '" style="fill:var(--logo-b)"/></svg>';
+  }
+  function hydrateIcons(root) {
+    $$('[data-icon]', root).forEach(function (el) { el.innerHTML = ic(el.getAttribute('data-icon'), +el.getAttribute('data-size') || 16); });
+    $$('[data-mark]', root).forEach(function (el) { el.innerHTML = mark(+el.getAttribute('data-mark') || 22); });
+  }
+
+  /* ───────── terjemahan ───────── */
+  var I18N = {
+    id: {
+      skip: 'Lewati ke konten',
+      nav_label: 'Navigasi utama',
+      lang_label: 'Bahasa',
+      closing_label: 'Penutup',
+      nav_bg: 'Kenapa Khatmine',
+      nav_feat: 'Fitur',
+      nav_how: 'Cara Kerja',
+      nav_contact: 'Ikuti Kami',
+      theme_to_dark: 'Ganti ke mode gelap',
+      theme_to_light: 'Ganti ke mode terang',
+      menu_open: 'Buka menu',
+      menu_close: 'Tutup menu',
+      art_alt: 'Ilustrasi pembaca di tengah jalur menuju bendera khatam',
+      hero_kp: 'Khatam Planner',
+      hero_sub: 'Isi halaman terakhirmu dan kapan mau khatam, Khatmine yang bikin jadwal bacanya tiap hari.',
+      cta_start: 'Mulai sekarang',
+      cta_how: 'Lihat caranya',
+      bg_title: 'Kenapa Khatmine',
+      bg1_title: 'Niatnya udah ada, waktunya yang sering nggak cukup.',
+      bg1_p1: 'Tiap Ramadan, hampir semua orang punya niat yang sama: <i>tahun ini harus khatam</i>. Tapi kuliah tetap jalan dan kerjaan tetap numpuk, lalu tiba-tiba udah pertengahan bulan dan targetnya masih jauh.',
+      bg1_p2: 'Khatmine dibuat buat orang yang sibuk tapi nggak mau Ramadan lewat begitu aja.',
+      bg1_p3: 'Caranya gampang. Isi posisi bacamu sekarang dan tanggal kamu mau khatam, lalu Khatmine ngitung sisa halamannya, nyusun jadwal hariannya, dan ngasih tahu berapa halaman yang perlu kamu baca hari ini.',
+      bg1_pull: 'Nggak ada kata terlambat. Yang penting kamu mulai.',
+      bg2_title: 'Ramadan udah lewat? Lanjut aja.',
+      bg2_quote: 'Amalan yang paling dicintai Allah adalah yang paling konsisten, meskipun sedikit.',
+      bg2_src: 'HR. Bukhari no. 6465 & Muslim no. 783',
+      bg2_p: 'Kebiasaan baca Al-Qur\'an yang kamu bangun di Ramadan nggak perlu berhenti pas Lebaran, karena justru di situ awalnya. Khatmine bisa kamu pakai kapan aja, di bulan apa aja, sampai ketemu Ramadan berikutnya.',
+      feat_title: 'Fitur Unggulan',
+      feat_desc: 'Buat kamu yang pengin khatam tapi jadwalnya padat, ini yang Khatmine bantu atur.',
+      f1_title: 'Posisi Baca Sekarang',
+      f1_desc: 'Isi nama kitab, total halaman, dan halaman terakhir yang kamu baca. Khatmine langsung ngitung sisa halamannya, jadi kamu nggak perlu mulai dari awal.',
+      f2_title: 'Target Khatam',
+      f2_desc: 'Tentuin target lewat jumlah hari, atau pilih tanggalnya langsung di kalender. Kalender Hijriah dan Masehi sama-sama tersedia.',
+      f3_title: 'Profil Membaca yang Fleksibel',
+      f3_desc: 'Rutinitas tiap orang beda-beda, jadi Khatmine kasih lima profil yang bisa kamu sesuaikan sama kebiasaanmu.',
+      f4_title: 'Jadwal Harian',
+      f4_desc: 'Tiap hari kamu dapat daftar sesi baca yang tinggal dicentang. Progres hari ini dan progres khatam keseluruhan kelihatan dalam satu layar.',
+      p_santri_n: 'Santri / Mahasiswa',
+      p_santri_d: 'Siang buat kuliah, malamnya baca lebih banyak',
+      p_pekerja_n: 'Pekerja / Profesional',
+      p_pekerja_d: 'Pagi lagi semangat, siang bisa fleksibel',
+      p_night_n: 'Night Reader',
+      p_night_d: 'Semua bacaan di malam hari',
+      p_merata_n: 'Merata Semua Waktu',
+      p_merata_d: 'Konsisten di tiap waktu sholat',
+      p_custom_n: 'Custom',
+      p_custom_d: 'Atur sendiri porsi baca di tiap waktu sholat',
+      how_title: 'Cara Kerja',
+      how_desc: 'Cuma tiga langkah.',
+      w1_title: 'Posisi',
+      w1_desc: 'Kasih tahu terakhir kamu berhenti di halaman berapa.',
+      w2_title: 'Target',
+      w2_desc: 'Pilih kapan kamu mau khatam.',
+      w3_title: 'Jadwal',
+      w3_desc: 'Pilih profil bacamu, lalu ikuti jadwal harian yang udah disiapkan.',
+      conc_quote: 'Sebaik-baik kalian adalah yang mempelajari Al-Qur\'an dan mengajarkannya.',
+      conc_src: 'HR. Bukhari no. 5027',
+      conc_p1: 'Mulai aja dari halaman yang sekarang. Itu udah cukup.',
+      conc_p2: 'Dan kalau udah khatam, jangan berhenti di situ.',
+      conc_high: 'Ramadan memang waktu terbaik buat mulai. Yang bikin kamu sampai khatam, lalu khatam lagi, adalah istikamah.',
+      contact_title: 'Ikuti Kami',
+      contact_desc: 'Update dan tips seputar mengaji ada di TikTok dan Instagram kami.',
+      tagline: 'Plan Your Khatam, Anytime.'
+    },
+    en: {
+      skip: 'Skip to content',
+      nav_label: 'Main navigation',
+      lang_label: 'Language',
+      closing_label: 'Closing',
+      nav_bg: 'Why Khatmine',
+      nav_feat: 'Features',
+      nav_how: 'How It Works',
+      nav_contact: 'Follow Us',
+      theme_to_dark: 'Switch to dark mode',
+      theme_to_light: 'Switch to light mode',
+      menu_open: 'Open menu',
+      menu_close: 'Close menu',
+      art_alt: 'Illustration of a reader halfway along a path toward the khatam flag',
+      hero_kp: 'Khatam Planner',
+      hero_sub: 'Enter your last page and when you want to finish, and Khatmine builds your daily reading schedule.',
+      cta_start: 'Start now',
+      cta_how: 'See how it works',
+      bg_title: 'Why Khatmine',
+      bg1_title: 'You\'ve got the intention. Time is the problem.',
+      bg1_p1: 'Every Ramadan, most of us make the same promise: <i>this is the year I finish the Qur\'an</i>. But classes keep going and work keeps piling up, and suddenly it\'s mid-month and the target still feels far away.',
+      bg1_p2: 'Khatmine is built for busy people who don\'t want Ramadan to slip by.',
+      bg1_p3: 'It\'s simple. Enter where you are now and the date you want to finish, and Khatmine works out the remaining pages, builds your daily schedule, and tells you how many pages to read today.',
+      bg1_pull: 'It\'s never too late. What matters is that you start.',
+      bg2_title: 'Ramadan is over? Keep going.',
+      bg2_quote: 'The most beloved deeds to Allah are those that are most consistent, even if they are small.',
+      bg2_src: 'HR. Bukhari no. 6465 & Muslim no. 783',
+      bg2_p: 'The reading habit you built during Ramadan doesn\'t have to stop at Eid, because that\'s where it really begins. Khatmine works any time, in any month, until you meet the next Ramadan.',
+      feat_title: 'Key Features',
+      feat_desc: 'If you want to finish the Qur\'an but your schedule is packed, here\'s what Khatmine helps you plan.',
+      f1_title: 'Current Reading Position',
+      f1_desc: 'Enter the book name, total pages, and the last page you read. Khatmine instantly calculates the pages left, so you never have to start from the beginning.',
+      f2_title: 'Khatam Target',
+      f2_desc: 'Set your target by number of days, or pick a date straight from the calendar. Both Hijri and Gregorian calendars are supported.',
+      f3_title: 'Flexible Reading Profiles',
+      f3_desc: 'Everyone\'s routine is different, so Khatmine offers five profiles you can match to your own habits.',
+      f4_title: 'Daily Schedule',
+      f4_desc: 'Every day you get a list of reading sessions to tick off. Today\'s progress and your overall khatam progress show up on one screen.',
+      p_santri_n: 'Student',
+      p_santri_d: 'Class by day, more reading at night',
+      p_pekerja_n: 'Professional',
+      p_pekerja_d: 'Energetic mornings, flexible afternoons',
+      p_night_n: 'Night Reader',
+      p_night_d: 'All your reading happens at night',
+      p_merata_n: 'Even All Day',
+      p_merata_d: 'Steady reading after every prayer',
+      p_custom_n: 'Custom',
+      p_custom_d: 'Set your own amount for each prayer time',
+      how_title: 'How It Works',
+      how_desc: 'Just three steps.',
+      w1_title: 'Position',
+      w1_desc: 'Tell us which page you stopped at last.',
+      w2_title: 'Target',
+      w2_desc: 'Choose when you want to finish.',
+      w3_title: 'Schedule',
+      w3_desc: 'Pick your reading profile, then follow the daily schedule that\'s already prepared for you.',
+      conc_quote: 'The best among you are those who learn the Qur\'an and teach it.',
+      conc_src: 'HR. Bukhari no. 5027',
+      conc_p1: 'Start from the page you\'re on right now. That\'s enough.',
+      conc_p2: 'And once you\'ve finished, don\'t stop there.',
+      conc_high: 'Ramadan is the best time to begin. What carries you to the finish line, and to finish again, is consistency.',
+      contact_title: 'Follow Us',
+      contact_desc: 'Updates and tips about reading the Qur\'an live on our TikTok and Instagram.',
+      tagline: 'Plan Your Khatam, Anytime.'
+    }
+  };
+  var SESS = {
+    id: ['Subuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya'],
+    en: ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
+  };
+
+  /* ───────── state global ───────── */
+  var state = { lang: 'id', theme: 'light' };
+  function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || k; }
+
+  function applyI18n() {
+    document.documentElement.lang = state.lang;
+    $$('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-attr]').forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var p = pair.split(':');
+        if (p.length === 2) el.setAttribute(p[0].trim(), t(p[1].trim()));
+      });
+    });
+    var closing = $('#closing'); if (closing) closing.setAttribute('aria-label', t('closing_label'));
+    document.title = 'Khatmine - Khatam Planner';
+    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang)); });
+    updateThemeBtn();
+    updateMenuBtn();
+  }
+  function setLang(l) {
+    if (l !== 'id' && l !== 'en') return;
+    state.lang = l; store.set('khatmine-lang', l); applyI18n();
+  }
+
+  /* ───────── tema ───────── */
+  function setTheme(th) {
+    state.theme = th;
+    document.documentElement.setAttribute('data-theme', th);
+    store.set('khatmine-theme', th);
+    updateThemeBtn();
+  }
+  function updateThemeBtn() {
+    var b = $('#themeBtn'); if (!b) return;
+    var dark = state.theme === 'dark';
+    b.innerHTML = ic(dark ? 'sun' : 'moon', 18);
+    var label = t(dark ? 'theme_to_light' : 'theme_to_dark');
+    b.setAttribute('aria-label', label); b.setAttribute('title', label);
+  }
+
+  /* ───────── menu mobile ───────── */
+  var menu = $('#menu'), menuBtn = $('#menuBtn');
+  function updateMenuBtn() {
+    var open = !menu.hidden;
+    menuBtn.innerHTML = ic(open ? 'x' : 'menu', 20);
+    var label = t(open ? 'menu_close' : 'menu_open');
+    menuBtn.setAttribute('aria-label', label); menuBtn.setAttribute('title', label);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  function setMenu(open) { menu.hidden = !open; updateMenuBtn(); }
+
+  /* ───────── scroll-spy ───────── */
+  function setActive(id) {
+    $$('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  function initSpy() {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var sid = en.target.id === 'profiles' ? 'features' : en.target.id; setActive(['background', 'features', 'how', 'contact'].indexOf(sid) > -1 ? sid : null); }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    ['top', 'background', 'features', 'profiles', 'how', 'closing', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  /* ───────── init ───────── */
+  function init() {
+    hydrateIcons(document);
+    var th = document.documentElement.getAttribute('data-theme');
+    state.theme = th === 'dark' ? 'dark' : 'light';
+    var l = store.get('khatmine-lang');
+    state.lang = l === 'en' ? 'en' : 'id';
+    $('#year').textContent = String(new Date().getFullYear());
+
+    $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+    $('#themeBtn').addEventListener('click', function () { setTheme(state.theme === 'dark' ? 'light' : 'dark'); });
+    menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+    $$('#menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.nav-wrap')) setMenu(false); });
+
+    applyI18n();
+    initSpy();
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>
