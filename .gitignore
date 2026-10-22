@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.astro
+.vercel
+.qwen
+*.tsbuildinfo
+*.bak
+omp-session-*.html

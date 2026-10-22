@@ -1,3 +1,4 @@
+import '../shared/styles/tokens.css';
 import React, { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AccountPage } from '../features/account';
