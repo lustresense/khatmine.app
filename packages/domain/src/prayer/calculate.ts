@@ -1,15 +1,31 @@
 import type { CityPreset, PrayerTimesResult } from "./types.ts";
-import { INDONESIA_CITIES } from "./cities.ts";
+import { ALL_CITIES } from "./cities.ts";
 import { Coordinates, CalculationMethod, PrayerTimes, Madhab } from "adhan";
 
+export function calculateQiblaDirection(latitude: number, longitude: number): number {
+  const makkahLat = 21.4225241 * (Math.PI / 180);
+  const makkahLng = 39.8261818 * (Math.PI / 180);
+  const userLat = latitude * (Math.PI / 180);
+  const userLng = longitude * (Math.PI / 180);
+
+  const dLng = makkahLng - userLng;
+  const y = Math.sin(dLng);
+  const x = Math.cos(userLat) * Math.tan(makkahLat) - Math.sin(userLat) * Math.cos(dLng);
+  let qibla = Math.atan2(y, x) * (180 / Math.PI);
+  return (qibla + 360) % 360;
+}
+
 function formatTime(date: Date, timezone: string): string {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: timezone,
-    hour12: false,
-  }).format(date);
-  return parts;
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: timezone,
+      hour12: false,
+    }).format(date);
+  } catch {
+    return date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
+  }
 }
 
 export function calculatePrayerTimes(
@@ -19,7 +35,7 @@ export function calculatePrayerTimes(
   const latitude = cityOrCoords.latitude;
   const longitude = cityOrCoords.longitude;
   const timezone = cityOrCoords.timezone || "Asia/Jakarta";
-  const name = ("name" in cityOrCoords && cityOrCoords.name) || "Custom Location";
+  const name = ("name" in cityOrCoords && cityOrCoords.name) || "Lokasi Saat Ini";
 
   const coords = new Coordinates(latitude, longitude);
 
@@ -57,7 +73,6 @@ export function calculatePrayerTimes(
     isha: pTimes.isha.toISOString(),
   };
 
-  // Determine next prayer
   const now = date.getTime();
   let nextPrayer = { name: "Subuh (Besok)", time: times.fajr };
   if (now < pTimes.fajr.getTime()) {
@@ -82,3 +97,5 @@ export function calculatePrayerTimes(
     nextPrayer,
   };
 }
+
+export { ALL_CITIES } from "./cities.ts";

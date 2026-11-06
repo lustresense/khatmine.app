@@ -13,7 +13,7 @@ export interface BottomTabBarProps {
 export const BottomTabBar: React.FC<BottomTabBarProps> = ({ hasPlan, t }) => {
   const pathname = useLocation().pathname;
 
-  if (!hasPlan) return null;
+  if (!hasPlan || pathname.startsWith('/reader')) return null;
 
   return (
     <nav className="tabbar" aria-label={t('nav')}>

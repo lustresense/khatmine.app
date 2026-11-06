@@ -11,7 +11,9 @@ export interface AyahItem {
   chapter: number;
   verse: number;
   textUthmani: string;
+  textUthmaniNumbered: string;
   textKemenag?: string;
   transliteration?: string;
   translationId?: string;
+  page?: number;
 }
