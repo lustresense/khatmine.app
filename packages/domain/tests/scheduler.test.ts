@@ -1,0 +1,5 @@
+import {describe,expect,test} from 'bun:test';
+import {buildKhatamSchedule,calculateProgress,getRangeDaysCount,getRemainingPages,getTargetDaysCount} from '../src/index';
+import {buildKhatamSchedule as baseline,calculateProgress as baselineProgress} from '../../../src/shared/domain/khatam/scheduler';
+const state={total:'604',current:'37',mode:'range' as const,days:'30',start:'2025-03-01T15:30:00.000Z',end:'2025-03-08T22:00:00.000Z',profile:'merata' as const,custom:[]};
+describe('domain parity',()=>{test('schedule JSON exactly matches baseline',()=>{expect(JSON.stringify(buildKhatamSchedule(state))).toBe(JSON.stringify(baseline(state)))});test('progress matches baseline',()=>{const result=baseline(state);const checked={'0_Subuh':true,'2_Isya':true};expect(calculateProgress(result,checked)).toEqual(baselineProgress(result,checked))});test('time and arithmetic helpers',()=>{expect(getRangeDaysCount(state.start,state.end)).toBe(8);expect(getRemainingPages('604','37')).toBe(567);expect(getTargetDaysCount('days','10',null,null)).toBe(10)})});

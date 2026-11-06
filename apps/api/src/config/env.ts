@@ -1,0 +1,3 @@
+export interface ApiEnv { nodeEnv:string; authMode:string; firebaseProjectId:string; port:number; databaseUrl?:string }
+export function resolveConfig(source:Record<string,string|undefined>=process.env):ApiEnv { const nodeEnv=source.NODE_ENV||"development", authMode=source.AUTH_MODE||"firebase"; if(nodeEnv==="production"&&authMode==="mock") throw new Error("AUTH_MODE=mock is forbidden in production"); return {nodeEnv,authMode,firebaseProjectId:source.FIREBASE_PROJECT_ID||source.NEXT_PUBLIC_FIREBASE_PROJECT_ID||"",port:Number(source.PORT||4000),databaseUrl:source.DATABASE_URL}; }
+export const env=resolveConfig();
