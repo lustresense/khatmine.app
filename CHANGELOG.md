@@ -31,6 +31,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
 
+## [0.0.3] - 2026-11-06
+
+### Added
+- Database PostgreSQL hardening di `apps/api/src/db/` (`pool.ts`, `store.ts`) dengan parameterized query, anti-SQL injection, dan strict account isolation (`WHERE account_id = $1` dari verified token).
+- Integrasi Al-Quran resmi GitHub (`khatmine-data/quran-json`) di `packages/domain/src/quran/` memuat 114 surah (teks Arab Uthmani Tanzil & terjemahan Kemenag RI).
+- Integrasi jadwal salat offline `adhan-js` resmi di `packages/domain/src/prayer/` dengan hisab Kemenag RI (Subuh 20°, Isya 18°, +2m ikhtiyat) dan preset kota-kota besar Indonesia.
+- UI Al-Quran (`QuranPage.tsx`, `ReaderPage.tsx`) dan Jadwal Salat (`PrayerPage.tsx`, `PrayerTimesList.tsx`) terhubung langsung ke dataset domain resmi.
+- Packaging mobile Capacitor (`apps/client/capacitor.config.ts`, `@capacitor/core`, `@capacitor/android`).
+- Blueprint 1-server hardening di `deploy/`: Systemd sandbox unit (`khatmine-api.service`) dan Cloudflare Tunnel zero open ports (`cloudflared-khatmine.yml`).
+
+### Security
+- Anti-IDOR: Semua operasi baca/tulis data progress dan sync di database PostgreSQL terikat mutlak ke `accountId` token verified.
+- Fail-closed database error handling dengan graceful fallback in-memory untuk pengujian lokal.
+
+
 ## [0.0.2] - 2026-11-06
 
 ### Added
