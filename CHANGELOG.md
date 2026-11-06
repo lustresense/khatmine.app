@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Modul Kitab & Reader (`src/features/quran/QuranPage.tsx`, `ReaderPage.tsx`) untuk katalog dan navigasi mushaf.
+- Modul Salat & Kiblat (`src/features/prayer/PrayerPage.tsx`, `PrayerTimesList.tsx`, `QiblaFinder.tsx`, `prayerService.ts`).
+- Komponen `FocusOverview.tsx` pada Overview (`k-hero-focus`, `k-prayer-glance`, `k-statrow`, `k-reading-summary`).
+- 4-tab bar navigasi mobile (`BottomTabBar.tsx`) & navigasi desktop (`AppHeader.tsx`) untuk Overview, Jadwal, Kitab, Salat.
+- Icon SVG baru (`book`, `clock`, `pin`) di `Icon.tsx`.
+- Dataset `risan/quran-json` & `batoulapps/adhan-js` di `khatmine-data/`
 - Visual system documentation (`KHATMINE-VISUALSYSTEM.md`)
 - Migration master plan (`KHATMINE_MIGRATION_MASTER_PLAN.md`)
 - Landing page with GSAP animations and IntroLoader splash
@@ -21,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - BaseLayout slot rendering for hydration islands
 
 ### Changed
+- Folder scraping lama (Mushaf Makkah & Azkar) diarsipkan ke `khatmine-datascrapping/`
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
 

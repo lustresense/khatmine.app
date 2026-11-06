@@ -8,12 +8,12 @@ import { Icon } from '../../shared/components/ui/Icon';
 import { useAuth } from '../../shared/context/AuthContext';
 import { useKhatmine } from '../../shared/context/KhatmineContext';
 import type { ProfileId } from '../../shared/types';
+import { getPagesPerDayEstimate } from '../../shared/domain/khatam';
 import { CustomSlotEditor } from './CustomSlotEditor';
 import {
   canProceedToStep2,
   canProceedToStep3,
   getDefaultCustomSlots,
-  getPagesPerDayEstimate,
 } from './scheduleBuilder';
 import { StepIndicator } from './StepIndicator';
 import { WizardLayout } from './WizardLayout';

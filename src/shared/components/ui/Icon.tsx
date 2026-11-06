@@ -10,6 +10,23 @@ export interface IconProps {
 export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' }) => {
   const renderPaths = () => {
     switch (name) {
+      case 'book':
+        return <path d="M12 7v14M3 5.5C6 4 9 4.4 12 6v14c-3-1.6-6-2-9-.5zM21 5.5c-3-1.5-6-1.1-9 .5v14c3-1.6 6-2 9-.5z" />;
+      case 'clock':
+        return (
+          <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </>
+        );
+      case 'pin':
+        return (
+          <>
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </>
+        );
+
       case 'sun':
         return (
           <>

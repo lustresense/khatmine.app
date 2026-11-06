@@ -11,6 +11,9 @@ export type ProductCategory = 'mushaf' | 'tafsir' | 'acc';
 export type ProductArtType = 'book' | 'tajwid' | 'pocket' | 'set' | 'thick' | 'rehal' | 'bookmark';
 
 export type IconName =
+  | 'book'
+  | 'clock'
+  | 'pin'
   | 'sun'
   | 'moon'
   | 'menu'
@@ -155,6 +158,10 @@ export interface KhatmineState {
   checked: CheckedMap;
   showSched: boolean;
   cart: CartMap;
+  readerPage: number;
+  bookmarkedPages: number[];
+  demoCity: string;
+  demoHeading: number;
 }
 
 export interface AuthUser {

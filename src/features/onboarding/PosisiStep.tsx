@@ -5,7 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../../shared/components/ui/Button';
 import { Icon } from '../../shared/components/ui/Icon';
 import { useKhatmine } from '../../shared/context/KhatmineContext';
-import { canProceedToStep2, getRemainingPages } from './scheduleBuilder';
+import { getRemainingPages } from '../../shared/domain/khatam';
+import { canProceedToStep2 } from './scheduleBuilder';
 import { StepIndicator } from './StepIndicator';
 import { WizardLayout } from './WizardLayout';
 

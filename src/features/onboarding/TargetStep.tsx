@@ -6,13 +6,12 @@ import { Button } from '../../shared/components/ui/Button';
 import { Icon } from '../../shared/components/ui/Icon';
 import { SegmentedControl } from '../../shared/components/ui/SegmentedControl';
 import { useKhatmine } from '../../shared/context/KhatmineContext';
+import { getRangeDaysCount, getRemainingPages } from '../../shared/domain/khatam';
 import { getLocaleCode } from '../../shared/utils/hijri';
 import { DualModeCalendar } from './DualModeCalendar';
 import {
   canProceedToStep2,
   canProceedToStep3,
-  getRangeDaysCount,
-  getRemainingPages,
 } from './scheduleBuilder';
 import { StepIndicator } from './StepIndicator';
 import { WizardLayout } from './WizardLayout';

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { Language, ThemeMode } from '../../types';
+import { HEADER_ROUTES } from '../../routes';
 import { BrandLogo } from '../svg/BrandLogo';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
@@ -31,23 +32,30 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   t,
 }) => {
   const pathname = useLocation().pathname || '/posisi';
-  const isStoreRoute = pathname === '/store';
   const [menuOpen, setMenuOpen] = useState(false);
   const navBoxRef = useRef<HTMLDivElement | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const accountLabel = t('tAcct');
+  const themeLabel = theme === 'dark' ? t('toLight') : t('toDark');
+  const menuLabel = menuOpen ? t('menu_close') : t('menu_open');
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && menuOpen) {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && menuOpen) {
         setMenuOpen(false);
         menuBtnRef.current?.focus();
       }
     };
-    const handleClickOutside = (e: MouseEvent) => {
-      if (menuOpen && navBoxRef.current && !navBoxRef.current.contains(e.target as Node)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menuOpen &&
+        navBoxRef.current &&
+        !navBoxRef.current.contains(event.target as Node)
+      ) {
         setMenuOpen(false);
       }
     };
+
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('click', handleClickOutside);
     return () => {
@@ -55,20 +63,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       document.removeEventListener('click', handleClickOutside);
     };
   }, [menuOpen]);
-
-  const menuItems: Array<{ href: string; labelKey: string; match: string[] }> = [
-    { href: '/dashboard', labelKey: 'tDash', match: ['/dashboard'] },
-    {
-      href: hasPlan ? '/schedule' : '/posisi',
-      labelKey: 'tSched',
-      match: ['/schedule', '/posisi', '/target', '/jadwal'],
-    },
-    { href: '/store', labelKey: 'tStore', match: ['/store'] },
-    { href: '/account', labelKey: 'tAcct', match: ['/account'] },
-  ];
-
-  const themeLabel = theme === 'dark' ? t('toLight') : t('toDark');
-  const menuLabel = menuOpen ? t('menu_close') : t('menu_open');
 
   return (
     <header className="app-nav-wrap">
@@ -95,7 +89,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 { value: 'en', label: 'EN' },
               ]}
             />
-            {isStoreRoute && (
+            {pathname === '/store' && (
               <IconButton
                 aria-label={t('cartT')}
                 badgeCount={cartCount}
@@ -111,6 +105,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             >
               <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
             </IconButton>
+            <Link
+              className="ibtn profile-avatar"
+              to="/account"
+              aria-label={accountLabel}
+              title={accountLabel}
+            >
+              <Icon name="user" size={18} />
+            </Link>
             {hasPlan && (
               <button
                 ref={menuBtnRef}
@@ -120,7 +122,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 aria-controls="app-menu"
                 aria-label={menuLabel}
                 title={menuLabel}
-                onClick={() => setMenuOpen((prev) => !prev)}
+                onClick={() => setMenuOpen((previous) => !previous)}
               >
                 <Icon name={menuOpen ? 'x' : 'menu'} size={20} />
               </button>
@@ -130,14 +132,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 
         {hasPlan && (
           <div className="app-menu" id="app-menu" hidden={!menuOpen}>
-            {menuItems.map((item) => (
+            {HEADER_ROUTES.map(({ path: href, label }) => (
               <Link
-                key={item.href}
-                to={item.href}
-                aria-current={item.match.includes(pathname) ? 'true' : undefined}
+                key={href}
+                to={href}
+                aria-current={pathname === href ? 'true' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                {t(item.labelKey)}
+                {t(label)}
               </Link>
             ))}
           </div>

@@ -1,0 +1,2510 @@
+[
+  {
+    "Zone_ID": "Europe/Andorra",
+    "Country_Code": "AD",
+    "Latitude": 42.5,
+    "Longitude": 1.5166666666666666
+  },
+  {
+    "Zone_ID": "Asia/Dubai",
+    "Country_Code": "AE",
+    "Latitude": 25.3,
+    "Longitude": 55.3
+  },
+  {
+    "Zone_ID": "Asia/Kabul",
+    "Country_Code": "AF",
+    "Latitude": 34.516666666666666,
+    "Longitude": 69.2
+  },
+  {
+    "Zone_ID": "America/Antigua",
+    "Country_Code": "AG",
+    "Latitude": 17.05,
+    "Longitude": -61.8
+  },
+  {
+    "Zone_ID": "America/Anguilla",
+    "Country_Code": "AI",
+    "Latitude": 18.2,
+    "Longitude": -63.06666666666667
+  },
+  {
+    "Zone_ID": "Europe/Tirane",
+    "Country_Code": "AL",
+    "Latitude": 41.333333333333336,
+    "Longitude": 19.833333333333332
+  },
+  {
+    "Zone_ID": "Asia/Yerevan",
+    "Country_Code": "AM",
+    "Latitude": 40.18333333333333,
+    "Longitude": 44.5
+  },
+  {
+    "Zone_ID": "Africa/Luanda",
+    "Country_Code": "AO",
+    "Latitude": -8.8,
+    "Longitude": 13.233333333333333
+  },
+  {
+    "Zone_ID": "Antarctica/McMurdo",
+    "Country_Code": "AQ",
+    "Latitude": -77.83333333333333,
+    "Longitude": 166.6
+  },
+  {
+    "Zone_ID": "Antarctica/Casey",
+    "Country_Code": "AQ",
+    "Latitude": -66.28333333333333,
+    "Longitude": 110.51666666666667
+  },
+  {
+    "Zone_ID": "Antarctica/Davis",
+    "Country_Code": "AQ",
+    "Latitude": -68.58333333333333,
+    "Longitude": 77.96666666666667
+  },
+  {
+    "Zone_ID": "Antarctica/DumontDUrville",
+    "Country_Code": "AQ",
+    "Latitude": -66.66666666666667,
+    "Longitude": 140.01666666666668
+  },
+  {
+    "Zone_ID": "Antarctica/Mawson",
+    "Country_Code": "AQ",
+    "Latitude": -67.6,
+    "Longitude": 62.88333333333333
+  },
+  {
+    "Zone_ID": "Antarctica/Palmer",
+    "Country_Code": "AQ",
+    "Latitude": -64.8,
+    "Longitude": -64.1
+  },
+  {
+    "Zone_ID": "Antarctica/Rothera",
+    "Country_Code": "AQ",
+    "Latitude": -67.56666666666666,
+    "Longitude": -68.13333333333334
+  },
+  {
+    "Zone_ID": "Antarctica/Syowa",
+    "Country_Code": "AQ",
+    "Latitude": -690.3666666666667,
+    "Longitude": 97.73333333333333
+  },
+  {
+    "Zone_ID": "Antarctica/Troll",
+    "Country_Code": "AQ",
+    "Latitude": -720.6833333333333,
+    "Longitude": 55.43333333333333
+  },
+  {
+    "Zone_ID": "Antarctica/Vostok",
+    "Country_Code": "AQ",
+    "Latitude": -78.4,
+    "Longitude": 106.9
+  },
+  {
+    "Zone_ID": "America/Argentina/Buenos_Aires",
+    "Country_Code": "AR",
+    "Latitude": -34.6,
+    "Longitude": -58.45
+  },
+  {
+    "Zone_ID": "America/Argentina/Cordoba",
+    "Country_Code": "AR",
+    "Latitude": -31.4,
+    "Longitude": -64.18333333333334
+  },
+  {
+    "Zone_ID": "America/Argentina/Salta",
+    "Country_Code": "AR",
+    "Latitude": -24.783333333333335,
+    "Longitude": -65.41666666666667
+  },
+  {
+    "Zone_ID": "America/Argentina/Jujuy",
+    "Country_Code": "AR",
+    "Latitude": -24.183333333333334,
+    "Longitude": -65.3
+  },
+  {
+    "Zone_ID": "America/Argentina/Tucuman",
+    "Country_Code": "AR",
+    "Latitude": -26.816666666666666,
+    "Longitude": -65.21666666666667
+  },
+  {
+    "Zone_ID": "America/Argentina/Catamarca",
+    "Country_Code": "AR",
+    "Latitude": -28.466666666666665,
+    "Longitude": -65.78333333333333
+  },
+  {
+    "Zone_ID": "America/Argentina/La_Rioja",
+    "Country_Code": "AR",
+    "Latitude": -29.433333333333334,
+    "Longitude": -66.85
+  },
+  {
+    "Zone_ID": "America/Argentina/San_Juan",
+    "Country_Code": "AR",
+    "Latitude": -31.533333333333335,
+    "Longitude": -68.51666666666667
+  },
+  {
+    "Zone_ID": "America/Argentina/Mendoza",
+    "Country_Code": "AR",
+    "Latitude": -32.88333333333333,
+    "Longitude": -68.81666666666666
+  },
+  {
+    "Zone_ID": "America/Argentina/San_Luis",
+    "Country_Code": "AR",
+    "Latitude": -33.31666666666667,
+    "Longitude": -66.35
+  },
+  {
+    "Zone_ID": "America/Argentina/Rio_Gallegos",
+    "Country_Code": "AR",
+    "Latitude": -51.63333333333333,
+    "Longitude": -69.21666666666667
+  },
+  {
+    "Zone_ID": "America/Argentina/Ushuaia",
+    "Country_Code": "AR",
+    "Latitude": -54.8,
+    "Longitude": -68.3
+  },
+  {
+    "Zone_ID": "Pacific/Pago_Pago",
+    "Country_Code": "AS",
+    "Latitude": -14.266666666666667,
+    "Longitude": -170.7
+  },
+  {
+    "Zone_ID": "Europe/Vienna",
+    "Country_Code": "AT",
+    "Latitude": 48.21666666666667,
+    "Longitude": 16.333333333333332
+  },
+  {
+    "Zone_ID": "Australia/Lord_Howe",
+    "Country_Code": "AU",
+    "Latitude": -31.55,
+    "Longitude": 159.08333333333334
+  },
+  {
+    "Zone_ID": "Antarctica/Macquarie",
+    "Country_Code": "AU",
+    "Latitude": -54.5,
+    "Longitude": 158.95
+  },
+  {
+    "Zone_ID": "Australia/Hobart",
+    "Country_Code": "AU",
+    "Latitude": -42.88333333333333,
+    "Longitude": 147.31666666666666
+  },
+  {
+    "Zone_ID": "Australia/Melbourne",
+    "Country_Code": "AU",
+    "Latitude": -37.81666666666667,
+    "Longitude": 144.96666666666667
+  },
+  {
+    "Zone_ID": "Australia/Sydney",
+    "Country_Code": "AU",
+    "Latitude": -33.86666666666667,
+    "Longitude": 151.21666666666667
+  },
+  {
+    "Zone_ID": "Australia/Broken_Hill",
+    "Country_Code": "AU",
+    "Latitude": -31.95,
+    "Longitude": 141.45
+  },
+  {
+    "Zone_ID": "Australia/Brisbane",
+    "Country_Code": "AU",
+    "Latitude": -27.466666666666665,
+    "Longitude": 153.03333333333333
+  },
+  {
+    "Zone_ID": "Australia/Lindeman",
+    "Country_Code": "AU",
+    "Latitude": -20.266666666666666,
+    "Longitude": 149.0
+  },
+  {
+    "Zone_ID": "Australia/Adelaide",
+    "Country_Code": "AU",
+    "Latitude": -34.916666666666664,
+    "Longitude": 138.58333333333334
+  },
+  {
+    "Zone_ID": "Australia/Darwin",
+    "Country_Code": "AU",
+    "Latitude": -12.466666666666667,
+    "Longitude": 130.83333333333334
+  },
+  {
+    "Zone_ID": "Australia/Perth",
+    "Country_Code": "AU",
+    "Latitude": -31.95,
+    "Longitude": 115.85
+  },
+  {
+    "Zone_ID": "Australia/Eucla",
+    "Country_Code": "AU",
+    "Latitude": -31.716666666666665,
+    "Longitude": 128.86666666666667
+  },
+  {
+    "Zone_ID": "America/Aruba",
+    "Country_Code": "AW",
+    "Latitude": 12.5,
+    "Longitude": -69.96666666666667
+  },
+  {
+    "Zone_ID": "Europe/Mariehamn",
+    "Country_Code": "AX",
+    "Latitude": 60.1,
+    "Longitude": 19.95
+  },
+  {
+    "Zone_ID": "Asia/Baku",
+    "Country_Code": "AZ",
+    "Latitude": 40.38333333333333,
+    "Longitude": 49.85
+  },
+  {
+    "Zone_ID": "Europe/Sarajevo",
+    "Country_Code": "BA",
+    "Latitude": 43.86666666666667,
+    "Longitude": 18.416666666666668
+  },
+  {
+    "Zone_ID": "America/Barbados",
+    "Country_Code": "BB",
+    "Latitude": 13.1,
+    "Longitude": -59.61666666666667
+  },
+  {
+    "Zone_ID": "Asia/Dhaka",
+    "Country_Code": "BD",
+    "Latitude": 23.716666666666665,
+    "Longitude": 90.41666666666667
+  },
+  {
+    "Zone_ID": "Europe/Brussels",
+    "Country_Code": "BE",
+    "Latitude": 50.833333333333336,
+    "Longitude": 4.333333333333333
+  },
+  {
+    "Zone_ID": "Africa/Ouagadougou",
+    "Country_Code": "BF",
+    "Latitude": 12.366666666666667,
+    "Longitude": -1.5166666666666666
+  },
+  {
+    "Zone_ID": "Europe/Sofia",
+    "Country_Code": "BG",
+    "Latitude": 42.68333333333333,
+    "Longitude": 23.316666666666666
+  },
+  {
+    "Zone_ID": "Asia/Bahrain",
+    "Country_Code": "BH",
+    "Latitude": 26.383333333333333,
+    "Longitude": 50.583333333333336
+  },
+  {
+    "Zone_ID": "Africa/Bujumbura",
+    "Country_Code": "BI",
+    "Latitude": -3.3833333333333333,
+    "Longitude": 29.366666666666667
+  },
+  {
+    "Zone_ID": "Africa/Porto-Novo",
+    "Country_Code": "BJ",
+    "Latitude": 6.483333333333333,
+    "Longitude": 2.6166666666666667
+  },
+  {
+    "Zone_ID": "America/St_Barthelemy",
+    "Country_Code": "BL",
+    "Latitude": 17.883333333333333,
+    "Longitude": -62.85
+  },
+  {
+    "Zone_ID": "Atlantic/Bermuda",
+    "Country_Code": "BM",
+    "Latitude": 32.28333333333333,
+    "Longitude": -64.76666666666667
+  },
+  {
+    "Zone_ID": "Asia/Brunei",
+    "Country_Code": "BN",
+    "Latitude": 4.933333333333334,
+    "Longitude": 114.91666666666667
+  },
+  {
+    "Zone_ID": "America/La_Paz",
+    "Country_Code": "BO",
+    "Latitude": -16.5,
+    "Longitude": -68.15
+  },
+  {
+    "Zone_ID": "America/Kralendijk",
+    "Country_Code": "BQ",
+    "Latitude": 135.05,
+    "Longitude": -95.26666666666667
+  },
+  {
+    "Zone_ID": "America/Noronha",
+    "Country_Code": "BR",
+    "Latitude": -3.85,
+    "Longitude": -32.416666666666664
+  },
+  {
+    "Zone_ID": "America/Belem",
+    "Country_Code": "BR",
+    "Latitude": -1.45,
+    "Longitude": -48.483333333333334
+  },
+  {
+    "Zone_ID": "America/Fortaleza",
+    "Country_Code": "BR",
+    "Latitude": -3.716666666666667,
+    "Longitude": -38.5
+  },
+  {
+    "Zone_ID": "America/Recife",
+    "Country_Code": "BR",
+    "Latitude": -8.05,
+    "Longitude": -34.9
+  },
+  {
+    "Zone_ID": "America/Araguaina",
+    "Country_Code": "BR",
+    "Latitude": -7.2,
+    "Longitude": -48.2
+  },
+  {
+    "Zone_ID": "America/Maceio",
+    "Country_Code": "BR",
+    "Latitude": -9.666666666666666,
+    "Longitude": -35.71666666666667
+  },
+  {
+    "Zone_ID": "America/Bahia",
+    "Country_Code": "BR",
+    "Latitude": -12.983333333333333,
+    "Longitude": -38.516666666666666
+  },
+  {
+    "Zone_ID": "America/Sao_Paulo",
+    "Country_Code": "BR",
+    "Latitude": -23.533333333333335,
+    "Longitude": -46.61666666666667
+  },
+  {
+    "Zone_ID": "America/Campo_Grande",
+    "Country_Code": "BR",
+    "Latitude": -20.45,
+    "Longitude": -54.61666666666667
+  },
+  {
+    "Zone_ID": "America/Cuiaba",
+    "Country_Code": "BR",
+    "Latitude": -15.583333333333334,
+    "Longitude": -56.083333333333336
+  },
+  {
+    "Zone_ID": "America/Santarem",
+    "Country_Code": "BR",
+    "Latitude": -2.4333333333333336,
+    "Longitude": -54.86666666666667
+  },
+  {
+    "Zone_ID": "America/Porto_Velho",
+    "Country_Code": "BR",
+    "Latitude": -8.766666666666667,
+    "Longitude": -63.9
+  },
+  {
+    "Zone_ID": "America/Boa_Vista",
+    "Country_Code": "BR",
+    "Latitude": 2.8166666666666664,
+    "Longitude": -60.666666666666664
+  },
+  {
+    "Zone_ID": "America/Manaus",
+    "Country_Code": "BR",
+    "Latitude": -3.1333333333333333,
+    "Longitude": -60.016666666666666
+  },
+  {
+    "Zone_ID": "America/Eirunepe",
+    "Country_Code": "BR",
+    "Latitude": -6.666666666666667,
+    "Longitude": -69.86666666666666
+  },
+  {
+    "Zone_ID": "America/Rio_Branco",
+    "Country_Code": "BR",
+    "Latitude": -9.966666666666667,
+    "Longitude": -67.8
+  },
+  {
+    "Zone_ID": "America/Nassau",
+    "Country_Code": "BS",
+    "Latitude": 25.083333333333332,
+    "Longitude": -77.35
+  },
+  {
+    "Zone_ID": "Asia/Thimphu",
+    "Country_Code": "BT",
+    "Latitude": 27.466666666666665,
+    "Longitude": 89.65
+  },
+  {
+    "Zone_ID": "Africa/Gaborone",
+    "Country_Code": "BW",
+    "Latitude": -24.65,
+    "Longitude": 25.916666666666668
+  },
+  {
+    "Zone_ID": "Europe/Minsk",
+    "Country_Code": "BY",
+    "Latitude": 53.9,
+    "Longitude": 27.566666666666666
+  },
+  {
+    "Zone_ID": "America/Belize",
+    "Country_Code": "BZ",
+    "Latitude": 17.5,
+    "Longitude": -88.2
+  },
+  {
+    "Zone_ID": "America/St_Johns",
+    "Country_Code": "CA",
+    "Latitude": 47.56666666666667,
+    "Longitude": -52.71666666666667
+  },
+  {
+    "Zone_ID": "America/Halifax",
+    "Country_Code": "CA",
+    "Latitude": 44.65,
+    "Longitude": -63.6
+  },
+  {
+    "Zone_ID": "America/Glace_Bay",
+    "Country_Code": "CA",
+    "Latitude": 46.2,
+    "Longitude": -59.95
+  },
+  {
+    "Zone_ID": "America/Moncton",
+    "Country_Code": "CA",
+    "Latitude": 46.1,
+    "Longitude": -64.78333333333333
+  },
+  {
+    "Zone_ID": "America/Goose_Bay",
+    "Country_Code": "CA",
+    "Latitude": 53.333333333333336,
+    "Longitude": -60.416666666666664
+  },
+  {
+    "Zone_ID": "America/Blanc-Sablon",
+    "Country_Code": "CA",
+    "Latitude": 51.416666666666664,
+    "Longitude": -57.11666666666667
+  },
+  {
+    "Zone_ID": "America/Toronto",
+    "Country_Code": "CA",
+    "Latitude": 43.65,
+    "Longitude": -79.38333333333334
+  },
+  {
+    "Zone_ID": "America/Iqaluit",
+    "Country_Code": "CA",
+    "Latitude": 63.733333333333334,
+    "Longitude": -68.46666666666667
+  },
+  {
+    "Zone_ID": "America/Atikokan",
+    "Country_Code": "CA",
+    "Latitude": 492.85,
+    "Longitude": -152.96666666666667
+  },
+  {
+    "Zone_ID": "America/Winnipeg",
+    "Country_Code": "CA",
+    "Latitude": 49.88333333333333,
+    "Longitude": -97.15
+  },
+  {
+    "Zone_ID": "America/Resolute",
+    "Country_Code": "CA",
+    "Latitude": 746.4,
+    "Longitude": -176.41666666666669
+  },
+  {
+    "Zone_ID": "America/Rankin_Inlet",
+    "Country_Code": "CA",
+    "Latitude": 639.0,
+    "Longitude": -99.65
+  },
+  {
+    "Zone_ID": "America/Regina",
+    "Country_Code": "CA",
+    "Latitude": 50.4,
+    "Longitude": -104.65
+  },
+  {
+    "Zone_ID": "America/Swift_Current",
+    "Country_Code": "CA",
+    "Latitude": 50.28333333333333,
+    "Longitude": -107.83333333333333
+  },
+  {
+    "Zone_ID": "America/Edmonton",
+    "Country_Code": "CA",
+    "Latitude": 53.55,
+    "Longitude": -113.46666666666667
+  },
+  {
+    "Zone_ID": "America/Cambridge_Bay",
+    "Country_Code": "CA",
+    "Latitude": 700.8333333333334,
+    "Longitude": -110.16666666666667
+  },
+  {
+    "Zone_ID": "America/Inuvik",
+    "Country_Code": "CA",
+    "Latitude": 682.9833333333333,
+    "Longitude": -204.66666666666669
+  },
+  {
+    "Zone_ID": "America/Creston",
+    "Country_Code": "CA",
+    "Latitude": 49.1,
+    "Longitude": -116.51666666666667
+  },
+  {
+    "Zone_ID": "America/Dawson_Creek",
+    "Country_Code": "CA",
+    "Latitude": 55.766666666666666,
+    "Longitude": -120.23333333333333
+  },
+  {
+    "Zone_ID": "America/Fort_Nelson",
+    "Country_Code": "CA",
+    "Latitude": 58.8,
+    "Longitude": -122.7
+  },
+  {
+    "Zone_ID": "America/Whitehorse",
+    "Country_Code": "CA",
+    "Latitude": 60.71666666666667,
+    "Longitude": -135.05
+  },
+  {
+    "Zone_ID": "America/Dawson",
+    "Country_Code": "CA",
+    "Latitude": 64.06666666666666,
+    "Longitude": -139.41666666666666
+  },
+  {
+    "Zone_ID": "America/Vancouver",
+    "Country_Code": "CA",
+    "Latitude": 49.266666666666666,
+    "Longitude": -123.11666666666666
+  },
+  {
+    "Zone_ID": "Indian/Cocos",
+    "Country_Code": "CC",
+    "Latitude": -12.166666666666666,
+    "Longitude": 96.91666666666667
+  },
+  {
+    "Zone_ID": "Africa/Kinshasa",
+    "Country_Code": "CD",
+    "Latitude": -4.3,
+    "Longitude": 15.3
+  },
+  {
+    "Zone_ID": "Africa/Lubumbashi",
+    "Country_Code": "CD",
+    "Latitude": -11.666666666666666,
+    "Longitude": 27.466666666666665
+  },
+  {
+    "Zone_ID": "Africa/Bangui",
+    "Country_Code": "CF",
+    "Latitude": 4.366666666666666,
+    "Longitude": 18.583333333333332
+  },
+  {
+    "Zone_ID": "Africa/Brazzaville",
+    "Country_Code": "CG",
+    "Latitude": -4.266666666666667,
+    "Longitude": 15.283333333333333
+  },
+  {
+    "Zone_ID": "Europe/Zurich",
+    "Country_Code": "CH",
+    "Latitude": 47.38333333333333,
+    "Longitude": 8.533333333333333
+  },
+  {
+    "Zone_ID": "Africa/Abidjan",
+    "Country_Code": "CI",
+    "Latitude": 5.316666666666666,
+    "Longitude": -4.033333333333333
+  },
+  {
+    "Zone_ID": "Pacific/Rarotonga",
+    "Country_Code": "CK",
+    "Latitude": -21.233333333333334,
+    "Longitude": -159.76666666666668
+  },
+  {
+    "Zone_ID": "America/Santiago",
+    "Country_Code": "CL",
+    "Latitude": -33.45,
+    "Longitude": -70.66666666666667
+  },
+  {
+    "Zone_ID": "America/Punta_Arenas",
+    "Country_Code": "CL",
+    "Latitude": -53.15,
+    "Longitude": -70.91666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Easter",
+    "Country_Code": "CL",
+    "Latitude": -27.15,
+    "Longitude": -109.43333333333334
+  },
+  {
+    "Zone_ID": "Africa/Douala",
+    "Country_Code": "CM",
+    "Latitude": 4.05,
+    "Longitude": 9.7
+  },
+  {
+    "Zone_ID": "Asia/Shanghai",
+    "Country_Code": "CN",
+    "Latitude": 31.233333333333334,
+    "Longitude": 121.46666666666667
+  },
+  {
+    "Zone_ID": "Asia/Urumqi",
+    "Country_Code": "CN",
+    "Latitude": 43.8,
+    "Longitude": 87.58333333333333
+  },
+  {
+    "Zone_ID": "America/Bogota",
+    "Country_Code": "CO",
+    "Latitude": 4.6,
+    "Longitude": -74.08333333333333
+  },
+  {
+    "Zone_ID": "America/Costa_Rica",
+    "Country_Code": "CR",
+    "Latitude": 9.933333333333334,
+    "Longitude": -84.08333333333333
+  },
+  {
+    "Zone_ID": "America/Havana",
+    "Country_Code": "CU",
+    "Latitude": 23.133333333333333,
+    "Longitude": -82.36666666666666
+  },
+  {
+    "Zone_ID": "Atlantic/Cape_Verde",
+    "Country_Code": "CV",
+    "Latitude": 14.916666666666666,
+    "Longitude": -23.516666666666666
+  },
+  {
+    "Zone_ID": "America/Curacao",
+    "Country_Code": "CW",
+    "Latitude": 12.183333333333334,
+    "Longitude": -69.0
+  },
+  {
+    "Zone_ID": "Indian/Christmas",
+    "Country_Code": "CX",
+    "Latitude": -10.416666666666666,
+    "Longitude": 105.71666666666667
+  },
+  {
+    "Zone_ID": "Asia/Nicosia",
+    "Country_Code": "CY",
+    "Latitude": 35.166666666666664,
+    "Longitude": 33.36666666666667
+  },
+  {
+    "Zone_ID": "Asia/Famagusta",
+    "Country_Code": "CY",
+    "Latitude": 35.11666666666667,
+    "Longitude": 33.95
+  },
+  {
+    "Zone_ID": "Europe/Prague",
+    "Country_Code": "CZ",
+    "Latitude": 50.083333333333336,
+    "Longitude": 14.433333333333334
+  },
+  {
+    "Zone_ID": "Europe/Berlin",
+    "Country_Code": "DE",
+    "Latitude": 52.5,
+    "Longitude": 13.366666666666667
+  },
+  {
+    "Zone_ID": "Europe/Busingen",
+    "Country_Code": "DE",
+    "Latitude": 47.7,
+    "Longitude": 8.683333333333334
+  },
+  {
+    "Zone_ID": "Africa/Djibouti",
+    "Country_Code": "DJ",
+    "Latitude": 11.6,
+    "Longitude": 43.15
+  },
+  {
+    "Zone_ID": "Europe/Copenhagen",
+    "Country_Code": "DK",
+    "Latitude": 55.666666666666664,
+    "Longitude": 12.583333333333334
+  },
+  {
+    "Zone_ID": "America/Dominica",
+    "Country_Code": "DM",
+    "Latitude": 15.3,
+    "Longitude": -61.4
+  },
+  {
+    "Zone_ID": "America/Santo_Domingo",
+    "Country_Code": "DO",
+    "Latitude": 18.466666666666665,
+    "Longitude": -69.9
+  },
+  {
+    "Zone_ID": "Africa/Algiers",
+    "Country_Code": "DZ",
+    "Latitude": 36.78333333333333,
+    "Longitude": 3.05
+  },
+  {
+    "Zone_ID": "America/Guayaquil",
+    "Country_Code": "EC",
+    "Latitude": -2.1666666666666665,
+    "Longitude": -79.83333333333333
+  },
+  {
+    "Zone_ID": "Pacific/Galapagos",
+    "Country_Code": "EC",
+    "Latitude": -0.9,
+    "Longitude": -89.6
+  },
+  {
+    "Zone_ID": "Europe/Tallinn",
+    "Country_Code": "EE",
+    "Latitude": 59.416666666666664,
+    "Longitude": 24.75
+  },
+  {
+    "Zone_ID": "Africa/Cairo",
+    "Country_Code": "EG",
+    "Latitude": 30.05,
+    "Longitude": 31.25
+  },
+  {
+    "Zone_ID": "Africa/El_Aaiun",
+    "Country_Code": "EH",
+    "Latitude": 27.15,
+    "Longitude": -13.2
+  },
+  {
+    "Zone_ID": "Africa/Asmara",
+    "Country_Code": "ER",
+    "Latitude": 15.333333333333334,
+    "Longitude": 38.88333333333333
+  },
+  {
+    "Zone_ID": "Europe/Madrid",
+    "Country_Code": "ES",
+    "Latitude": 40.4,
+    "Longitude": -3.6833333333333336
+  },
+  {
+    "Zone_ID": "Africa/Ceuta",
+    "Country_Code": "ES",
+    "Latitude": 35.88333333333333,
+    "Longitude": -5.316666666666666
+  },
+  {
+    "Zone_ID": "Atlantic/Canary",
+    "Country_Code": "ES",
+    "Latitude": 28.1,
+    "Longitude": -15.4
+  },
+  {
+    "Zone_ID": "Africa/Addis_Ababa",
+    "Country_Code": "ET",
+    "Latitude": 9.033333333333333,
+    "Longitude": 38.7
+  },
+  {
+    "Zone_ID": "Europe/Helsinki",
+    "Country_Code": "FI",
+    "Latitude": 60.166666666666664,
+    "Longitude": 24.966666666666665
+  },
+  {
+    "Zone_ID": "Pacific/Fiji",
+    "Country_Code": "FJ",
+    "Latitude": -18.133333333333333,
+    "Longitude": 178.41666666666666
+  },
+  {
+    "Zone_ID": "Atlantic/Stanley",
+    "Country_Code": "FK",
+    "Latitude": -51.7,
+    "Longitude": -57.85
+  },
+  {
+    "Zone_ID": "Pacific/Chuuk",
+    "Country_Code": "FM",
+    "Latitude": 7.416666666666667,
+    "Longitude": 151.78333333333333
+  },
+  {
+    "Zone_ID": "Pacific/Pohnpei",
+    "Country_Code": "FM",
+    "Latitude": 6.966666666666667,
+    "Longitude": 158.21666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Kosrae",
+    "Country_Code": "FM",
+    "Latitude": 5.316666666666666,
+    "Longitude": 162.98333333333332
+  },
+  {
+    "Zone_ID": "Atlantic/Faroe",
+    "Country_Code": "FO",
+    "Latitude": 62.016666666666666,
+    "Longitude": -6.766666666666667
+  },
+  {
+    "Zone_ID": "Europe/Paris",
+    "Country_Code": "FR",
+    "Latitude": 48.86666666666667,
+    "Longitude": 2.3333333333333335
+  },
+  {
+    "Zone_ID": "Africa/Libreville",
+    "Country_Code": "GA",
+    "Latitude": 0.38333333333333336,
+    "Longitude": 9.45
+  },
+  {
+    "Zone_ID": "Europe/London",
+    "Country_Code": "GB",
+    "Latitude": 513.5,
+    "Longitude": -12.183333333333334
+  },
+  {
+    "Zone_ID": "America/Grenada",
+    "Country_Code": "GD",
+    "Latitude": 12.05,
+    "Longitude": -61.75
+  },
+  {
+    "Zone_ID": "Asia/Tbilisi",
+    "Country_Code": "GE",
+    "Latitude": 41.71666666666667,
+    "Longitude": 44.81666666666667
+  },
+  {
+    "Zone_ID": "America/Cayenne",
+    "Country_Code": "GF",
+    "Latitude": 4.933333333333334,
+    "Longitude": -52.333333333333336
+  },
+  {
+    "Zone_ID": "Europe/Guernsey",
+    "Country_Code": "GG",
+    "Latitude": 503.95,
+    "Longitude": -55.5
+  },
+  {
+    "Zone_ID": "Africa/Accra",
+    "Country_Code": "GH",
+    "Latitude": 5.55,
+    "Longitude": -0.21666666666666667
+  },
+  {
+    "Zone_ID": "Europe/Gibraltar",
+    "Country_Code": "GI",
+    "Latitude": 36.13333333333333,
+    "Longitude": -5.35
+  },
+  {
+    "Zone_ID": "America/Nuuk",
+    "Country_Code": "GL",
+    "Latitude": 64.18333333333334,
+    "Longitude": -51.733333333333334
+  },
+  {
+    "Zone_ID": "America/Danmarkshavn",
+    "Country_Code": "GL",
+    "Latitude": 76.76666666666667,
+    "Longitude": -18.666666666666668
+  },
+  {
+    "Zone_ID": "America/Scoresbysund",
+    "Country_Code": "GL",
+    "Latitude": 70.48333333333333,
+    "Longitude": -21.966666666666665
+  },
+  {
+    "Zone_ID": "America/Thule",
+    "Country_Code": "GL",
+    "Latitude": 76.56666666666666,
+    "Longitude": -68.78333333333333
+  },
+  {
+    "Zone_ID": "Africa/Banjul",
+    "Country_Code": "GM",
+    "Latitude": 13.466666666666667,
+    "Longitude": -16.65
+  },
+  {
+    "Zone_ID": "Africa/Conakry",
+    "Country_Code": "GN",
+    "Latitude": 9.516666666666667,
+    "Longitude": -13.716666666666667
+  },
+  {
+    "Zone_ID": "America/Guadeloupe",
+    "Country_Code": "GP",
+    "Latitude": 16.233333333333334,
+    "Longitude": -61.53333333333333
+  },
+  {
+    "Zone_ID": "Africa/Malabo",
+    "Country_Code": "GQ",
+    "Latitude": 3.75,
+    "Longitude": 8.783333333333333
+  },
+  {
+    "Zone_ID": "Europe/Athens",
+    "Country_Code": "GR",
+    "Latitude": 37.96666666666667,
+    "Longitude": 23.716666666666665
+  },
+  {
+    "Zone_ID": "Atlantic/South_Georgia",
+    "Country_Code": "GS",
+    "Latitude": -54.266666666666666,
+    "Longitude": -36.53333333333333
+  },
+  {
+    "Zone_ID": "America/Guatemala",
+    "Country_Code": "GT",
+    "Latitude": 14.633333333333333,
+    "Longitude": -90.51666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Guam",
+    "Country_Code": "GU",
+    "Latitude": 13.466666666666667,
+    "Longitude": 144.75
+  },
+  {
+    "Zone_ID": "Africa/Bissau",
+    "Country_Code": "GW",
+    "Latitude": 11.85,
+    "Longitude": -15.583333333333334
+  },
+  {
+    "Zone_ID": "America/Guyana",
+    "Country_Code": "GY",
+    "Latitude": 6.8,
+    "Longitude": -58.166666666666664
+  },
+  {
+    "Zone_ID": "Asia/Hong_Kong",
+    "Country_Code": "HK",
+    "Latitude": 22.283333333333335,
+    "Longitude": 114.15
+  },
+  {
+    "Zone_ID": "America/Tegucigalpa",
+    "Country_Code": "HN",
+    "Latitude": 14.1,
+    "Longitude": -87.21666666666667
+  },
+  {
+    "Zone_ID": "Europe/Zagreb",
+    "Country_Code": "HR",
+    "Latitude": 45.8,
+    "Longitude": 15.966666666666667
+  },
+  {
+    "Zone_ID": "America/Port-au-Prince",
+    "Country_Code": "HT",
+    "Latitude": 18.533333333333335,
+    "Longitude": -72.33333333333333
+  },
+  {
+    "Zone_ID": "Europe/Budapest",
+    "Country_Code": "HU",
+    "Latitude": 47.5,
+    "Longitude": 19.083333333333332
+  },
+  {
+    "Zone_ID": "Asia/Jakarta",
+    "Country_Code": "ID",
+    "Latitude": -6.166666666666667,
+    "Longitude": 106.8
+  },
+  {
+    "Zone_ID": "Asia/Pontianak",
+    "Country_Code": "ID",
+    "Latitude": -0.03333333333333333,
+    "Longitude": 109.33333333333333
+  },
+  {
+    "Zone_ID": "Asia/Makassar",
+    "Country_Code": "ID",
+    "Latitude": -5.116666666666666,
+    "Longitude": 119.4
+  },
+  {
+    "Zone_ID": "Asia/Jayapura",
+    "Country_Code": "ID",
+    "Latitude": -2.533333333333333,
+    "Longitude": 140.7
+  },
+  {
+    "Zone_ID": "Europe/Dublin",
+    "Country_Code": "IE",
+    "Latitude": 53.333333333333336,
+    "Longitude": -6.25
+  },
+  {
+    "Zone_ID": "Asia/Jerusalem",
+    "Country_Code": "IL",
+    "Latitude": 324.8333333333333,
+    "Longitude": 57.1
+  },
+  {
+    "Zone_ID": "Europe/Isle_of_Man",
+    "Country_Code": "IM",
+    "Latitude": 54.15,
+    "Longitude": -4.466666666666667
+  },
+  {
+    "Zone_ID": "Asia/Kolkata",
+    "Country_Code": "IN",
+    "Latitude": 22.533333333333335,
+    "Longitude": 88.36666666666666
+  },
+  {
+    "Zone_ID": "Indian/Chagos",
+    "Country_Code": "IO",
+    "Latitude": -7.333333333333333,
+    "Longitude": 72.41666666666667
+  },
+  {
+    "Zone_ID": "Asia/Baghdad",
+    "Country_Code": "IQ",
+    "Latitude": 33.35,
+    "Longitude": 44.416666666666664
+  },
+  {
+    "Zone_ID": "Asia/Tehran",
+    "Country_Code": "IR",
+    "Latitude": 35.666666666666664,
+    "Longitude": 51.43333333333333
+  },
+  {
+    "Zone_ID": "Atlantic/Reykjavik",
+    "Country_Code": "IS",
+    "Latitude": 64.15,
+    "Longitude": -21.85
+  },
+  {
+    "Zone_ID": "Europe/Rome",
+    "Country_Code": "IT",
+    "Latitude": 41.9,
+    "Longitude": 12.483333333333333
+  },
+  {
+    "Zone_ID": "Europe/Jersey",
+    "Country_Code": "JE",
+    "Latitude": 492.68333333333334,
+    "Longitude": -12.4
+  },
+  {
+    "Zone_ID": "America/Jamaica",
+    "Country_Code": "JM",
+    "Latitude": 188.41666666666666,
+    "Longitude": -154.93333333333334
+  },
+  {
+    "Zone_ID": "Asia/Amman",
+    "Country_Code": "JO",
+    "Latitude": 31.95,
+    "Longitude": 35.93333333333333
+  },
+  {
+    "Zone_ID": "Asia/Tokyo",
+    "Country_Code": "JP",
+    "Latitude": 368.26666666666665,
+    "Longitude": 213.01666666666665
+  },
+  {
+    "Zone_ID": "Africa/Nairobi",
+    "Country_Code": "KE",
+    "Latitude": -1.2833333333333332,
+    "Longitude": 36.81666666666667
+  },
+  {
+    "Zone_ID": "Asia/Bishkek",
+    "Country_Code": "KG",
+    "Latitude": 42.9,
+    "Longitude": 74.6
+  },
+  {
+    "Zone_ID": "Asia/Phnom_Penh",
+    "Country_Code": "KH",
+    "Latitude": 11.55,
+    "Longitude": 104.91666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Tarawa",
+    "Country_Code": "KI",
+    "Latitude": 1.4166666666666667,
+    "Longitude": 173.0
+  },
+  {
+    "Zone_ID": "Pacific/Kanton",
+    "Country_Code": "KI",
+    "Latitude": -2.783333333333333,
+    "Longitude": -171.71666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Kiritimati",
+    "Country_Code": "KI",
+    "Latitude": 1.8666666666666667,
+    "Longitude": -157.33333333333334
+  },
+  {
+    "Zone_ID": "Indian/Comoro",
+    "Country_Code": "KM",
+    "Latitude": -11.683333333333334,
+    "Longitude": 43.266666666666666
+  },
+  {
+    "Zone_ID": "America/St_Kitts",
+    "Country_Code": "KN",
+    "Latitude": 17.3,
+    "Longitude": -62.71666666666667
+  },
+  {
+    "Zone_ID": "Asia/Pyongyang",
+    "Country_Code": "KP",
+    "Latitude": 39.016666666666666,
+    "Longitude": 125.75
+  },
+  {
+    "Zone_ID": "Asia/Seoul",
+    "Country_Code": "KR",
+    "Latitude": 37.55,
+    "Longitude": 126.96666666666667
+  },
+  {
+    "Zone_ID": "Asia/Kuwait",
+    "Country_Code": "KW",
+    "Latitude": 29.333333333333332,
+    "Longitude": 47.983333333333334
+  },
+  {
+    "Zone_ID": "America/Cayman",
+    "Country_Code": "KY",
+    "Latitude": 19.3,
+    "Longitude": -81.38333333333334
+  },
+  {
+    "Zone_ID": "Asia/Almaty",
+    "Country_Code": "KZ",
+    "Latitude": 43.25,
+    "Longitude": 76.95
+  },
+  {
+    "Zone_ID": "Asia/Qyzylorda",
+    "Country_Code": "KZ",
+    "Latitude": 44.8,
+    "Longitude": 65.46666666666667
+  },
+  {
+    "Zone_ID": "Asia/Qostanay",
+    "Country_Code": "KZ",
+    "Latitude": 53.2,
+    "Longitude": 63.61666666666667
+  },
+  {
+    "Zone_ID": "Asia/Aqtobe",
+    "Country_Code": "KZ",
+    "Latitude": 50.28333333333333,
+    "Longitude": 57.166666666666664
+  },
+  {
+    "Zone_ID": "Asia/Aqtau",
+    "Country_Code": "KZ",
+    "Latitude": 44.516666666666666,
+    "Longitude": 50.266666666666666
+  },
+  {
+    "Zone_ID": "Asia/Atyrau",
+    "Country_Code": "KZ",
+    "Latitude": 47.11666666666667,
+    "Longitude": 51.93333333333333
+  },
+  {
+    "Zone_ID": "Asia/Oral",
+    "Country_Code": "KZ",
+    "Latitude": 51.21666666666667,
+    "Longitude": 51.35
+  },
+  {
+    "Zone_ID": "Asia/Vientiane",
+    "Country_Code": "LA",
+    "Latitude": 17.966666666666665,
+    "Longitude": 102.6
+  },
+  {
+    "Zone_ID": "Asia/Beirut",
+    "Country_Code": "LB",
+    "Latitude": 33.88333333333333,
+    "Longitude": 35.5
+  },
+  {
+    "Zone_ID": "America/St_Lucia",
+    "Country_Code": "LC",
+    "Latitude": 14.016666666666667,
+    "Longitude": -61.0
+  },
+  {
+    "Zone_ID": "Europe/Vaduz",
+    "Country_Code": "LI",
+    "Latitude": 47.15,
+    "Longitude": 9.516666666666667
+  },
+  {
+    "Zone_ID": "Asia/Colombo",
+    "Country_Code": "LK",
+    "Latitude": 6.933333333333334,
+    "Longitude": 79.85
+  },
+  {
+    "Zone_ID": "Africa/Monrovia",
+    "Country_Code": "LR",
+    "Latitude": 6.3,
+    "Longitude": -10.783333333333333
+  },
+  {
+    "Zone_ID": "Africa/Maseru",
+    "Country_Code": "LS",
+    "Latitude": -29.466666666666665,
+    "Longitude": 27.5
+  },
+  {
+    "Zone_ID": "Europe/Vilnius",
+    "Country_Code": "LT",
+    "Latitude": 54.68333333333333,
+    "Longitude": 25.316666666666666
+  },
+  {
+    "Zone_ID": "Europe/Luxembourg",
+    "Country_Code": "LU",
+    "Latitude": 49.6,
+    "Longitude": 6.15
+  },
+  {
+    "Zone_ID": "Europe/Riga",
+    "Country_Code": "LV",
+    "Latitude": 56.95,
+    "Longitude": 24.1
+  },
+  {
+    "Zone_ID": "Africa/Tripoli",
+    "Country_Code": "LY",
+    "Latitude": 32.9,
+    "Longitude": 13.183333333333334
+  },
+  {
+    "Zone_ID": "Africa/Casablanca",
+    "Country_Code": "MA",
+    "Latitude": 33.65,
+    "Longitude": -7.583333333333333
+  },
+  {
+    "Zone_ID": "Europe/Monaco",
+    "Country_Code": "MC",
+    "Latitude": 43.7,
+    "Longitude": 7.383333333333334
+  },
+  {
+    "Zone_ID": "Europe/Chisinau",
+    "Country_Code": "MD",
+    "Latitude": 47.0,
+    "Longitude": 28.833333333333332
+  },
+  {
+    "Zone_ID": "Europe/Podgorica",
+    "Country_Code": "ME",
+    "Latitude": 42.43333333333333,
+    "Longitude": 19.266666666666666
+  },
+  {
+    "Zone_ID": "America/Marigot",
+    "Country_Code": "MF",
+    "Latitude": 18.066666666666666,
+    "Longitude": -63.083333333333336
+  },
+  {
+    "Zone_ID": "Indian/Antananarivo",
+    "Country_Code": "MG",
+    "Latitude": -18.916666666666668,
+    "Longitude": 47.516666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Majuro",
+    "Country_Code": "MH",
+    "Latitude": 7.15,
+    "Longitude": 171.2
+  },
+  {
+    "Zone_ID": "Pacific/Kwajalein",
+    "Country_Code": "MH",
+    "Latitude": 9.083333333333334,
+    "Longitude": 167.33333333333334
+  },
+  {
+    "Zone_ID": "Europe/Skopje",
+    "Country_Code": "MK",
+    "Latitude": 41.983333333333334,
+    "Longitude": 21.433333333333334
+  },
+  {
+    "Zone_ID": "Africa/Bamako",
+    "Country_Code": "ML",
+    "Latitude": 12.65,
+    "Longitude": -8.0
+  },
+  {
+    "Zone_ID": "Asia/Yangon",
+    "Country_Code": "MM",
+    "Latitude": 16.783333333333335,
+    "Longitude": 96.16666666666667
+  },
+  {
+    "Zone_ID": "Asia/Ulaanbaatar",
+    "Country_Code": "MN",
+    "Latitude": 47.916666666666664,
+    "Longitude": 106.88333333333334
+  },
+  {
+    "Zone_ID": "Asia/Hovd",
+    "Country_Code": "MN",
+    "Latitude": 48.016666666666666,
+    "Longitude": 91.65
+  },
+  {
+    "Zone_ID": "Asia/Choibalsan",
+    "Country_Code": "MN",
+    "Latitude": 48.06666666666667,
+    "Longitude": 114.5
+  },
+  {
+    "Zone_ID": "Asia/Macau",
+    "Country_Code": "MO",
+    "Latitude": 223.5,
+    "Longitude": 166.83333333333334
+  },
+  {
+    "Zone_ID": "Pacific/Saipan",
+    "Country_Code": "MP",
+    "Latitude": 15.2,
+    "Longitude": 145.75
+  },
+  {
+    "Zone_ID": "America/Martinique",
+    "Country_Code": "MQ",
+    "Latitude": 14.6,
+    "Longitude": -61.083333333333336
+  },
+  {
+    "Zone_ID": "Africa/Nouakchott",
+    "Country_Code": "MR",
+    "Latitude": 18.1,
+    "Longitude": -15.95
+  },
+  {
+    "Zone_ID": "America/Montserrat",
+    "Country_Code": "MS",
+    "Latitude": 16.716666666666665,
+    "Longitude": -62.21666666666667
+  },
+  {
+    "Zone_ID": "Europe/Malta",
+    "Country_Code": "MT",
+    "Latitude": 35.9,
+    "Longitude": 14.516666666666667
+  },
+  {
+    "Zone_ID": "Indian/Mauritius",
+    "Country_Code": "MU",
+    "Latitude": -20.166666666666668,
+    "Longitude": 57.5
+  },
+  {
+    "Zone_ID": "Indian/Maldives",
+    "Country_Code": "MV",
+    "Latitude": 4.166666666666667,
+    "Longitude": 73.5
+  },
+  {
+    "Zone_ID": "Africa/Blantyre",
+    "Country_Code": "MW",
+    "Latitude": -15.783333333333333,
+    "Longitude": 35.0
+  },
+  {
+    "Zone_ID": "America/Mexico_City",
+    "Country_Code": "MX",
+    "Latitude": 19.4,
+    "Longitude": -99.15
+  },
+  {
+    "Zone_ID": "America/Cancun",
+    "Country_Code": "MX",
+    "Latitude": 21.083333333333332,
+    "Longitude": -86.76666666666667
+  },
+  {
+    "Zone_ID": "America/Merida",
+    "Country_Code": "MX",
+    "Latitude": 20.966666666666665,
+    "Longitude": -89.61666666666666
+  },
+  {
+    "Zone_ID": "America/Monterrey",
+    "Country_Code": "MX",
+    "Latitude": 25.666666666666668,
+    "Longitude": -100.31666666666666
+  },
+  {
+    "Zone_ID": "America/Matamoros",
+    "Country_Code": "MX",
+    "Latitude": 25.833333333333332,
+    "Longitude": -97.5
+  },
+  {
+    "Zone_ID": "America/Chihuahua",
+    "Country_Code": "MX",
+    "Latitude": 28.633333333333333,
+    "Longitude": -106.08333333333333
+  },
+  {
+    "Zone_ID": "America/Ciudad_Juarez",
+    "Country_Code": "MX",
+    "Latitude": 31.733333333333334,
+    "Longitude": -106.48333333333333
+  },
+  {
+    "Zone_ID": "America/Ojinaga",
+    "Country_Code": "MX",
+    "Latitude": 29.566666666666666,
+    "Longitude": -104.41666666666667
+  },
+  {
+    "Zone_ID": "America/Mazatlan",
+    "Country_Code": "MX",
+    "Latitude": 23.216666666666665,
+    "Longitude": -106.41666666666667
+  },
+  {
+    "Zone_ID": "America/Bahia_Banderas",
+    "Country_Code": "MX",
+    "Latitude": 20.8,
+    "Longitude": -105.25
+  },
+  {
+    "Zone_ID": "America/Hermosillo",
+    "Country_Code": "MX",
+    "Latitude": 29.066666666666666,
+    "Longitude": -110.96666666666667
+  },
+  {
+    "Zone_ID": "America/Tijuana",
+    "Country_Code": "MX",
+    "Latitude": 32.53333333333333,
+    "Longitude": -117.01666666666667
+  },
+  {
+    "Zone_ID": "Asia/Kuala_Lumpur",
+    "Country_Code": "MY",
+    "Latitude": 3.1666666666666665,
+    "Longitude": 101.7
+  },
+  {
+    "Zone_ID": "Asia/Kuching",
+    "Country_Code": "MY",
+    "Latitude": 1.55,
+    "Longitude": 110.33333333333333
+  },
+  {
+    "Zone_ID": "Africa/Maputo",
+    "Country_Code": "MZ",
+    "Latitude": -25.966666666666665,
+    "Longitude": 32.583333333333336
+  },
+  {
+    "Zone_ID": "Africa/Windhoek",
+    "Country_Code": "NA",
+    "Latitude": -22.566666666666666,
+    "Longitude": 17.1
+  },
+  {
+    "Zone_ID": "Pacific/Noumea",
+    "Country_Code": "NC",
+    "Latitude": -22.266666666666666,
+    "Longitude": 166.45
+  },
+  {
+    "Zone_ID": "Africa/Niamey",
+    "Country_Code": "NE",
+    "Latitude": 13.516666666666667,
+    "Longitude": 2.1166666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Norfolk",
+    "Country_Code": "NF",
+    "Latitude": -29.05,
+    "Longitude": 167.96666666666667
+  },
+  {
+    "Zone_ID": "Africa/Lagos",
+    "Country_Code": "NG",
+    "Latitude": 6.45,
+    "Longitude": 3.4
+  },
+  {
+    "Zone_ID": "America/Managua",
+    "Country_Code": "NI",
+    "Latitude": 12.15,
+    "Longitude": -86.28333333333333
+  },
+  {
+    "Zone_ID": "Europe/Amsterdam",
+    "Country_Code": "NL",
+    "Latitude": 52.36666666666667,
+    "Longitude": 4.9
+  },
+  {
+    "Zone_ID": "Europe/Oslo",
+    "Country_Code": "NO",
+    "Latitude": 59.916666666666664,
+    "Longitude": 10.75
+  },
+  {
+    "Zone_ID": "Asia/Kathmandu",
+    "Country_Code": "NP",
+    "Latitude": 27.716666666666665,
+    "Longitude": 85.31666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Nauru",
+    "Country_Code": "NR",
+    "Latitude": -0.5166666666666667,
+    "Longitude": 166.91666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Niue",
+    "Country_Code": "NU",
+    "Latitude": -19.016666666666666,
+    "Longitude": -169.91666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Auckland",
+    "Country_Code": "NZ",
+    "Latitude": -36.86666666666667,
+    "Longitude": 174.76666666666668
+  },
+  {
+    "Zone_ID": "Pacific/Chatham",
+    "Country_Code": "NZ",
+    "Latitude": -43.95,
+    "Longitude": -176.55
+  },
+  {
+    "Zone_ID": "Asia/Muscat",
+    "Country_Code": "OM",
+    "Latitude": 23.6,
+    "Longitude": 58.583333333333336
+  },
+  {
+    "Zone_ID": "America/Panama",
+    "Country_Code": "PA",
+    "Latitude": 8.966666666666667,
+    "Longitude": -79.53333333333333
+  },
+  {
+    "Zone_ID": "America/Lima",
+    "Country_Code": "PE",
+    "Latitude": -12.05,
+    "Longitude": -77.05
+  },
+  {
+    "Zone_ID": "Pacific/Tahiti",
+    "Country_Code": "PF",
+    "Latitude": -17.533333333333335,
+    "Longitude": -149.56666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Marquesas",
+    "Country_Code": "PF",
+    "Latitude": -9.0,
+    "Longitude": -139.5
+  },
+  {
+    "Zone_ID": "Pacific/Gambier",
+    "Country_Code": "PF",
+    "Latitude": -23.133333333333333,
+    "Longitude": -134.95
+  },
+  {
+    "Zone_ID": "Pacific/Port_Moresby",
+    "Country_Code": "PG",
+    "Latitude": -9.5,
+    "Longitude": 147.16666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Bougainville",
+    "Country_Code": "PG",
+    "Latitude": -6.216666666666667,
+    "Longitude": 155.56666666666666
+  },
+  {
+    "Zone_ID": "Asia/Manila",
+    "Country_Code": "PH",
+    "Latitude": 14.583333333333334,
+    "Longitude": 121.0
+  },
+  {
+    "Zone_ID": "Asia/Karachi",
+    "Country_Code": "PK",
+    "Latitude": 24.866666666666667,
+    "Longitude": 67.05
+  },
+  {
+    "Zone_ID": "Europe/Warsaw",
+    "Country_Code": "PL",
+    "Latitude": 52.25,
+    "Longitude": 21.0
+  },
+  {
+    "Zone_ID": "America/Miquelon",
+    "Country_Code": "PM",
+    "Latitude": 47.05,
+    "Longitude": -56.333333333333336
+  },
+  {
+    "Zone_ID": "Pacific/Pitcairn",
+    "Country_Code": "PN",
+    "Latitude": -25.066666666666666,
+    "Longitude": -130.08333333333334
+  },
+  {
+    "Zone_ID": "America/Puerto_Rico",
+    "Country_Code": "PR",
+    "Latitude": 195.43333333333334,
+    "Longitude": -76.36666666666667
+  },
+  {
+    "Zone_ID": "Asia/Gaza",
+    "Country_Code": "PS",
+    "Latitude": 31.5,
+    "Longitude": 34.46666666666667
+  },
+  {
+    "Zone_ID": "Asia/Hebron",
+    "Country_Code": "PS",
+    "Latitude": 316.3333333333333,
+    "Longitude": 44.03333333333333
+  },
+  {
+    "Zone_ID": "Europe/Lisbon",
+    "Country_Code": "PT",
+    "Latitude": 38.71666666666667,
+    "Longitude": -9.133333333333333
+  },
+  {
+    "Zone_ID": "Atlantic/Madeira",
+    "Country_Code": "PT",
+    "Latitude": 32.63333333333333,
+    "Longitude": -16.9
+  },
+  {
+    "Zone_ID": "Atlantic/Azores",
+    "Country_Code": "PT",
+    "Latitude": 37.733333333333334,
+    "Longitude": -25.666666666666668
+  },
+  {
+    "Zone_ID": "Pacific/Palau",
+    "Country_Code": "PW",
+    "Latitude": 7.333333333333333,
+    "Longitude": 134.48333333333332
+  },
+  {
+    "Zone_ID": "America/Asuncion",
+    "Country_Code": "PY",
+    "Latitude": -25.266666666666666,
+    "Longitude": -57.666666666666664
+  },
+  {
+    "Zone_ID": "Asia/Qatar",
+    "Country_Code": "QA",
+    "Latitude": 25.283333333333335,
+    "Longitude": 51.53333333333333
+  },
+  {
+    "Zone_ID": "Indian/Reunion",
+    "Country_Code": "RE",
+    "Latitude": -20.866666666666667,
+    "Longitude": 55.46666666666667
+  },
+  {
+    "Zone_ID": "Europe/Bucharest",
+    "Country_Code": "RO",
+    "Latitude": 44.43333333333333,
+    "Longitude": 26.1
+  },
+  {
+    "Zone_ID": "Europe/Belgrade",
+    "Country_Code": "RS",
+    "Latitude": 44.833333333333336,
+    "Longitude": 20.5
+  },
+  {
+    "Zone_ID": "Europe/Kaliningrad",
+    "Country_Code": "RU",
+    "Latitude": 54.71666666666667,
+    "Longitude": 20.5
+  },
+  {
+    "Zone_ID": "Europe/Moscow",
+    "Country_Code": "RU",
+    "Latitude": 562.6833333333333,
+    "Longitude": 98.73333333333333
+  },
+  {
+    "Zone_ID": "Europe/Simferopol",
+    "Country_Code": "UA",
+    "Latitude": 44.95,
+    "Longitude": 34.1
+  },
+  {
+    "Zone_ID": "Europe/Kirov",
+    "Country_Code": "RU",
+    "Latitude": 58.6,
+    "Longitude": 49.65
+  },
+  {
+    "Zone_ID": "Europe/Volgograd",
+    "Country_Code": "RU",
+    "Latitude": 48.733333333333334,
+    "Longitude": 44.416666666666664
+  },
+  {
+    "Zone_ID": "Europe/Astrakhan",
+    "Country_Code": "RU",
+    "Latitude": 46.35,
+    "Longitude": 48.05
+  },
+  {
+    "Zone_ID": "Europe/Saratov",
+    "Country_Code": "RU",
+    "Latitude": 51.56666666666667,
+    "Longitude": 46.03333333333333
+  },
+  {
+    "Zone_ID": "Europe/Ulyanovsk",
+    "Country_Code": "RU",
+    "Latitude": 54.333333333333336,
+    "Longitude": 48.4
+  },
+  {
+    "Zone_ID": "Europe/Samara",
+    "Country_Code": "RU",
+    "Latitude": 53.2,
+    "Longitude": 50.15
+  },
+  {
+    "Zone_ID": "Asia/Yekaterinburg",
+    "Country_Code": "RU",
+    "Latitude": 56.85,
+    "Longitude": 60.6
+  },
+  {
+    "Zone_ID": "Asia/Omsk",
+    "Country_Code": "RU",
+    "Latitude": 55.0,
+    "Longitude": 73.4
+  },
+  {
+    "Zone_ID": "Asia/Novosibirsk",
+    "Country_Code": "RU",
+    "Latitude": 55.03333333333333,
+    "Longitude": 82.91666666666667
+  },
+  {
+    "Zone_ID": "Asia/Barnaul",
+    "Country_Code": "RU",
+    "Latitude": 53.36666666666667,
+    "Longitude": 83.75
+  },
+  {
+    "Zone_ID": "Asia/Tomsk",
+    "Country_Code": "RU",
+    "Latitude": 56.5,
+    "Longitude": 84.96666666666667
+  },
+  {
+    "Zone_ID": "Asia/Novokuznetsk",
+    "Country_Code": "RU",
+    "Latitude": 53.75,
+    "Longitude": 87.11666666666666
+  },
+  {
+    "Zone_ID": "Asia/Krasnoyarsk",
+    "Country_Code": "RU",
+    "Latitude": 56.016666666666666,
+    "Longitude": 92.83333333333333
+  },
+  {
+    "Zone_ID": "Asia/Irkutsk",
+    "Country_Code": "RU",
+    "Latitude": 52.266666666666666,
+    "Longitude": 104.33333333333333
+  },
+  {
+    "Zone_ID": "Asia/Chita",
+    "Country_Code": "RU",
+    "Latitude": 52.05,
+    "Longitude": 113.46666666666667
+  },
+  {
+    "Zone_ID": "Asia/Yakutsk",
+    "Country_Code": "RU",
+    "Latitude": 62.0,
+    "Longitude": 129.66666666666666
+  },
+  {
+    "Zone_ID": "Asia/Khandyga",
+    "Country_Code": "RU",
+    "Latitude": 638.3833333333333,
+    "Longitude": 190.23333333333335
+  },
+  {
+    "Zone_ID": "Asia/Vladivostok",
+    "Country_Code": "RU",
+    "Latitude": 43.166666666666664,
+    "Longitude": 131.93333333333334
+  },
+  {
+    "Zone_ID": "Asia/Ust-Nera",
+    "Country_Code": "RU",
+    "Latitude": 648.6166666666667,
+    "Longitude": 165.26666666666665
+  },
+  {
+    "Zone_ID": "Asia/Magadan",
+    "Country_Code": "RU",
+    "Latitude": 59.56666666666667,
+    "Longitude": 150.8
+  },
+  {
+    "Zone_ID": "Asia/Sakhalin",
+    "Country_Code": "RU",
+    "Latitude": 46.96666666666667,
+    "Longitude": 142.7
+  },
+  {
+    "Zone_ID": "Asia/Srednekolymsk",
+    "Country_Code": "RU",
+    "Latitude": 67.46666666666667,
+    "Longitude": 153.71666666666667
+  },
+  {
+    "Zone_ID": "Asia/Kamchatka",
+    "Country_Code": "RU",
+    "Latitude": 53.016666666666666,
+    "Longitude": 158.65
+  },
+  {
+    "Zone_ID": "Asia/Anadyr",
+    "Country_Code": "RU",
+    "Latitude": 64.75,
+    "Longitude": 177.48333333333332
+  },
+  {
+    "Zone_ID": "Africa/Kigali",
+    "Country_Code": "RW",
+    "Latitude": -1.95,
+    "Longitude": 30.066666666666666
+  },
+  {
+    "Zone_ID": "Asia/Riyadh",
+    "Country_Code": "SA",
+    "Latitude": 24.633333333333333,
+    "Longitude": 46.71666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Guadalcanal",
+    "Country_Code": "SB",
+    "Latitude": -9.533333333333333,
+    "Longitude": 160.2
+  },
+  {
+    "Zone_ID": "Indian/Mahe",
+    "Country_Code": "SC",
+    "Latitude": -4.666666666666667,
+    "Longitude": 55.46666666666667
+  },
+  {
+    "Zone_ID": "Africa/Khartoum",
+    "Country_Code": "SD",
+    "Latitude": 15.6,
+    "Longitude": 32.53333333333333
+  },
+  {
+    "Zone_ID": "Europe/Stockholm",
+    "Country_Code": "SE",
+    "Latitude": 59.333333333333336,
+    "Longitude": 18.05
+  },
+  {
+    "Zone_ID": "Asia/Singapore",
+    "Country_Code": "SG",
+    "Latitude": 1.2833333333333332,
+    "Longitude": 103.85
+  },
+  {
+    "Zone_ID": "Atlantic/St_Helena",
+    "Country_Code": "SH",
+    "Latitude": -15.916666666666666,
+    "Longitude": -5.7
+  },
+  {
+    "Zone_ID": "Europe/Ljubljana",
+    "Country_Code": "SI",
+    "Latitude": 46.05,
+    "Longitude": 14.516666666666667
+  },
+  {
+    "Zone_ID": "Arctic/Longyearbyen",
+    "Country_Code": "SJ",
+    "Latitude": 78.0,
+    "Longitude": 16.0
+  },
+  {
+    "Zone_ID": "Europe/Bratislava",
+    "Country_Code": "SK",
+    "Latitude": 48.15,
+    "Longitude": 17.116666666666667
+  },
+  {
+    "Zone_ID": "Africa/Freetown",
+    "Country_Code": "SL",
+    "Latitude": 8.5,
+    "Longitude": -13.25
+  },
+  {
+    "Zone_ID": "Europe/San_Marino",
+    "Country_Code": "SM",
+    "Latitude": 43.916666666666664,
+    "Longitude": 12.466666666666667
+  },
+  {
+    "Zone_ID": "Africa/Dakar",
+    "Country_Code": "SN",
+    "Latitude": 14.666666666666666,
+    "Longitude": -17.433333333333334
+  },
+  {
+    "Zone_ID": "Africa/Mogadishu",
+    "Country_Code": "SO",
+    "Latitude": 2.066666666666667,
+    "Longitude": 45.36666666666667
+  },
+  {
+    "Zone_ID": "America/Paramaribo",
+    "Country_Code": "SR",
+    "Latitude": 5.833333333333333,
+    "Longitude": -55.166666666666664
+  },
+  {
+    "Zone_ID": "Africa/Juba",
+    "Country_Code": "SS",
+    "Latitude": 4.85,
+    "Longitude": 31.616666666666667
+  },
+  {
+    "Zone_ID": "Africa/Sao_Tome",
+    "Country_Code": "ST",
+    "Latitude": 0.3333333333333333,
+    "Longitude": 6.733333333333333
+  },
+  {
+    "Zone_ID": "America/El_Salvador",
+    "Country_Code": "SV",
+    "Latitude": 13.7,
+    "Longitude": -89.2
+  },
+  {
+    "Zone_ID": "America/Lower_Princes",
+    "Country_Code": "SX",
+    "Latitude": 185.08333333333334,
+    "Longitude": -67.16666666666667
+  },
+  {
+    "Zone_ID": "Asia/Damascus",
+    "Country_Code": "SY",
+    "Latitude": 33.5,
+    "Longitude": 36.3
+  },
+  {
+    "Zone_ID": "Africa/Mbabane",
+    "Country_Code": "SZ",
+    "Latitude": -26.3,
+    "Longitude": 31.1
+  },
+  {
+    "Zone_ID": "America/Grand_Turk",
+    "Country_Code": "TC",
+    "Latitude": 21.466666666666665,
+    "Longitude": -71.13333333333334
+  },
+  {
+    "Zone_ID": "Africa/Ndjamena",
+    "Country_Code": "TD",
+    "Latitude": 12.116666666666667,
+    "Longitude": 15.05
+  },
+  {
+    "Zone_ID": "Indian/Kerguelen",
+    "Country_Code": "TF",
+    "Latitude": -493.8333333333333,
+    "Longitude": 91.71666666666667
+  },
+  {
+    "Zone_ID": "Africa/Lome",
+    "Country_Code": "TG",
+    "Latitude": 6.133333333333334,
+    "Longitude": 1.2166666666666668
+  },
+  {
+    "Zone_ID": "Asia/Bangkok",
+    "Country_Code": "TH",
+    "Latitude": 13.75,
+    "Longitude": 100.51666666666667
+  },
+  {
+    "Zone_ID": "Asia/Dushanbe",
+    "Country_Code": "TJ",
+    "Latitude": 38.583333333333336,
+    "Longitude": 68.8
+  },
+  {
+    "Zone_ID": "Pacific/Fakaofo",
+    "Country_Code": "TK",
+    "Latitude": -9.366666666666667,
+    "Longitude": -171.23333333333332
+  },
+  {
+    "Zone_ID": "Asia/Dili",
+    "Country_Code": "TL",
+    "Latitude": -8.55,
+    "Longitude": 125.58333333333333
+  },
+  {
+    "Zone_ID": "Asia/Ashgabat",
+    "Country_Code": "TM",
+    "Latitude": 37.95,
+    "Longitude": 58.38333333333333
+  },
+  {
+    "Zone_ID": "Africa/Tunis",
+    "Country_Code": "TN",
+    "Latitude": 36.8,
+    "Longitude": 10.183333333333334
+  },
+  {
+    "Zone_ID": "Pacific/Tongatapu",
+    "Country_Code": "TO",
+    "Latitude": -223.33333333333334,
+    "Longitude": -195.0
+  },
+  {
+    "Zone_ID": "Europe/Istanbul",
+    "Country_Code": "TR",
+    "Latitude": 41.016666666666666,
+    "Longitude": 28.966666666666665
+  },
+  {
+    "Zone_ID": "America/Port_of_Spain",
+    "Country_Code": "TT",
+    "Latitude": 10.65,
+    "Longitude": -61.516666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Funafuti",
+    "Country_Code": "TV",
+    "Latitude": -8.516666666666667,
+    "Longitude": 179.21666666666667
+  },
+  {
+    "Zone_ID": "Asia/Taipei",
+    "Country_Code": "TW",
+    "Latitude": 25.05,
+    "Longitude": 121.5
+  },
+  {
+    "Zone_ID": "Africa/Dar_es_Salaam",
+    "Country_Code": "TZ",
+    "Latitude": -6.8,
+    "Longitude": 39.28333333333333
+  },
+  {
+    "Zone_ID": "Europe/Kyiv",
+    "Country_Code": "UA",
+    "Latitude": 50.43333333333333,
+    "Longitude": 30.516666666666666
+  },
+  {
+    "Zone_ID": "Africa/Kampala",
+    "Country_Code": "UG",
+    "Latitude": 0.31666666666666665,
+    "Longitude": 32.416666666666664
+  },
+  {
+    "Zone_ID": "Pacific/Midway",
+    "Country_Code": "UM",
+    "Latitude": 28.216666666666665,
+    "Longitude": -177.36666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Wake",
+    "Country_Code": "UM",
+    "Latitude": 19.283333333333335,
+    "Longitude": 166.61666666666667
+  },
+  {
+    "Zone_ID": "America/New_York",
+    "Country_Code": "US",
+    "Latitude": 408.18333333333334,
+    "Longitude": -74.38333333333334
+  },
+  {
+    "Zone_ID": "America/Detroit",
+    "Country_Code": "US",
+    "Latitude": 436.8833333333333,
+    "Longitude": -87.08333333333333
+  },
+  {
+    "Zone_ID": "America/Kentucky/Louisville",
+    "Country_Code": "US",
+    "Latitude": 389.5833333333333,
+    "Longitude": -160.56666666666666
+  },
+  {
+    "Zone_ID": "America/Kentucky/Monticello",
+    "Country_Code": "US",
+    "Latitude": 379.78333333333336,
+    "Longitude": -168.28333333333333
+  },
+  {
+    "Zone_ID": "America/Indiana/Indianapolis",
+    "Country_Code": "US",
+    "Latitude": 404.1,
+    "Longitude": -101.48333333333333
+  },
+  {
+    "Zone_ID": "America/Indiana/Vincennes",
+    "Country_Code": "US",
+    "Latitude": 384.6333333333333,
+    "Longitude": -139.38333333333333
+  },
+  {
+    "Zone_ID": "America/Indiana/Winamac",
+    "Country_Code": "US",
+    "Latitude": 415.0833333333333,
+    "Longitude": -146.18333333333334
+  },
+  {
+    "Zone_ID": "America/Indiana/Marengo",
+    "Country_Code": "US",
+    "Latitude": 385.8666666666667,
+    "Longitude": -120.01666666666667
+  },
+  {
+    "Zone_ID": "America/Indiana/Petersburg",
+    "Country_Code": "US",
+    "Latitude": 397.51666666666665,
+    "Longitude": -114.38333333333333
+  },
+  {
+    "Zone_ID": "America/Indiana/Vevay",
+    "Country_Code": "US",
+    "Latitude": 391.53333333333336,
+    "Longitude": -91.7
+  },
+  {
+    "Zone_ID": "America/Chicago",
+    "Country_Code": "US",
+    "Latitude": 416.6666666666667,
+    "Longitude": -152.0
+  },
+  {
+    "Zone_ID": "America/Indiana/Tell_City",
+    "Country_Code": "US",
+    "Latitude": 386.85,
+    "Longitude": -161.68333333333334
+  },
+  {
+    "Zone_ID": "America/Indiana/Knox",
+    "Country_Code": "US",
+    "Latitude": 423.4166666666667,
+    "Longitude": -148.16666666666666
+  },
+  {
+    "Zone_ID": "America/Menominee",
+    "Country_Code": "US",
+    "Latitude": 460.46666666666664,
+    "Longitude": -147.85
+  },
+  {
+    "Zone_ID": "America/North_Dakota/Center",
+    "Country_Code": "US",
+    "Latitude": 480.98333333333335,
+    "Longitude": -130.28333333333333
+  },
+  {
+    "Zone_ID": "America/North_Dakota/New_Salem",
+    "Country_Code": "US",
+    "Latitude": 465.7,
+    "Longitude": -141.65
+  },
+  {
+    "Zone_ID": "America/North_Dakota/Beulah",
+    "Country_Code": "US",
+    "Latitude": 480.18333333333334,
+    "Longitude": -178.33333333333331
+  },
+  {
+    "Zone_ID": "America/Denver",
+    "Country_Code": "US",
+    "Latitude": 401.01666666666665,
+    "Longitude": -202.38333333333333
+  },
+  {
+    "Zone_ID": "America/Boise",
+    "Country_Code": "US",
+    "Latitude": 443.81666666666666,
+    "Longitude": -136.15
+  },
+  {
+    "Zone_ID": "America/Phoenix",
+    "Country_Code": "US",
+    "Latitude": 342.9,
+    "Longitude": -119.06666666666666
+  },
+  {
+    "Zone_ID": "America/Los_Angeles",
+    "Country_Code": "US",
+    "Latitude": 345.1333333333333,
+    "Longitude": -141.9
+  },
+  {
+    "Zone_ID": "America/Anchorage",
+    "Country_Code": "US",
+    "Latitude": 616.0833333333334,
+    "Longitude": -239.01666666666665
+  },
+  {
+    "Zone_ID": "America/Juneau",
+    "Country_Code": "US",
+    "Latitude": 594.45,
+    "Longitude": -175.85
+  },
+  {
+    "Zone_ID": "America/Sitka",
+    "Country_Code": "US",
+    "Latitude": 571.5833333333334,
+    "Longitude": -165.11666666666667
+  },
+  {
+    "Zone_ID": "America/Metlakatla",
+    "Country_Code": "US",
+    "Latitude": 562.2833333333333,
+    "Longitude": -188.25
+  },
+  {
+    "Zone_ID": "America/Yakutat",
+    "Country_Code": "US",
+    "Latitude": 597.15,
+    "Longitude": -211.3
+  },
+  {
+    "Zone_ID": "America/Nome",
+    "Country_Code": "US",
+    "Latitude": 643.0666666666667,
+    "Longitude": -205.38333333333333
+  },
+  {
+    "Zone_ID": "America/Adak",
+    "Country_Code": "US",
+    "Latitude": 519.1333333333333,
+    "Longitude": -241.48333333333335
+  },
+  {
+    "Zone_ID": "Pacific/Honolulu",
+    "Country_Code": "US",
+    "Latitude": 224.75,
+    "Longitude": -242.5
+  },
+  {
+    "Zone_ID": "America/Montevideo",
+    "Country_Code": "UY",
+    "Latitude": -352.21666666666664,
+    "Longitude": -76.75
+  },
+  {
+    "Zone_ID": "Asia/Samarkand",
+    "Country_Code": "UZ",
+    "Latitude": 39.666666666666664,
+    "Longitude": 66.8
+  },
+  {
+    "Zone_ID": "Asia/Tashkent",
+    "Country_Code": "UZ",
+    "Latitude": 41.333333333333336,
+    "Longitude": 69.3
+  },
+  {
+    "Zone_ID": "Europe/Vatican",
+    "Country_Code": "VA",
+    "Latitude": 421.8,
+    "Longitude": 57.18333333333333
+  },
+  {
+    "Zone_ID": "America/St_Vincent",
+    "Country_Code": "VC",
+    "Latitude": 13.15,
+    "Longitude": -61.233333333333334
+  },
+  {
+    "Zone_ID": "America/Caracas",
+    "Country_Code": "VE",
+    "Latitude": 10.5,
+    "Longitude": -66.93333333333334
+  },
+  {
+    "Zone_ID": "America/Tortola",
+    "Country_Code": "VG",
+    "Latitude": 18.45,
+    "Longitude": -64.61666666666666
+  },
+  {
+    "Zone_ID": "America/St_Thomas",
+    "Country_Code": "VI",
+    "Latitude": 18.35,
+    "Longitude": -64.93333333333334
+  },
+  {
+    "Zone_ID": "Asia/Ho_Chi_Minh",
+    "Country_Code": "VN",
+    "Latitude": 10.75,
+    "Longitude": 106.66666666666667
+  },
+  {
+    "Zone_ID": "Pacific/Efate",
+    "Country_Code": "VU",
+    "Latitude": -17.666666666666668,
+    "Longitude": 168.41666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Wallis",
+    "Country_Code": "WF",
+    "Latitude": -13.3,
+    "Longitude": -176.16666666666666
+  },
+  {
+    "Zone_ID": "Pacific/Apia",
+    "Country_Code": "WS",
+    "Latitude": -13.833333333333334,
+    "Longitude": -171.73333333333332
+  },
+  {
+    "Zone_ID": "Asia/Aden",
+    "Country_Code": "YE",
+    "Latitude": 12.75,
+    "Longitude": 45.2
+  },
+  {
+    "Zone_ID": "Indian/Mayotte",
+    "Country_Code": "YT",
+    "Latitude": -12.783333333333333,
+    "Longitude": 45.233333333333334
+  },
+  {
+    "Zone_ID": "Africa/Johannesburg",
+    "Country_Code": "ZA",
+    "Latitude": -26.25,
+    "Longitude": 28.0
+  },
+  {
+    "Zone_ID": "Africa/Lusaka",
+    "Country_Code": "ZM",
+    "Latitude": -15.416666666666666,
+    "Longitude": 28.283333333333335
+  },
+  {
+    "Zone_ID": "Africa/Harare",
+    "Country_Code": "ZW",
+    "Latitude": -17.833333333333332,
+    "Longitude": 31.05
+  }
+]

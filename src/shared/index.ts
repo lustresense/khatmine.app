@@ -24,3 +24,5 @@ export * from './services/apiClient';
 export * from './hooks/useSyncEngine';
 export * from './context/AuthContext';
 export * from './context/KhatmineContext';
+export * from './domain/khatam';
+export * from './utils/storage';

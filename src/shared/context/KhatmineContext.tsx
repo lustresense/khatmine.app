@@ -9,7 +9,8 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { buildKhatamSchedule } from '../../features/onboarding/scheduleBuilder';
+import { buildKhatamSchedule } from '../domain/khatam';
+import { parsePersistedState } from '../utils/storage';
 import { PRODUCTS } from '../data/products';
 import { getCatalogWithCache, useSyncEngine } from '../hooks/useSyncEngine';
 import { translate } from '../i18n/translations';
@@ -46,25 +47,18 @@ export const DEFAULT_KHATMINE_STATE: KhatmineState = {
   checked: {},
   showSched: true,
   cart: {},
+  readerPage: 1,
+  bookmarkedPages: [],
+  demoCity: 'Jakarta',
+  demoHeading: 295,
 };
 
 function loadInitialState(): KhatmineState {
   try {
     const raw = localStorage.getItem(STATE_KEY) || localStorage.getItem(LEGACY_STATE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
-      return {
-        ...DEFAULT_KHATMINE_STATE,
-        ...parsed,
-        cart:
-          parsed.cart && typeof parsed.cart === 'object' && !Array.isArray(parsed.cart)
-            ? parsed.cart
-            : {},
-        checked:
-          parsed.checked && typeof parsed.checked === 'object' && !Array.isArray(parsed.checked)
-            ? parsed.checked
-            : {},
-      };
+      const parsed = parsePersistedState(raw);
+      return { ...DEFAULT_KHATMINE_STATE, ...parsed };
     }
   } catch {
     // ignore storage errors
@@ -266,32 +260,29 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const createPlan = useCallback(() => {
-    setState((prev) => {
-      const built = buildKhatamSchedule(prev);
-      const next: KhatmineState = {
-        ...prev,
-        result: built,
-        checked: {},
-        showSched: true,
-      };
+    const built = buildKhatamSchedule(state);
+    const next: KhatmineState = {
+      ...state,
+      result: built,
+      checked: {},
+      showSched: true,
+    };
+    setState(next);
 
-      saveProfileSync(user, getAuthToken, {
-        displayName: next.name,
-        kitabName: next.kitab,
-        totalPages: Number(next.total) || 604,
-        currentPage: Number(next.current) || 0,
-        targetMode: next.mode,
-        targetDays: Number(next.days) || built.days,
-        startDate: next.start || built.start,
-        endDate: next.end || built.end,
-        profileType: next.profile,
-        customSlots: next.custom,
-        planResult: built,
-      });
-
-      return next;
+    saveProfileSync(user, getAuthToken, {
+      displayName: next.name,
+      kitabName: next.kitab,
+      totalPages: Number(next.total) || 604,
+      currentPage: Number(next.current) || 0,
+      targetMode: next.mode,
+      targetDays: Number(next.days) || built.days,
+      startDate: next.start || built.start,
+      endDate: next.end || built.end,
+      profileType: next.profile,
+      customSlots: next.custom,
+      planResult: built,
     });
-  }, [user, getAuthToken, saveProfileSync]);
+  }, [state, user, getAuthToken, saveProfileSync]);
 
   const resetPlan = useCallback(() => {
     setState((prev) => ({
@@ -309,22 +300,16 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const toggleSession = useCallback(
     (sessionKey: string) => {
       setState((prev) => {
-        const updatedChecked = {
-          ...prev.checked,
-          [sessionKey]: !prev.checked[sessionKey],
-        };
         const next: KhatmineState = {
           ...prev,
-          checked: updatedChecked,
+          checked: { ...prev.checked, [sessionKey]: !prev.checked[sessionKey] },
         };
-
         syncProgressSync(user, getAuthToken, {
           currentPage: Number(next.current) || 0,
-          checklist: updatedChecked,
+          checklist: next.checked,
           lastReadDate: new Date().toISOString().split('T')[0],
           cart: next.cart,
         });
-
         return next;
       });
     },

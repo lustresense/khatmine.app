@@ -3,6 +3,8 @@ import React, { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AccountPage } from '../features/account';
 import { DashboardPage } from '../features/dashboard';
+import { QuranPage, ReaderPage } from '../features/quran';
+import { PrayerPage } from '../features/prayer';
 import { LandingPage } from '../features/landing';
 import { JadwalStep, PosisiStep, TargetStep } from '../features/onboarding';
 import { SchedulePage } from '../features/schedule';
@@ -10,18 +12,8 @@ import { CartDrawer, StorePage } from '../features/store';
 import { AppHeader, BottomTabBar, FooterProfileCard, Toast, useKhatmine } from '../shared';
 import { gsap } from '../shared/lib/gsap';
 import { useGsap } from '../shared/hooks/useGsap';
+import { ROUTE_ORDER, PROTECTED_PATHS } from '../shared/routes';
 import { AppProviders } from './providers';
-
-const PROTECTED_PATHS = ['/dashboard', '/schedule', '/store', '/account'];
-const ROUTE_ORDER: Record<string, number> = {
-  '/posisi': 0,
-  '/target': 1,
-  '/jadwal': 2,
-  '/dashboard': 3,
-  '/schedule': 4,
-  '/store': 5,
-  '/account': 6,
-};
 
 function AppShell() {
   const {
@@ -63,6 +55,9 @@ function AppShell() {
         <Route path="/target" element={<TargetStep />} />
         <Route path="/jadwal" element={<JadwalStep />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/quran" element={<QuranPage />} />
+        <Route path="/reader" element={<ReaderPage />} />
+        <Route path="/prayer" element={<PrayerPage />} />
         <Route path="/schedule" element={<SchedulePage />} />
         <Route path="/store" element={<StorePage />} />
         <Route path="/account" element={<AccountPage />} />
