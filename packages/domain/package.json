@@ -1,1 +1,12 @@
-{"name":"@khatmine/domain","version":"1.0.0","private":true,"type":"module","exports":{".":"./src/index.ts"}}
+{
+  "name": "@khatmine/domain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "adhan": "^4.4.6"
+  }
+}

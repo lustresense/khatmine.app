@@ -1,9 +1,30 @@
-export interface PrayerTime { name: string; at: string; active?: boolean }
-/** Demo schedule for the prototype; not a live religious timetable. */
-export function getDemoPrayerTimes(now = new Date()): PrayerTime[] {
-  const current = now.getHours() * 60 + now.getMinutes();
-  const rows: PrayerTime[] = [['Subuh','04:32'],['Zuhur','11:52'],['Asar','15:12'],['Magrib','17:48'],['Isya','18:58']].map(([name,at]) => ({ name, at }));
-  const upcoming = rows.findIndex(({at}) => { const [h,m]=at.split(':').map(Number); return h*60+m >= current; });
-  if (upcoming >= 0) rows[upcoming].active = true;
-  return rows;
+import { INDONESIA_CITIES, calculatePrayerTimes } from "@khatmine/domain";
+
+export interface PrayerTime {
+  name: string;
+  at: string;
+  active?: boolean;
 }
+
+export function getActualPrayerTimes(cityName: string = "Jakarta"): { city: string; times: PrayerTime[]; nextPrayer: { name: string; time: string } } {
+  const city = INDONESIA_CITIES.find(c => c.name.toLowerCase() === cityName.toLowerCase()) || INDONESIA_CITIES[0];
+  const res = calculatePrayerTimes(city);
+
+  const timesList: PrayerTime[] = [
+    { name: "Subuh", at: res.times.fajr, active: res.nextPrayer.name === "Subuh" },
+    { name: "Terbit", at: res.times.sunrise, active: res.nextPrayer.name === "Terbit" },
+    { name: "Dzuhur", at: res.times.dhuhr, active: res.nextPrayer.name === "Dzuhur" },
+    { name: "Ashar", at: res.times.asr, active: res.nextPrayer.name === "Ashar" },
+    { name: "Maghrib", at: res.times.maghrib, active: res.nextPrayer.name === "Maghrib" },
+    { name: "Isya", at: res.times.isha, active: res.nextPrayer.name === "Isya" },
+  ];
+
+  return {
+    city: city.name,
+    times: timesList,
+    nextPrayer: res.nextPrayer,
+  };
+}
+
+// Backward compatibility export
+export const getDemoPrayerTimes = () => getActualPrayerTimes().times;

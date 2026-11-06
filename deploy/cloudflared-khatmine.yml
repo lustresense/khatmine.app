@@ -1,0 +1,20 @@
+# Cloudflare Tunnel Configuration for Khatmine (Zero Public Ingress)
+tunnel: bc0d5e0d-673d-49cc-b5b9-538779ddada6
+credentials-file: /etc/cloudflared/bc0d5e0d-673d-49cc-b5b9-538779ddada6.json
+
+ingress:
+  # Backend API Routes -> Bun loopback
+  - hostname: khatmine.lustresense.me
+    path: /api/*
+    service: http://127.0.0.1:3000
+
+  - hostname: khatmine.lustresense.me
+    path: /healthz
+    service: http://127.0.0.1:3000
+
+  # Static Web Frontend -> Apps client dist folder
+  - hostname: khatmine.lustresense.me
+    service: http_status:200
+
+  # Fallback 404
+  - service: http_status:404

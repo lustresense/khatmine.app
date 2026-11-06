@@ -1,61 +1,64 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { useKhatmine } from '../../shared/context/KhatmineContext';
-
-interface BookItem {
-  title: string;
-  detail: string;
-  count: string;
-}
-
-function BookCard({ book, actionLabel }: { book: BookItem; actionLabel: string }) {
-  return (
-    <article className="card k-card">
-      <div className="k-book">
-        <div className="k-book-art" aria-hidden="true">۞</div>
-        <div>
-          <span className="k-label">{book.count}</span>
-          <h2>{book.title}</h2>
-          <p>{book.detail}</p>
-          <div className="k-btnrow">
-            <Link className="btn ink" to="/reader">{actionLabel}</Link>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { useKhatmine } from "../../shared/context/KhatmineContext";
+import { CHAPTERS } from "@khatmine/domain";
 
 export const QuranPage: React.FC = () => {
-  const { lang } = useKhatmine();
-  const isEnglish = lang === 'en';
-  const books: BookItem[] = isEnglish
-    ? [
-        { title: "The Qur'an", detail: '114 surahs', count: '604 pages' },
-        { title: 'Tafsir Ibn Kathir', detail: 'Tafsir summary', count: '30 juz' },
-        { title: 'Kemenag Translation', detail: 'Indonesian translation', count: '114 surahs' },
-      ]
-    : [
-        { title: "Al-Qur'an", detail: '114 surah', count: '604 halaman' },
-        { title: 'Tafsir Ibnu Katsir', detail: 'Ringkasan tafsir', count: '30 juz' },
-        { title: 'Terjemah Kemenag', detail: 'Bahasa Indonesia', count: '114 surah' },
-      ];
+  const { lang, updateState } = useKhatmine();
+  const isEnglish = lang === "en";
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredChapters = CHAPTERS.filter(c =>
+    c.transliteration.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    c.translation.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    String(c.id).includes(searchTerm)
+  );
 
   return (
     <section className="sec">
       <div className="wrap">
-        <p className="kicker">{isEnglish ? 'LIBRARY' : 'PERPUSTAKAAN'}</p>
-        <h1 className="ttl">{isEnglish ? 'Book catalog' : 'Katalog Kitab'}</h1>
+        <p className="kicker">{isEnglish ? "LIBRARY" : "PERPUSTAKAAN"}</p>
+        <h1 className="ttl">{isEnglish ? "Al-Qur'an Al-Kareem" : "Al-Qur'an Al-Karim"}</h1>
         <p className="lede">
-          {isEnglish ? 'Choose a book to start reading.' : 'Pilih kitab untuk mulai membaca.'}
+          {isEnglish
+            ? "114 Surahs from the official Tanzil and Kemenag dataset."
+            : "114 Surah bersumber dari dataset resmi Tanzil & Kemenag RI."}
         </p>
-        <div className="k-bookshelf">
-          {books.map((book) => (
-            <BookCard
-              key={book.title}
-              book={book}
-              actionLabel={isEnglish ? 'Open book' : 'Buka kitab'}
-            />
+
+        <div className="k-search-box" style={{ marginBottom: "1.5rem" }}>
+          <input
+            type="text"
+            className="input"
+            style={{ width: "100%", padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--border-color, #ccc)" }}
+            placeholder={isEnglish ? "Search surah by name or number..." : "Cari surah berdasarkan nama atau nomor..."}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+
+        <div className="k-bookshelf" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1rem" }}>
+          {filteredChapters.map((ch) => (
+            <article key={ch.id} className="card k-card" style={{ padding: "1rem", borderRadius: "10px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <div>
+                  <span className="k-label" style={{ fontWeight: 600, opacity: 0.7 }}>No. {ch.id}</span>
+                  <h2 style={{ margin: "0.25rem 0", fontSize: "1.15rem" }}>{ch.transliteration}</h2>
+                  <p style={{ margin: 0, fontSize: "0.85rem", opacity: 0.8 }}>{ch.translation} ({ch.total_verses} ayat)</p>
+                </div>
+                <div style={{ fontSize: "1.5rem", fontFamily: "Traditional Arabic, serif" }} dir="rtl">
+                  {ch.name}
+                </div>
+              </div>
+              <div style={{ marginTop: "1rem" }}>
+                <Link
+                  className="btn ink"
+                  to="/reader"
+                  onClick={() => updateState({ readerChapter: ch.id } as any)}
+                >
+                  {isEnglish ? "Read Surah" : "Buka Surah"}
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
       </div>
