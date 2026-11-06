@@ -31,6 +31,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
 
+## [0.0.2] - 2026-11-06
+
+### Added
+- Monorepo Bun workspaces (`apps/*`, `packages/*`) dengan `bunfig.toml` dan `tsconfig.base.json`.
+- Paket pure domain `packages/domain/` memuat scheduler khatam, kalkulasi progress, profiles, dan calendar/clock helpers tanpa dependensi UI/DOM/DB.
+- Paket kontrak & platform `packages/contracts/` dan `packages/platform/` menyediakan runtime schema envelopes dan interface ports (storage, auth, network, location).
+- Paket backend `apps/api/` berbasis Bun.serve menggantikan Express backend lama dan Astro API routes.
+- Paket client `apps/client/` berbasis Preact + Vite (@preact/preset-vite) dengan UI parity penuh.
+
+### Fixed
+- **Critical A1:** Validasi auth fail-closed di backend; `AUTH_MODE=mock` ditolak keras di mode production. Derive UID hanya dari verified Firebase token, mengabaikan header spoofing.
+- **High A2:** Item antrean sync outbox wajib ber-scope `accountId`, mencegah replay antrean offline antar-akun saat switch user.
+- **High A3:** Perbaikan stale closure pada `toggleSession` / checklist menggunakan functional updater `setState(prev => ...)`.
+
+### Changed
+- Hapus tumpukan legacy yang tidak digunakan lagi: `astro.config.mjs`, `backend/`, `src/`, dan `package-lock.json`.
+- Build dan test sekarang 100% menggunakan Bun tooling (`bun test` 18/18 pass, `bun run build:client` exit 0).
+
+
 ## [0.1.0] - 2026-10-22
 
 ### Added
