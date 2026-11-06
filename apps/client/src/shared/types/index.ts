@@ -44,7 +44,16 @@ export type IconName =
   | 'cog'
   | 'video'
   | 'insta'
-  | 'flag';
+  | 'flag'
+  | 'search'
+  | 'map-pin'
+  | 'compass'
+  | 'bookmark'
+  | 'star'
+  | 'star-filled'
+  | 'sliders'
+  | 'book-open'
+  | 'kaaba';;
 
 export interface ReadingSlotRatio {
   name: string;

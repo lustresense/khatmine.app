@@ -10,6 +10,61 @@ export interface IconProps {
 export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' }) => {
   const renderPaths = () => {
     switch (name) {
+      case 'search':
+        return (
+          <>
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </>
+        );
+      case 'map-pin':
+        return (
+          <>
+            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+            <circle cx="12" cy="10" r="3" />
+          </>
+        );
+      case 'compass':
+        return (
+          <>
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </>
+        );
+      case 'bookmark':
+        return <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />;
+      case 'star':
+        return <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />;
+      case 'star-filled':
+        return <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="currentColor" />;
+      case 'sliders':
+        return (
+          <>
+            <line x1="4" x2="4" y1="21" y2="14" />
+            <line x1="4" x2="4" y1="10" y2="3" />
+            <line x1="12" x2="12" y1="21" y2="12" />
+            <line x1="12" x2="12" y1="8" y2="3" />
+            <line x1="20" x2="20" y1="21" y2="16" />
+            <line x1="20" x2="20" y1="12" y2="3" />
+            <line x1="1" x2="7" y1="14" y2="14" />
+            <line x1="9" x2="15" y1="8" y2="8" />
+            <line x1="17" x2="23" y1="16" y2="16" />
+          </>
+        );
+      case 'kaaba':
+        return (
+          <>
+            <rect x="4" y="5" width="16" height="15" rx="1.5" fill="currentColor" stroke="none" />
+            <line x1="4" x2="20" y1="9" stroke="var(--bg-app, #F1F3DC)" strokeWidth="1.5" />
+          </>
+        );
+      case 'book-open':
+        return (
+          <>
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </>
+        );
       case 'book':
         return <path d="M12 7v14M3 5.5C6 4 9 4.4 12 6v14c-3-1.6-6-2-9-.5zM21 5.5c-3-1.5-6-1.1-9 .5v14c3-1.6 6-2 9-.5z" />;
       case 'clock':
@@ -26,7 +81,6 @@ export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' })
             <circle cx="12" cy="10" r="2.5" />
           </>
         );
-
       case 'sun':
         return (
           <>
@@ -163,9 +217,11 @@ export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' })
         return (
           <>
             <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-            <line x1="4" x2="4" y1="22" y2="15" />
+            <line x1="4" x2="20" y1="15" />
           </>
         );
+      default:
+        return null;
     }
   };
 

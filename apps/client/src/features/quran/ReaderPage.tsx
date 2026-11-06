@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useKhatmine } from "../../shared/context/KhatmineContext";
+import { Icon } from "../../shared/components/ui/Icon";
 import { getPageVerses, getChapterMeta, TOTAL_PAGES, type AyahItem } from "@khatmine/domain";
 
 export const ReaderPage: React.FC = () => {
@@ -10,11 +11,14 @@ export const ReaderPage: React.FC = () => {
   const currentPage = Math.max(1, Math.min(TOTAL_PAGES, (state as any).readerPage || 1));
   const verses = getPageVerses(currentPage);
 
-  // First verse determines surah info
   const firstVerse = verses[0] || { chapter: 1, verse: 1 };
-  const currentChapter = getChapterMeta(firstVerse.chapter) || { id: 1, name: "الفاتحة", transliteration: "Al-Fatihah", translation: "Pembukaan" };
+  const currentChapter = getChapterMeta(firstVerse.chapter) || {
+    id: 1,
+    name: "الفاتحة",
+    transliteration: "Al-Fatihah",
+    translation: "Pembukaan",
+  };
 
-  // UI States
   const [fontSize, setFontSize] = useState<"normal" | "large" | "xlarge">("normal");
   const [showSettings, setShowSettings] = useState(false);
   const [selectedAyah, setSelectedAyah] = useState<AyahItem | null>(null);
@@ -22,7 +26,6 @@ export const ReaderPage: React.FC = () => {
 
   useEffect(() => {
     setPageInput(String(currentPage));
-    // Record last read page
     updateState({ lastReadPage: currentPage } as any);
   }, [currentPage]);
 
@@ -46,9 +49,9 @@ export const ReaderPage: React.FC = () => {
   const isEnglish = lang === "en";
 
   const fontSizes = {
-    normal: "clamp(1.4rem, 4vw, 1.85rem)",
-    large: "clamp(1.65rem, 4.5vw, 2.15rem)",
-    xlarge: "clamp(1.9rem, 5vw, 2.5rem)",
+    normal: "clamp(1.45rem, 4vw, 1.95rem)",
+    large: "clamp(1.7rem, 4.8vw, 2.25rem)",
+    xlarge: "clamp(1.95rem, 5.5vw, 2.6rem)",
   };
 
   return (
@@ -66,7 +69,7 @@ export const ReaderPage: React.FC = () => {
         flexDirection: "column",
         justifyContent: "space-between",
         boxSizing: "border-box",
-        padding: "calc(10px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px))",
+        padding: "calc(12px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px))",
       }}
     >
       {/* 1. Header Mushaf Minimalis */}
@@ -75,20 +78,32 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          paddingBottom: "8px",
+          paddingBottom: "10px",
           borderBottom: "1px solid var(--border, #D3DDB8)",
-          fontSize: "0.85rem",
+          fontSize: "0.9rem",
           fontWeight: 600,
-          opacity: 0.85,
+          opacity: 0.9,
         }}
       >
-        <div>
-          <span>{currentChapter.transliteration}</span>
-          <span style={{ margin: "0 6px" }}>·</span>
-          <span dir="rtl" style={{ fontFamily: "'Amiri', serif" }}>{currentChapter.name}</span>
-        </div>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <span>Halaman {currentPage}</span>
+          <button
+            type="button"
+            className="ibtn"
+            onClick={() => navigate("/quran")}
+            style={{ width: "36px", height: "36px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}
+            title={isEnglish ? "Back to Quran Hub" : "Kembali ke Pusat Quran"}
+          >
+            <Icon name="chev-left" size={20} />
+          </button>
+          <span>{currentChapter.transliteration}</span>
+          <span style={{ opacity: 0.4 }}>|</span>
+          <span dir="rtl" style={{ fontFamily: "'Amiri', serif", fontSize: "1.05rem" }}>
+            {currentChapter.name}
+          </span>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <span style={{ opacity: 0.8 }}>Halaman {currentPage}</span>
           <button
             type="button"
             onClick={toggleBookmark}
@@ -96,13 +111,17 @@ export const ReaderPage: React.FC = () => {
               background: "none",
               border: "none",
               cursor: "pointer",
-              fontSize: "1.1rem",
+              padding: "6px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               color: isBookmarked ? "#d97706" : "inherit",
-              padding: "2px 4px",
+              minWidth: "44px",
+              minHeight: "44px",
             }}
-            title="Tandai Halaman Ini"
+            title={isBookmarked ? "Hapus Penanda" : "Tandai Halaman"}
           >
-            {isBookmarked ? "★" : "☆"}
+            <Icon name={isBookmarked ? "star-filled" : "star"} size={20} />
           </button>
         </div>
       </header>
@@ -114,23 +133,23 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          margin: "16px 0",
+          margin: "14px 0",
           background: "var(--bg-panel, #FBFCF1)",
           borderRadius: "16px",
           border: "1px solid var(--border, #D3DDB8)",
-          padding: "20px 16px",
-          boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
+          padding: "22px 18px",
+          boxShadow: "0 2px 12px rgba(0,0,0,0.03)",
         }}
       >
-        {/* Basmalah jika awal surah (kecuali At-Taubah & Al-Fatihah yg sdh ada di ayat 1) */}
+        {/* Basmalah pembuka surah */}
         {verses.some((v) => v.verse === 1 && v.chapter !== 1 && v.chapter !== 9) && (
           <div
             dir="rtl"
             style={{
               textAlign: "center",
               fontFamily: "'Amiri', 'Traditional Arabic', serif",
-              fontSize: "1.6rem",
-              marginBottom: "1rem",
+              fontSize: "1.65rem",
+              marginBottom: "1.25rem",
               color: "var(--accent-text, #2B6436)",
             }}
           >
@@ -145,22 +164,28 @@ export const ReaderPage: React.FC = () => {
             textJustify: "kashida",
             fontFamily: "'Amiri', 'Traditional Arabic', serif",
             fontSize: fontSizes[fontSize],
-            lineHeight: "2.4",
-            wordSpacing: "4px",
+            lineHeight: "2.45",
+            wordSpacing: "3px",
           }}
         >
           {verses.map((ayah) => (
             <span
               key={`${ayah.chapter}:${ayah.verse}`}
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedAyah(ayah)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") setSelectedAyah(ayah);
+              }}
               style={{
                 cursor: "pointer",
-                padding: "2px 2px",
+                padding: "2px 4px",
                 borderRadius: "4px",
-                transition: "background 0.2s",
                 display: "inline",
+                WebkitTapHighlightColor: "rgba(62,122,71,0.25)",
+                transition: "background 0.15s ease",
               }}
-              className="mushaf-ayah-span"
+              className="mushaf-ayah-interactive"
               title={`Klik untuk arti Surah ${ayah.chapter}:${ayah.verse}`}
             >
               {ayah.textUthmaniNumbered}{" "}
@@ -175,7 +200,7 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          paddingTop: "8px",
+          paddingTop: "10px",
           borderTop: "1px solid var(--border, #D3DDB8)",
           fontSize: "0.85rem",
         }}
@@ -185,12 +210,21 @@ export const ReaderPage: React.FC = () => {
           type="button"
           disabled={currentPage <= 1}
           onClick={() => changePage(currentPage - 1)}
-          style={{ padding: "6px 14px", borderRadius: "8px", fontSize: "0.85rem" }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            minHeight: "44px",
+            padding: "8px 16px",
+            borderRadius: "10px",
+            fontSize: "0.85rem",
+          }}
         >
-          {isEnglish ? "← Prev" : "← Hal Sebelumnya"}
+          <Icon name="chev-left" size={16} />
+          {isEnglish ? "Prev" : "Sebelumnya"}
         </button>
 
-        <span style={{ opacity: 0.75, fontWeight: 500 }}>
+        <span style={{ opacity: 0.8, fontWeight: 600 }}>
           {currentPage} / {TOTAL_PAGES}
         </span>
 
@@ -199,9 +233,18 @@ export const ReaderPage: React.FC = () => {
           type="button"
           disabled={currentPage >= TOTAL_PAGES}
           onClick={() => changePage(currentPage + 1)}
-          style={{ padding: "6px 14px", borderRadius: "8px", fontSize: "0.85rem" }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            minHeight: "44px",
+            padding: "8px 16px",
+            borderRadius: "10px",
+            fontSize: "0.85rem",
+          }}
         >
-          {isEnglish ? "Next →" : "Hal Berikutnya →"}
+          {isEnglish ? "Next" : "Berikutnya"}
+          <Icon name="chev-right" size={16} />
         </button>
       </footer>
 
@@ -209,7 +252,7 @@ export const ReaderPage: React.FC = () => {
       <div
         style={{
           position: "fixed",
-          bottom: "calc(20px + env(safe-area-inset-bottom, 0px))",
+          bottom: "calc(22px + env(safe-area-inset-bottom, 0px))",
           right: "20px",
           zIndex: 9999,
         }}
@@ -219,55 +262,72 @@ export const ReaderPage: React.FC = () => {
           onClick={() => setShowSettings(!showSettings)}
           aria-label="Pengaturan Mushaf"
           style={{
-            width: "48px",
-            height: "48px",
+            width: "52px",
+            height: "52px",
             borderRadius: "50%",
-            background: "rgba(30, 43, 34, 0.75)",
-            backdropFilter: "blur(10px)",
-            WebkitBackdropFilter: "blur(10px)",
+            background: "rgba(30, 43, 34, 0.85)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
             border: "1px solid rgba(255, 255, 255, 0.3)",
-            boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+            boxShadow: "0 6px 20px rgba(0,0,0,0.25)",
             color: "#fff",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
             outline: "none",
-            transition: "transform 0.15s ease",
+            touchAction: "manipulation",
           }}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
+          <Icon name="sliders" size={22} />
         </button>
 
-        {/* 5. Pop-Up Settings (AssistiveTouch Menu) */}
+        {/* 5. Pop-Up Settings Menu */}
         {showSettings && (
           <div
             style={{
               position: "absolute",
-              bottom: "60px",
+              bottom: "64px",
               right: "0",
-              width: "260px",
+              width: "270px",
               background: "var(--bg-panel, #FBFCF1)",
               border: "1px solid var(--border, #D3DDB8)",
               borderRadius: "16px",
-              boxShadow: "0 10px 30px rgba(0,0,0,0.18)",
+              boxShadow: "0 12px 35px rgba(0,0,0,0.2)",
               padding: "16px",
               color: "var(--text, #1E2B22)",
               fontSize: "0.9rem",
               zIndex: 10000,
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", borderBottom: "1px solid var(--border, #eee)", paddingBottom: "6px" }}>
-              <b>Pengaturan Mushaf</b>
-              <button type="button" onClick={() => setShowSettings(false)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "1.1rem" }}>✕</button>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "12px",
+                borderBottom: "1px solid var(--border, #eee)",
+                paddingBottom: "8px",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700 }}>
+                <Icon name="sliders" size={16} />
+                <span>Pengaturan Mushaf</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSettings(false)}
+                style={{ background: "none", border: "none", cursor: "pointer", padding: "4px", display: "flex" }}
+              >
+                <Icon name="x" size={18} />
+              </button>
             </div>
 
             {/* Lompat Halaman */}
-            <div style={{ marginBottom: "12px" }}>
-              <label style={{ fontSize: "0.8rem", opacity: 0.8, display: "block", marginBottom: "4px" }}>Lompat ke Halaman:</label>
+            <div style={{ marginBottom: "14px" }}>
+              <label style={{ fontSize: "0.8rem", opacity: 0.8, display: "block", marginBottom: "6px" }}>
+                Lompat ke Halaman (1–604):
+              </label>
               <div style={{ display: "flex", gap: "6px" }}>
                 <input
                   type="number"
@@ -275,49 +335,103 @@ export const ReaderPage: React.FC = () => {
                   max="604"
                   value={pageInput}
                   onChange={(e) => setPageInput(e.target.value)}
-                  style={{ width: "100%", padding: "4px 8px", borderRadius: "6px", border: "1px solid var(--border, #ccc)" }}
+                  style={{
+                    flex: 1,
+                    padding: "8px 10px",
+                    borderRadius: "8px",
+                    border: "1px solid var(--border, #ccc)",
+                    fontSize: "0.9rem",
+                  }}
                 />
                 <button
                   type="button"
-                  className="btn"
+                  className="btn ink"
                   onClick={() => {
                     const p = parseInt(pageInput, 10);
-                    if (p >= 1 && p <= 604) changePage(p);
+                    if (p >= 1 && p <= 604) {
+                      changePage(p);
+                      setShowSettings(false);
+                    }
                   }}
-                  style={{ padding: "4px 10px", fontSize: "0.8rem" }}
+                  style={{ padding: "8px 12px", fontSize: "0.85rem", minHeight: "40px" }}
                 >
-                  Buka
+                  <Icon name="book-open" size={16} />
                 </button>
               </div>
             </div>
 
             {/* Ukuran Font Arab */}
-            <div style={{ marginBottom: "12px" }}>
-              <label style={{ fontSize: "0.8rem", opacity: 0.8, display: "block", marginBottom: "4px" }}>Ukuran Huruf:</label>
+            <div style={{ marginBottom: "14px" }}>
+              <label style={{ fontSize: "0.8rem", opacity: 0.8, display: "block", marginBottom: "6px" }}>
+                Ukuran Huruf Arab:
+              </label>
               <div style={{ display: "flex", gap: "4px" }}>
-                <button type="button" className={`btn ${fontSize === "normal" ? "ink" : ""}`} onClick={() => setFontSize("normal")} style={{ flex: 1, padding: "4px", fontSize: "0.8rem" }}>Normal</button>
-                <button type="button" className={`btn ${fontSize === "large" ? "ink" : ""}`} onClick={() => setFontSize("large")} style={{ flex: 1, padding: "4px", fontSize: "0.8rem" }}>Besar</button>
-                <button type="button" className={`btn ${fontSize === "xlarge" ? "ink" : ""}`} onClick={() => setFontSize("xlarge")} style={{ flex: 1, padding: "4px", fontSize: "0.8rem" }}>Ekstra</button>
+                <button
+                  type="button"
+                  className={`btn ${fontSize === "normal" ? "ink" : ""}`}
+                  onClick={() => setFontSize("normal")}
+                  style={{ flex: 1, padding: "6px", fontSize: "0.8rem", minHeight: "36px" }}
+                >
+                  Normal
+                </button>
+                <button
+                  type="button"
+                  className={`btn ${fontSize === "large" ? "ink" : ""}`}
+                  onClick={() => setFontSize("large")}
+                  style={{ flex: 1, padding: "6px", fontSize: "0.8rem", minHeight: "36px" }}
+                >
+                  Besar
+                </button>
+                <button
+                  type="button"
+                  className={`btn ${fontSize === "xlarge" ? "ink" : ""}`}
+                  onClick={() => setFontSize("xlarge")}
+                  style={{ flex: 1, padding: "6px", fontSize: "0.8rem", minHeight: "36px" }}
+                >
+                  Ekstra
+                </button>
               </div>
             </div>
 
-            {/* Tombol Aksi */}
-            <div style={{ borderTop: "1px solid var(--border, #eee)", paddingTop: "10px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            {/* Aksi Tambahan */}
+            <div style={{ borderTop: "1px solid var(--border, #eee)", paddingTop: "10px", display: "flex", flexDirection: "column", gap: "8px" }}>
               <button
                 type="button"
                 className="btn"
-                onClick={toggleBookmark}
-                style={{ width: "100%", textAlign: "left", padding: "6px 10px", fontSize: "0.85rem" }}
+                onClick={() => {
+                  toggleBookmark();
+                  setShowSettings(false);
+                }}
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "8px 12px",
+                  fontSize: "0.85rem",
+                  minHeight: "40px",
+                }}
               >
-                {isBookmarked ? "★ Hapus Penanda Hal Ini" : "☆ Tandai Halaman Ini"}
+                <Icon name={isBookmarked ? "star-filled" : "star"} size={16} />
+                <span>{isBookmarked ? "Hapus Penanda Halaman Ini" : "Tandai Halaman Ini"}</span>
               </button>
+
               <button
                 type="button"
                 className="btn"
                 onClick={() => navigate("/quran")}
-                style={{ width: "100%", textAlign: "left", padding: "6px 10px", fontSize: "0.85rem" }}
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "8px 12px",
+                  fontSize: "0.85rem",
+                  minHeight: "40px",
+                }}
               >
-                📖 Buka Katalog Surah / Book List
+                <Icon name="book" size={16} />
+                <span>Katalog Surah & Book List</span>
               </button>
             </div>
           </div>
@@ -330,7 +444,7 @@ export const ReaderPage: React.FC = () => {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(0, 0, 0, 0.4)",
+            background: "rgba(0, 0, 0, 0.45)",
             zIndex: 10001,
             display: "flex",
             flexDirection: "column",
@@ -346,29 +460,72 @@ export const ReaderPage: React.FC = () => {
               padding: "20px",
               maxHeight: "70vh",
               overflowY: "auto",
-              boxShadow: "0 -4px 25px rgba(0,0,0,0.2)",
+              boxShadow: "0 -6px 30px rgba(0,0,0,0.2)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-              <span className="badge" style={{ padding: "4px 8px", borderRadius: "6px", background: "var(--accent-soft, #DDE8C4)", color: "var(--accent-text, #2B6436)", fontWeight: 600 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "14px",
+              }}
+            >
+              <span
+                className="badge"
+                style={{
+                  padding: "4px 10px",
+                  borderRadius: "6px",
+                  background: "var(--accent-soft, #DDE8C4)",
+                  color: "var(--accent-text, #2B6436)",
+                  fontWeight: 700,
+                  fontSize: "0.85rem",
+                }}
+              >
                 Surah {selectedAyah.chapter}:{selectedAyah.verse}
               </span>
-              <button type="button" onClick={() => setSelectedAyah(null)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "1.2rem" }}>✕</button>
+              <button
+                type="button"
+                onClick={() => setSelectedAyah(null)}
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  padding: "6px",
+                  display: "flex",
+                  minWidth: "44px",
+                  minHeight: "44px",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+                aria-label="Tutup"
+              >
+                <Icon name="x" size={20} />
+              </button>
             </div>
 
-            <p dir="rtl" style={{ fontSize: "1.6rem", lineHeight: "2.2", fontFamily: "'Amiri', serif", marginBottom: "12px", textAlign: "right" }}>
+            <p
+              dir="rtl"
+              style={{
+                fontSize: "1.65rem",
+                lineHeight: "2.3",
+                fontFamily: "'Amiri', serif",
+                marginBottom: "14px",
+                textAlign: "right",
+              }}
+            >
               {selectedAyah.textUthmaniNumbered}
             </p>
 
             {selectedAyah.transliteration && (
-              <p style={{ fontStyle: "italic", fontSize: "0.95rem", opacity: 0.85, marginBottom: "8px" }}>
+              <p style={{ fontStyle: "italic", fontSize: "0.95rem", opacity: 0.85, marginBottom: "8px", lineHeight: "1.5" }}>
                 {selectedAyah.transliteration}
               </p>
             )}
 
             {selectedAyah.translationId && (
-              <p style={{ fontSize: "1rem", lineHeight: "1.5", margin: 0, color: "var(--text, #1E2B22)" }}>
+              <p style={{ fontSize: "1rem", lineHeight: "1.6", margin: 0, color: "var(--text, #1E2B22)" }}>
                 {selectedAyah.translationId}
               </p>
             )}
