@@ -31,6 +31,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
 
+## [0.0.4] - 2026-11-06
+
+### Added
+- Engine Mushaf Madinah 604 Halaman di `packages/domain/src/quran/` (`page_map.json`, `getPageVerses`).
+- Penomoran ayat Arab di ujung setiap ayat (`formatAyahMarker` dengan simbol `۝` ۝ + angka Arab timur `١`, `٢`, dst.).
+- UI Mushaf Per Halaman murni teks Arab di `ReaderPage.tsx` tanpa terjemahan/latin di lembar bacaan.
+- Floating AssistiveTouch transparan ala iPhone di pojok layar dengan menu pop-up settings (lompat halaman, ukuran huruf, bookmark).
+- Drawer terjemahan terpisah yang muncul saat ayat di-tap (terjemahan Kemenag RI + transliterasi).
+- Quran Hub di `QuranPage.tsx` dengan Book List (Lanjut Jadwal Khatam, Bookmark Pribadi, Buka Halaman Bebas 1-604, dan Indeks 114 Surah).
+- Auto-GPS Geolocation di `PrayerPage.tsx` untuk hitung jadwal salat seketika dari sensor perangkat.
+- Modal Pencarian Kota instan dengan keyboard filter (mencakup 38 provinsi & kota internasional).
+- Qibla Compass akurat dengan perhitungan arah Ka'bah berbasis formula spherical trigonometry dan kompas orientasi device.
+
+### Fixed
+- Memperbaiki viewport zoom-out/overflow pada mobile Safari & Chrome (`tokens.css`, `width: 100%`, `overflow-x: hidden`).
+- Memperbaiki tumpang tindih navigasi `BottomTabBar` pada mode reader Al-Qur'an.
+- Memperbaiki typo kunci translasi `tPrayer` menjadi `Jadwal Salat`.
+
+
 ## [0.0.3] - 2026-11-06
 
 ### Added
