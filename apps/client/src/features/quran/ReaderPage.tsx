@@ -11,11 +11,10 @@ import {
   type AyahItem,
 } from "@khatmine/domain";
 
-// Ornamen Bunga Nomor Ayat Khas Azkar (Rosette 8-Kelopak Emas, Angka Gede & Jelas)
+// Ornamen Bunga Nomor Ayat Khas Azkar (Rosette 8-Kelopak Emas, Angka Gede & Tebal)
 const AyahRosette: React.FC<{ number: number; isSelected?: boolean }> = ({ number, isSelected = false }) => {
   const digits = toArabicNumerals(number);
-  // Ukuran font angka proporsional: 1 digit (15px), 2 digit (13.5px), 3 digit (12px)
-  const digitFontSize = digits.length > 2 ? "12px" : digits.length === 2 ? "13.5px" : "15px";
+  const digitFontSize = digits.length > 2 ? "13px" : digits.length === 2 ? "15.5px" : "17.5px";
 
   return (
     <span
@@ -25,17 +24,17 @@ const AyahRosette: React.FC<{ number: number; isSelected?: boolean }> = ({ numbe
         alignItems: "center",
         justifyContent: "center",
         verticalAlign: "middle",
-        margin: "0 3px",
+        margin: "0 2px",
         position: "relative",
-        width: "32px",
-        height: "32px",
+        width: "36px",
+        height: "36px",
         userSelect: "none",
         flexShrink: 0,
       }}
     >
       <svg
-        width="32"
-        height="32"
+        width="36"
+        height="36"
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +51,7 @@ const AyahRosette: React.FC<{ number: number; isSelected?: boolean }> = ({ numbe
         <circle
           cx="18"
           cy="17.5"
-          r="12.5"
+          r="13.2"
           fill={isSelected ? "#FBFCF1" : "#FAF4E8"}
           stroke={isSelected ? "#2B6436" : "#8C6839"}
           strokeWidth="0.9"
@@ -125,11 +124,11 @@ export const ReaderPage: React.FC = () => {
 
   const isEnglish = lang === "en";
 
-  // Ukuran font yang pas dan proporsional untuk tampilan rapat ala Azkar
+  // Ukuran font Al-Qur'an besar & jelas ala Azkar mobile
   const fontSizes = {
-    normal: "clamp(1.42rem, 4.3vw, 1.88rem)",
-    large: "clamp(1.64rem, 5.0vw, 2.15rem)",
-    xlarge: "clamp(1.88rem, 5.8vw, 2.50rem)",
+    normal: "clamp(1.85rem, 6.2vw, 2.35rem)",
+    large: "clamp(2.15rem, 7.2vw, 2.75rem)",
+    xlarge: "clamp(2.45rem, 8.2vw, 3.15rem)",
   };
 
   return (
@@ -147,7 +146,7 @@ export const ReaderPage: React.FC = () => {
         flexDirection: "column",
         justifyContent: "space-between",
         boxSizing: "border-box",
-        padding: "calc(6px + env(safe-area-inset-top, 0px)) 10px calc(18px + env(safe-area-inset-bottom, 0px))",
+        padding: "calc(4px + env(safe-area-inset-top, 0px)) 6px calc(14px + env(safe-area-inset-bottom, 0px))",
       }}
     >
       {/* 1. Header Minimalis Plek Format Azkar: [<] [Bagian X | Surah | Hal] [Bookmark] [...] */}
@@ -156,12 +155,12 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "4px 4px 8px 4px",
+          padding: "2px 4px 6px 4px",
           borderBottom: "1px solid var(--border, #E2DEC9)",
           fontSize: "0.9rem",
           fontWeight: 600,
           background: "transparent",
-          maxWidth: "640px",
+          maxWidth: "680px",
           margin: "0 auto",
           width: "100%",
         }}
@@ -190,11 +189,11 @@ export const ReaderPage: React.FC = () => {
         {/* Info Tengah: Bagian 1, Al-Baqarah, 3 */}
         <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: "1.2" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <span style={{ fontSize: "0.82rem", opacity: 0.7, fontWeight: 600 }}>
+            <span style={{ fontSize: "0.85rem", opacity: 0.7, fontWeight: 600 }}>
               {isEnglish ? `Part ${currentJuz}` : `Bagian ${currentJuz}`}
             </span>
-            <span style={{ fontSize: "0.98rem", fontWeight: 700 }}>{currentChapter.transliteration}</span>
-            <span style={{ fontSize: "0.92rem", fontWeight: 700, opacity: 0.85 }}>{currentPage}</span>
+            <span style={{ fontSize: "1.05rem", fontWeight: 700 }}>{currentChapter.transliteration}</span>
+            <span style={{ fontSize: "0.95rem", fontWeight: 700, opacity: 0.85 }}>{currentPage}</span>
           </div>
         </div>
 
@@ -242,18 +241,18 @@ export const ReaderPage: React.FC = () => {
         </div>
       </header>
 
-      {/* 2. Lembar Mushaf Murni Teks Arab — Spacing Rapat, Fit ke Layar & Nyaman Dilihat */}
+      {/* 2. Lembar Mushaf Murni Teks Arab — Spacing Rapat, Fit Edge-to-Edge & Huruf Besar Jelas */}
       <main
         style={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-start",
-          margin: "8px auto",
+          margin: "4px auto",
           width: "100%",
-          maxWidth: "640px",
+          maxWidth: "680px",
           background: "transparent",
-          padding: "6px 4px 12px 4px",
+          padding: "4px 2px 8px 2px",
           boxSizing: "border-box",
         }}
       >
@@ -264,8 +263,8 @@ export const ReaderPage: React.FC = () => {
             style={{
               textAlign: "center",
               fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Amiri', serif",
-              fontSize: "1.65rem",
-              margin: "6px 0 16px 0",
+              fontSize: "1.85rem",
+              margin: "4px 0 12px 0",
               color: "var(--accent-text, #2B6436)",
             }}
           >
@@ -273,7 +272,7 @@ export const ReaderPage: React.FC = () => {
           </div>
         )}
 
-        {/* Teks Lembar Mushaf Al-Qur'an: Spacing Rapat, Justified Penuh Tanpa Celah Kejauhan */}
+        {/* Teks Lembar Mushaf Al-Qur'an: Spacing Rapat (lineHeight 1.82, wordSpacing 0), Huruf Besar */}
         <div
           dir="rtl"
           style={{
@@ -281,7 +280,7 @@ export const ReaderPage: React.FC = () => {
             textJustify: "inter-word",
             fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Traditional Arabic', serif",
             fontSize: fontSizes[fontSize],
-            lineHeight: "2.05",
+            lineHeight: "1.82",
             wordSpacing: "0px",
             letterSpacing: "0px",
             fontFeatureSettings: "'cv01' on, 'cv02' on, 'liga' on, 'calt' on",
@@ -300,7 +299,7 @@ export const ReaderPage: React.FC = () => {
                 }}
                 style={{
                   cursor: "pointer",
-                  padding: "1px 0px",
+                  padding: "0px 1px",
                   borderRadius: "4px",
                   display: "inline",
                   backgroundColor: isSelected ? "rgba(62, 122, 71, 0.18)" : "transparent",
@@ -324,10 +323,10 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "8px 4px 0 4px",
+          padding: "6px 4px 0 4px",
           borderTop: "1px solid var(--border, #E2DEC9)",
           fontSize: "0.85rem",
-          maxWidth: "640px",
+          maxWidth: "680px",
           margin: "0 auto",
           width: "100%",
         }}
@@ -342,7 +341,7 @@ export const ReaderPage: React.FC = () => {
             alignItems: "center",
             gap: "4px",
             minHeight: "40px",
-            padding: "6px 14px",
+            padding: "4px 12px",
             borderRadius: "8px",
             fontSize: "0.85rem",
           }}
@@ -365,7 +364,7 @@ export const ReaderPage: React.FC = () => {
             alignItems: "center",
             gap: "4px",
             minHeight: "40px",
-            padding: "6px 14px",
+            padding: "4px 12px",
             borderRadius: "8px",
             fontSize: "0.85rem",
           }}
@@ -582,8 +581,8 @@ export const ReaderPage: React.FC = () => {
             <p
               dir="rtl"
               style={{
-                fontSize: "1.65rem",
-                lineHeight: "2.3",
+                fontSize: "1.85rem",
+                lineHeight: "2.1",
                 fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Amiri', serif",
                 marginBottom: "14px",
                 textAlign: "right",
