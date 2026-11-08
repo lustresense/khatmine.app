@@ -1,27 +1,108 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useKhatmine } from "../../shared/context/KhatmineContext";
 import { ALL_CITIES, calculatePrayerTimes, type CityPreset } from "@khatmine/domain";
 import { Icon } from "../../shared/components/ui/Icon";
-import { PrayerTimesList } from "./PrayerTimesList";
-import { QiblaFinder } from "./QiblaFinder";
 
 export const PrayerPage: React.FC = () => {
-  const { state, updateState } = useKhatmine();
+  const { state, updateState, lang } = useKhatmine();
+  const isEnglish = lang === "en";
 
-  const [activeCoords, setActiveCoords] = useState<{ latitude: number; longitude: number; name: string } | null>(
-    (state as any).userCoords || null
-  );
-
-  const selectedCityName = (state as any).selectedCity || "Jakarta";
-  const defaultCity = ALL_CITIES.find((c) => c.name.toLowerCase() === selectedCityName.toLowerCase()) || ALL_CITIES[0];
-
-  const currentCityObj = activeCoords || defaultCity;
-  const prayerResult = calculatePrayerTimes(currentCityObj);
-
-  const [showCityModal, setShowCityModal] = useState(false);
+  const [qiblaView, setQiblaView] = useState<"times" | "qibla">("times");
+  const [showLocationModal, setShowLocationModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [gpsLoading, setGpsLoading] = useState(false);
-  const [gpsError, setGpsError] = useState("");
+  const [heading, setHeading] = useState<number>(295);
+  const [notifyPrefs, setNotifyPrefs] = useState<Record<string, boolean>>({
+    fajr: false,
+    sunrise: false,
+    duha: false,
+    dhuhr: false,
+    asr: false,
+    maghrib: false,
+    isha: false,
+  });
+  const [notifyLead, setNotifyLead] = useState<number>(0);
+
+  const selectedCityName = state.demoCity || (state as any).selectedCity || "Jakarta";
+  const defaultCity =
+    ALL_CITIES.find((c) => c.name.toLowerCase() === selectedCityName.toLowerCase()) ||
+    ALL_CITIES[0];
+
+  const now = new Date();
+  const prayerResult = calculatePrayerTimes(defaultCity);
+
+  // Bearing Ka'bah dari koordinat kota
+  const lat1 = (defaultCity.latitude * Math.PI) / 180;
+  const lon1 = (defaultCity.longitude * Math.PI) / 180;
+  const lat2 = (21.4225 * Math.PI) / 180; // Mekkah
+  const lon2 = (39.8262 * Math.PI) / 180;
+  const dLon = lon2 - lon1;
+  const y = Math.sin(dLon);
+  const x = Math.cos(lat1) * Math.tan(lat2) - Math.sin(lat1) * Math.cos(dLon);
+  const qiblaBearing = Math.round(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360);
+
+  const times = prayerResult.times;
+  const prayerTimeline = [
+    { id: "fajr", name: isEnglish ? "Fajr" : "Subuh", time: times.fajr, icon: "sun" as const },
+    { id: "sunrise", name: isEnglish ? "Sunrise" : "Terbit", sub: isEnglish ? "Sunrise" : "Terbit matahari", time: times.sunrise, icon: "sun" as const },
+    { id: "duha", name: "Dhuha", sub: isEnglish ? "Voluntary prayer" : "Salat sunah", time: times.dhuha, icon: "sun" as const },
+    { id: "dhuhr", name: isEnglish ? "Dhuhr" : "Zuhur", time: times.dhuhr, icon: "clock" as const },
+    { id: "asr", name: isEnglish ? "Asr" : "Asar", time: times.asr, icon: "clock" as const },
+    { id: "maghrib", name: "Magrib", time: times.maghrib, icon: "moon" as const },
+    { id: "isha", name: isEnglish ? "Isha" : "Isya", time: times.isha, icon: "moon" as const },
+  ];
+
+  // Find next prayer & countdown
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const parseMins = (tStr: string) => {
+    const [h, m] = tStr.split(":").map(Number);
+    return h * 60 + m;
+  };
+  let nextPrayer = prayerTimeline.find((pr) => parseMins(pr.time) > nowMins) || prayerTimeline[0];
+  let diffMins = parseMins(nextPrayer.time) - nowMins;
+  if (diffMins < 0) diffMins += 24 * 60;
+  const remHours = Math.floor(diffMins / 60);
+  const remMinutes = diffMins % 60;
+
+  const notifyCount = Object.values(notifyPrefs).filter(Boolean).length;
+
+  const handleToggleBell = (id: string) => {
+    setNotifyPrefs((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleToggleAllBells = () => {
+    const nextVal = notifyCount === 0;
+    const nextPrefs: Record<string, boolean> = {};
+    prayerTimeline.forEach((pr) => {
+      nextPrefs[pr.id] = nextVal;
+    });
+    setNotifyPrefs(nextPrefs);
+  };
+
+  const handleSelectCity = (c: CityPreset) => {
+    updateState({ demoCity: c.name, selectedCity: c.name } as any);
+    setShowLocationModal(false);
+  };
+
+  const handleGps = () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        // Nearest city calculation
+        let nearest = defaultCity;
+        let minDist = 999999;
+        ALL_CITIES.forEach((c) => {
+          const d = Math.hypot(c.latitude - pos.coords.latitude, c.longitude - pos.coords.longitude);
+          if (d < minDist) {
+            minDist = d;
+            nearest = c;
+          }
+        });
+        handleSelectCity(nearest);
+      },
+      () => {},
+      { timeout: 8000 }
+    );
+  };
 
   const filteredCities = ALL_CITIES.filter(
     (c) =>
@@ -29,280 +110,341 @@ export const PrayerPage: React.FC = () => {
       c.province.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleSelectCity = (c: CityPreset) => {
-    setActiveCoords(null);
-    updateState({ selectedCity: c.name, userCoords: null } as any);
-    setShowCityModal(false);
-  };
+  const fullDateStr = new Intl.DateTimeFormat(isEnglish ? "en-US" : "id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(now);
 
-  const handleAutoGps = () => {
-    if (!navigator.geolocation) {
-      setGpsError("GPS tidak didukung pada browser/perangkat ini.");
-      return;
-    }
-    setGpsLoading(true);
-    setGpsError("");
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const coords = {
-          latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude,
-          name: "Lokasi GPS Saat Ini",
-        };
-        setActiveCoords(coords);
-        updateState({ userCoords: coords } as any);
-        setGpsLoading(false);
-      },
-      (err) => {
-        setGpsLoading(false);
-        setGpsError(`Gagal membaca GPS: ${err.message}. Pastikan izin lokasi aktif.`);
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
-  };
-
-  const timesList = [
-    { name: "Subuh", at: prayerResult.times.fajr, active: prayerResult.nextPrayer.name === "Subuh" },
-    { name: "Terbit", at: prayerResult.times.sunrise, active: prayerResult.nextPrayer.name === "Terbit" },
-    { name: "Dzuhur", at: prayerResult.times.dhuhr, active: prayerResult.nextPrayer.name === "Dzuhur" },
-    { name: "Ashar", at: prayerResult.times.asr, active: prayerResult.nextPrayer.name === "Ashar" },
-    { name: "Maghrib", at: prayerResult.times.maghrib, active: prayerResult.nextPrayer.name === "Maghrib" },
-    { name: "Isya", at: prayerResult.times.isha, active: prayerResult.nextPrayer.name === "Isya" },
-  ];
+  const hijriStr = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(now);
 
   return (
-    <section className="sec" style={{ padding: "16px", maxWidth: "800px", margin: "0 auto", boxSizing: "border-box" }}>
-      <div className="wrap">
-        <p className="kicker">IBADAH HARIAN</p>
-        <h1 className="ttl" style={{ fontSize: "1.85rem", marginBottom: "6px" }}>
-          Jadwal Salat & Kiblat
-        </h1>
-        <p className="lede" style={{ marginBottom: "1.25rem", opacity: 0.85 }}>
-          Hisab offline standar Kemenag RI (+2m ikhtiyat) · {prayerResult.city}
-        </p>
-
-        {/* Location Action Bar: Auto GPS + Search City Modal */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "1.5rem" }}>
+    <section className="page prayer-top">
+      {/* 1. Header with inline location button */}
+      <div className="between prayer-top-row">
+        <h1>
+          {qiblaView === "times"
+            ? isEnglish
+              ? "Prayer times"
+              : "Jadwal salat"
+            : isEnglish
+            ? "Qibla direction"
+            : "Arah kiblat"}{" "}
           <button
+            className="location-inline"
             type="button"
-            className="btn ink"
-            disabled={gpsLoading}
-            onClick={handleAutoGps}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              minHeight: "44px",
-              padding: "10px 18px",
-              borderRadius: "10px",
-              fontWeight: 600,
-            }}
-          >
-            <Icon name="map-pin" size={18} />
-            <span>{gpsLoading ? "Mendeteksi..." : "Lokasi Otomatis (GPS)"}</span>
-          </button>
-
-          <button
-            type="button"
-            className="btn"
             onClick={() => {
-              setShowCityModal(true);
+              setShowLocationModal(true);
               setSearchQuery("");
             }}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              minHeight: "44px",
-              padding: "10px 18px",
-              borderRadius: "10px",
-              fontWeight: 600,
-            }}
+            aria-label={isEnglish ? "Change prayer location" : "Ubah lokasi salat"}
           >
-            <Icon name="search" size={18} />
-            <span>Pilih Kota ({prayerResult.city})</span>
+            {defaultCity.name} <Icon name="chev-down" size={18} />
           </button>
-        </div>
+        </h1>
+        <button
+          className="icon-btn"
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent("khatmine:openSidebar"))}
+          aria-label={isEnglish ? "Open menu" : "Buka menu"}
+        >
+          <Icon name="menu" size={19} />
+        </button>
+      </div>
 
-        {gpsError && (
-          <div
-            style={{
-              padding: "12px 16px",
-              marginBottom: "1rem",
-              borderRadius: "10px",
-              background: "rgba(220, 38, 38, 0.1)",
-              color: "#b91c1c",
-              fontSize: "0.85rem",
-            }}
-          >
-            {gpsError}
+      {/* 2. Toggle Tab Times vs Qibla */}
+      <div className="prayer-toggle" role="group">
+        <button
+          type="button"
+          data-prayer-tab="times"
+          aria-pressed={qiblaView === "times"}
+          onClick={() => setQiblaView("times")}
+        >
+          <Icon name="clock" size={17} />{" "}
+          {isEnglish ? "Prayer times" : "Jadwal salat"}
+        </button>
+        <button
+          type="button"
+          data-prayer-tab="qibla"
+          aria-pressed={qiblaView === "qibla"}
+          onClick={() => setQiblaView("qibla")}
+        >
+          <Icon name="compass" size={17} />{" "}
+          {isEnglish ? "Qibla" : "Arah kiblat"}
+        </button>
+      </div>
+
+      {/* 3. View Times */}
+      {qiblaView === "times" ? (
+        <>
+          <div className="prayer-countdown">
+            <div>
+              <small>
+                {isEnglish ? "Next prayer" : "Salat berikutnya"} &middot;{" "}
+                {defaultCity.name}
+              </small>
+              <h2>{nextPrayer.name}</h2>
+              <p>
+                {isEnglish ? "In" : "Kurang"}{" "}
+                <b>
+                  {remHours} {isEnglish ? "hours" : "jam"} {remMinutes}{" "}
+                  {isEnglish ? "min" : "menit"}
+                </b>{" "}
+                {isEnglish ? "remaining" : "lagi"}
+              </p>
+            </div>
+            <div className="countdown-clock">
+              <Icon name="clock" size={32} />
+            </div>
           </div>
-        )}
 
-        {/* Main Grid: Jadwal Salat & Qibla Finder */}
-        <div className="two" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
-          <article className="card" style={{ padding: "20px", borderRadius: "16px", background: "var(--bg-panel, #FBFCF1)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "14px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Icon name="clock" size={20} />
-                <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Jadwal Hari Ini</h2>
-              </div>
-              <span
-                className="badge"
-                style={{
-                  background: "var(--accent, #3E7A47)",
-                  color: "#fff",
-                  padding: "4px 10px",
-                  borderRadius: "6px",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
+          <div className="prayer-date-trigger">
+            <Icon name="cal" size={17} />
+            <span>
+              {fullDateStr}
+              <small>
+                {hijriStr} &middot;{" "}
+                {isEnglish ? "Calculated Hijri" : "Hijriah kalkulatif"}
+              </small>
+            </span>
+          </div>
+
+          <div className="prayer-ledger">
+            {prayerTimeline.map((pr) => {
+              const isNext = pr.id === nextPrayer.id;
+              const isBellOn = Boolean(notifyPrefs[pr.id]);
+              return (
+                <div key={pr.id} className={`prayer-row ${isNext ? "next" : ""}`}>
+                  <div className="pr-icon">
+                    <Icon name={pr.icon} size={20} />
+                  </div>
+                  <div className="pr-name">
+                    <b>{pr.name}</b>
+                    {pr.sub && <small>{pr.sub}</small>}
+                  </div>
+                  <span className="pr-time">{pr.time}</span>
+                  <button
+                    className="pr-bell"
+                    type="button"
+                    aria-pressed={isBellOn}
+                    onClick={() => handleToggleBell(pr.id)}
+                    aria-label={`${isEnglish ? "Reminder" : "Pengingat"} ${pr.name}`}
+                  >
+                    <Icon name={isBellOn ? "bell" : "belloff"} size={18} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="prayer-control">
+            <div>
+              <b>{isEnglish ? "Reminders" : "Pengingat"}</b>
+              <p>
+                {notifyCount}/7 {isEnglish ? "enabled" : "aktif"}
+              </p>
+            </div>
+            <button
+              className="btn sm"
+              type="button"
+              onClick={handleToggleAllBells}
+            >
+              <Icon name="bell" size={15} />{" "}
+              {notifyCount > 0
+                ? isEnglish
+                  ? "Disable all"
+                  : "Matikan semua"
+                : isEnglish
+                ? "Enable all"
+                : "Aktifkan semua"}
+            </button>
+          </div>
+
+          <div className="prayer-control">
+            <div>
+              <b>
+                {isEnglish
+                  ? "Remind before time"
+                  : "Pengingat sebelum waktu"}
+              </b>
+            </div>
+            <select
+              id="notifyLead"
+              className="input"
+              value={notifyLead}
+              onChange={(e) => setNotifyLead(Number(e.target.value))}
+            >
+              <option value={0}>0 menit</option>
+              <option value={5}>5 menit</option>
+              <option value={10}>10 menit</option>
+              <option value={15}>15 menit</option>
+            </select>
+          </div>
+
+          <p className="prayer-footnote">
+            {isEnglish
+              ? "Accurate calculation using Indonesian Ministry of Religious Affairs (Kemenag RI) standards (+2m buffer)."
+              : "Hisab akurat offline standar Kementerian Agama RI (+2m ikhtiyat)."}
+          </p>
+        </>
+      ) : (
+        /* 4. View Qibla */
+        <div className="card mt16">
+          <div className="between">
+            <h2>{isEnglish ? "Bearing from north" : "Arah dari utara"}</h2>
+            <span className="pill">{qiblaBearing}&deg;</span>
+          </div>
+
+          <div
+            className="qibla-disc"
+            style={{
+              "--qibla-rotation": `${(qiblaBearing - heading).toFixed(1)}deg`,
+            } as React.CSSProperties}
+          >
+            <span className="qibla-n">N</span>
+            <div className="qibla-direction">
+              <svg width="176" height="176" viewBox="0 0 112 112" aria-hidden="true">
+                <path d="M56 3 79 74 56 63 33 74Z" fill="currentColor" />
+                <path
+                  d="M56 63V106"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  opacity=".55"
+                />
+              </svg>
+            </div>
+            <div className="qibla-center">
+              <span>{isEnglish ? "Qibla" : "Kiblat"}</span>
+            </div>
+          </div>
+
+          <p className="muted" style={{ textAlign: "center" }}>
+            {isEnglish
+              ? "The bearing uses your coordinates. Enable device sensor or try the orientation slider."
+              : "Sudut kiblat dihitung dari koordinat lintang/bujur kota. Putar slider orientasi untuk simulasi."}
+          </p>
+
+          <div className="flex wrap mt16" style={{ justifyContent: "center" }}>
+            <button
+              className="btn dark"
+              type="button"
+              onClick={() => {
+                if (window.DeviceOrientationEvent) {
+                  window.addEventListener("deviceorientation", (e) => {
+                    if (e.alpha !== null) setHeading(e.alpha);
+                  });
+                }
+              }}
+            >
+              <Icon name="compass" size={16} />{" "}
+              {isEnglish ? "Enable compass" : "Aktifkan kompas"}
+            </button>
+            <button
+              className="btn"
+              type="button"
+              onClick={() => {
+                setShowLocationModal(true);
+                setSearchQuery("");
+              }}
+            >
+              <Icon name="pin" size={16} />{" "}
+              {isEnglish ? "Change location" : "Ubah lokasi"}
+            </button>
+          </div>
+
+          <label className="field mt16" htmlFor="headingDemo">
+            {isEnglish ? "Demo orientation" : "Rotasi simulasi"}{" "}
+            <span id="headingRead">{Math.round(heading)}&deg;</span>
+            <input
+              id="headingDemo"
+              className="range"
+              type="range"
+              min="0"
+              max="359"
+              step="1"
+              value={Math.round(heading)}
+              onChange={(e) => setHeading(Number(e.target.value))}
+            />
+          </label>
+        </div>
+      )}
+
+      {/* Location Modal */}
+      {showLocationModal && (
+        <div className="backdrop" onClick={() => setShowLocationModal(false)}>
+          <div
+            className="sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label={isEnglish ? "Choose location" : "Pilih lokasi"}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sheet-head">
+              <h2>{isEnglish ? "Choose location" : "Pilih lokasi"}</h2>
+              <button
+                className="icon-btn"
+                type="button"
+                onClick={() => setShowLocationModal(false)}
+                aria-label={isEnglish ? "Close" : "Tutup"}
+              >
+                <Icon name="x" size={18} />
+              </button>
+            </div>
+
+            <div className="flex wrap" style={{ marginBottom: 12 }}>
+              <button
+                className="btn dark"
+                type="button"
+                onClick={() => {
+                  handleGps();
+                  setShowLocationModal(false);
                 }}
               >
-                Menuju {prayerResult.nextPrayer.name}: {prayerResult.nextPrayer.time}
+                <Icon name="gps" size={15} /> GPS
+              </button>
+              <span className="muted">
+                {isEnglish ? "or search manually" : "atau cari manual"}
               </span>
             </div>
 
-            <PrayerTimesList times={timesList} />
+            <label className="field" htmlFor="locationQuery">
+              {isEnglish ? "City, region, or province" : "Kota, kabupaten, atau provinsi"}
+              <input
+                id="locationQuery"
+                className="input"
+                type="search"
+                autoComplete="off"
+                placeholder={isEnglish ? "Example: Surabaya, Bandung..." : "Contoh: Surabaya, Bandung..."}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </label>
 
-            <p className="note" style={{ marginTop: "1.2rem", fontSize: "0.8rem", opacity: 0.75, lineHeight: "1.45" }}>
-              Parameter hisab: Subuh 20°, Isya 18°, Syafi'i, Ikhtiyat +2 menit. 100% offline tanpa kuota internet.
-            </p>
-          </article>
-
-          <QiblaFinder
-            latitude={currentCityObj.latitude}
-            longitude={currentCityObj.longitude}
-            cityName={prayerResult.city}
-          />
-        </div>
-
-        {/* Search City Modal */}
-        {showCityModal && (
-          <div
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0,0,0,0.45)",
-              zIndex: 10002,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "16px",
-            }}
-            onClick={() => setShowCityModal(false)}
-          >
-            <div
-              style={{
-                width: "100%",
-                maxWidth: "440px",
-                maxHeight: "80vh",
-                background: "var(--bg-panel, #FBFCF1)",
-                borderRadius: "18px",
-                border: "1px solid var(--border, #D3DDB8)",
-                boxShadow: "0 12px 40px rgba(0,0,0,0.25)",
-                display: "flex",
-                flexDirection: "column",
-                overflow: "hidden",
-              }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div
-                style={{
-                  padding: "16px 20px",
-                  borderBottom: "1px solid var(--border, #eee)",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, fontSize: "1.05rem" }}>
-                  <Icon name="search" size={18} />
-                  <span>Pilih Kota / Wilayah</span>
-                </div>
+            <div className="search-results">
+              {filteredCities.slice(0, 20).map((c) => (
                 <button
+                  key={`${c.name}-${c.province}`}
+                  className="result-item"
                   type="button"
-                  onClick={() => setShowCityModal(false)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    padding: "4px",
-                    display: "flex",
-                    minWidth: "40px",
-                    minHeight: "40px",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                  aria-label="Tutup"
+                  onClick={() => handleSelectCity(c)}
                 >
-                  <Icon name="x" size={20} />
-                </button>
-              </div>
-
-              <div style={{ padding: "14px 20px" }}>
-                <div style={{ position: "relative" }}>
-                  <input
-                    type="text"
-                    autoFocus
-                    placeholder="Ketik nama kota atau provinsi..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{
-                      width: "100%",
-                      minHeight: "44px",
-                      padding: "10px 14px 10px 38px",
-                      borderRadius: "10px",
-                      border: "1px solid var(--border, #ccc)",
-                      fontSize: "0.95rem",
-                      boxSizing: "border-box",
-                    }}
-                  />
-                  <span style={{ position: "absolute", left: "12px", top: "13px", opacity: 0.5, pointerEvents: "none" }}>
-                    <Icon name="search" size={18} />
+                  <span>
+                    <b>{c.name}</b>
+                    <small>{c.province}</small>
                   </span>
-                </div>
-              </div>
-
-              <div style={{ flex: 1, overflowY: "auto", padding: "0 20px 20px 20px" }}>
-                {filteredCities.length === 0 ? (
-                  <p style={{ textAlign: "center", opacity: 0.7, padding: "20px 0" }}>Kota tidak ditemukan.</p>
-                ) : (
-                  filteredCities.map((c) => (
-                    <div
-                      key={c.id}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => handleSelectCity(c)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") handleSelectCity(c);
-                      }}
-                      style={{
-                        padding: "12px 14px",
-                        borderRadius: "10px",
-                        cursor: "pointer",
-                        borderBottom: "1px solid rgba(0,0,0,0.04)",
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        minHeight: "48px",
-                        touchAction: "manipulation",
-                        WebkitTapHighlightColor: "rgba(62,122,71,0.2)",
-                      }}
-                    >
-                      <div>
-                        <div style={{ fontWeight: 600, fontSize: "0.95rem" }}>{c.name}</div>
-                        <div style={{ fontSize: "0.8rem", opacity: 0.75 }}>{c.province}</div>
-                      </div>
-                      <Icon name="chev-right" size={16} />
-                    </div>
-                  ))
-                )}
-              </div>
+                  <Icon name="pin" size={15} />
+                </button>
+              ))}
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 };

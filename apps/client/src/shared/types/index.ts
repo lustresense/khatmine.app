@@ -13,6 +13,13 @@ export type ProductCategory = 'mushaf' | 'tafsir' | 'acc';
 export type ProductArtType = 'book' | 'tajwid' | 'pocket' | 'set' | 'thick' | 'rehal' | 'bookmark';
 
 export type IconName =
+  | 'bell'
+  | 'belloff'
+  | 'edit'
+  | 'more'
+  | 'rotate'
+  | 'gps'
+  | 'settings'
   | 'book'
   | 'clock'
   | 'pin'
