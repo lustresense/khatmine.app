@@ -1,5 +1,5 @@
 import "../shared/styles/tokens.css";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AccountPage } from "../features/account";
 import { DashboardPage } from "../features/dashboard";
@@ -9,11 +9,69 @@ import { LandingPage } from "../features/landing";
 import { JadwalStep, PosisiStep, TargetStep } from "../features/onboarding";
 import { SchedulePage } from "../features/schedule";
 import { CartDrawer, StorePage } from "../features/store";
-import { AppHeader, BottomTabBar, FooterProfileCard, Toast, useKhatmine } from "../shared";
+import { AppHeader, BottomTabBar, FooterProfileCard, Toast, useKhatmine, Icon } from "../shared";
 import { gsap } from "../shared/lib/gsap";
 import { useGsap } from "../shared/hooks/useGsap";
 import { ROUTE_ORDER, PROTECTED_PATHS } from "../shared/routes";
 import { AppProviders } from "./providers";
+
+const SidebarOverlay = ({ isOpen, onClose, pathname, t }: { isOpen: boolean; onClose: () => void; pathname: string; t: (key: string) => string }) => {
+  if (!isOpen) return null;
+
+  const navItems = [
+    { id: "home", href: "/dashboard", label: "nav.home", icon: "home" },
+    { id: "schedule", href: "/schedule", label: "nav.schedule", icon: "cal" },
+    { id: "books", href: "/quran", label: "nav.books", icon: "book" },
+    { id: "prayer", href: "/prayer", label: "nav.prayer", icon: "kaaba" },
+    { id: "profile", href: "/account", label: "nav.profile", icon: "user" },
+  ];
+
+  return (
+    <div className="sidebar-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={t("menu")}>
+      <div className="sidebar-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="sidebar-header">
+          <h2>{t("menu")}</h2>
+          <button className="sidebar-close" onClick={onClose} aria-label={t("close")}>
+            <Icon name="x" size={20} />
+          </button>
+        </div>
+        <nav className="sidebar-nav" aria-label={t("navigation")}>
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className={pathname === item.href || pathname.startsWith(item.href + "/") ? "active" : ""}
+              aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "true" : undefined}
+              onClick={onClose}
+            >
+              <Icon name={item.icon} size={24} className="ic" />
+              {t(item.label)}
+            </a>
+          ))}
+        </nav>
+        <div className="sidebar-footer">
+          <div className="sidebar-profile">
+            <div className="sidebar-avatar" aria-hidden="true">K</div>
+            <div>
+              <div className="sidebar-name">{t("guest")}</div>
+              <div className="sidebar-handle">@khatmine</div>
+            </div>
+          </div>
+          <div className="sidebar-actions">
+            <a href="/account" className="sidebar-btn" onClick={onClose}>
+              <Icon name="cog" size={20} className="ic" />
+              {t("settings")}
+            </a>
+            <a href="#" className="sidebar-btn">
+              <Icon name="insta" size={20} className="ic" />
+              {t("follow")}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 function AppShell() {
   const {
@@ -23,6 +81,7 @@ function AppShell() {
   const hasPlan = Boolean(state.result);
   const previousOrder = useRef(0);
   const isReader = pathname === "/reader" || pathname.startsWith("/reader/");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const mainRef = useGsap<HTMLElement>(() => {
     const order = ROUTE_ORDER[pathname] ?? 0;
@@ -58,6 +117,7 @@ function AppShell() {
           hasPlan={hasPlan}
           cartCount={cartCount}
           onOpenCart={() => setCartOpen(true)}
+          onOpenSidebar={() => setSidebarOpen(true)}
           t={t}
         />
       )}
@@ -77,7 +137,8 @@ function AppShell() {
         </Routes>
       </main>
       {!isReader && <FooterProfileCard t={t} appVariant />}
-      {!isReader && <BottomTabBar hasPlan={hasPlan} t={t} />}
+      {!isReader && <BottomTabBar t={t} />}
+      <SidebarOverlay isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} pathname={pathname} t={t} />
       <CartDrawer />
       <Toast message={toastMessage} />
     </>

@@ -2083,4 +2083,226 @@ a.set-row:hover .l {
 .k-complete{margin:9px 0;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--accent-text);font-weight:700}
 @media(max-width:960px){.k-page{padding:19px 14px 28px}.k-grid{grid-template-columns:1fr}.k-bookshelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.k-h1{font-size:32px}.k-topline{align-items:flex-start}.k-date{white-space:normal;max-width:125px;font-size:11px;text-align:center}.k-hero{grid-template-columns:minmax(0,1fr) 30%;min-height:285px}.k-hero-copy{padding:22px 17px}.k-hero h2{font-size:25px}.k-hero p{font-size:12.5px}.k-hero-art{min-height:285px;opacity:.76}.k-card{padding:16px}.k-bookshelf{grid-template-columns:1fr}.k-grid-equal{grid-template-columns:1fr}.k-statrow{gap:7px}.k-stat{padding:12px}.k-stat b{font-size:19px}.k-stat span{font-size:11px}.k-book-art{width:62px;height:83px}.k-hero .btn{padding:11px 13px;font-size:12px}.k-next strong{font-size:26px}.k-navbase.variant-5 a{font-size:10.4px;min-width:0}.k-navbase.variant-5 a.mid{margin-top:-16px;min-height:73px}.k-navbase.variant-4 a{font-size:11px}}
-@media(max-width:360px){.k-navbase.variant-5{left:5px;right:5px;padding:4px;gap:1px}.k-navbase.variant-5 a{padding:7px 1px;font-size:9.5px}.k-hero{grid-template-columns:1fr}.k-hero-art{display:none}.k-date{display:none}}
+@media(max-width:360px){.k-navbase.variant-5{left:5px;right:5px;padding:4px;gap:1px}.k-navbase.variant-5 a{padding:7px 1px;font-size:9.5px}.k-hero{grid-template-columns:1fr}.k-hero-art{display:none}.k-date{display:none}}/* ───────── Floating Glass Dock (v7.2) ───────── */
+:root {
+  --dock-radius: 24px;
+  --dock-blur: blur(24px) saturate(150%);
+  --dock-shadow: 0 8px 32px rgba(10, 25, 12, .11);
+  --dock-gap: 4px;
+  --dock-pad-x: 16px;
+  --dock-pad-y: 10px;
+  --dock-icon-size: 24px;
+  --dock-font-size: 12px;
+}
+
+.tabbar {
+  display: none;
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  transform: translateX(-50%);
+  max-width: 420px;
+  width: calc(100% - 32px);
+  gap: var(--dock-gap);
+  padding: var(--dock-pad-y) var(--dock-pad-x);
+  border-radius: var(--dock-radius);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--dock-blur);
+  backdrop-filter: var(--dock-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--dock-shadow);
+}
+
+@media (max-width: 820px) {
+  body.has-tabbar {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  }
+  .tabbar {
+    display: flex;
+  }
+}
+
+.tabbar a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 16px;
+  font-size: var(--dock-font-size);
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--text-2);
+  transition: background .15s, color .15s;
+}
+.tabbar a:hover {
+  background: var(--glass-3);
+  color: var(--text);
+}
+.tabbar a[aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.tabbar a .ic {
+  width: var(--dock-icon-size);
+  height: var(--dock-icon-size);
+  flex-shrink: 0;
+}
+
+/* ───────── Sidebar Overlay (v7.2) ───────── */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+  animation: fade .2s both;
+}
+
+.sidebar-panel {
+  width: min(320px, 100%);
+  height: 100%;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--glass-line);
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+  animation: slidein .28s cubic-bezier(.215, .61, .355, 1) both;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--glass-line);
+}
+.sidebar-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.sidebar-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-2);
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.sidebar-close:hover {
+  background: var(--glass-3);
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background .15s, color .15s;
+}
+.sidebar-nav a:hover {
+  background: var(--glass-3);
+}
+.sidebar-nav a[aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.sidebar-nav a .ic {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--text-2);
+}
+.sidebar-nav a[aria-current="true"] .ic {
+  color: var(--accent-text);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--glass-2);
+  border: 1px solid var(--glass-line);
+}
+.sidebar-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.sidebar-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+.sidebar-handle {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.sidebar-btn:hover {
+  background: var(--glass-3);
+  border-color: var(--accent-2);
+}
+.sidebar-btn .ic {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}

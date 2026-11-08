@@ -1,4 +1,6 @@
-export type ThemeMode = 'light' | 'dark';
+export type AppearanceMode = 'auto' | 'light' | 'dark';
+export type ResolvedTheme = 'light' | 'dark';
+export type ThemeMode = 'auto' | 'light' | 'dark';
 export type Language = 'id' | 'en';
 
 export type ProfileId = 'santri' | 'pekerja' | 'night' | 'merata' | 'custom';

@@ -1,5 +1,3 @@
-'use client';
-
 import React, {
   createContext,
   useCallback,
@@ -78,14 +76,23 @@ function loadInitialLang(): Language {
 function loadInitialTheme(): ThemeMode {
   try {
     const raw = localStorage.getItem(THEME_KEY) || localStorage.getItem('khatmine_theme');
-    if (raw === 'light' || raw === 'dark') return raw;
+    if (raw === 'light' || raw === 'dark' || raw === 'auto') return raw;
   } catch {
     // ignore
   }
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
-  }
-  return 'light';
+  return 'auto';
+}
+
+function computeAutoTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light';
+  const now = new Date();
+  const hours = now.getHours();
+  const minutes = now.getMinutes();
+  const currentMinutes = hours * 60 + minutes;
+  const dhuhaMinutes = 9 * 60 + 30;
+  const maghribMinutes = 18 * 60 + 15;
+  if (currentMinutes >= dhuhaMinutes && currentMinutes < maghribMinutes) return 'light';
+  return 'dark';
 }
 
 export interface KhatmineContextValue {
@@ -129,7 +136,7 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [state, setState] = useState<KhatmineState>(loadInitialState);
   const [lang, setLangState] = useState<Language>(loadInitialLang);
-  const [theme, setThemeState] = useState<ThemeMode>('light');
+  const [theme, setThemeState] = useState<ThemeMode>('');
   const [themeReady, setThemeReady] = useState(false);
   const [catalog, setCatalog] = useState<ProductItem[]>([...PRODUCTS]);
   const [catalogStatus, setCatalogStatus] = useState<'loading' | 'remote' | 'fallback'>('loading');
@@ -143,28 +150,50 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const syncedUidRef = useRef<string | null>(null);
+  const autoThemeIntervalRef = useRef<number | null>(null);
+  const appliedThemeRef = useRef<'light' | 'dark'>(computeAutoTheme());
 
-  // Persist state to localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore
-    }
-  }, [state]);
+  const effectiveTheme = useMemo(() => {
+    if (theme === 'auto') return appliedThemeRef.current;
+    return theme;
+  }, [theme]);
 
-  // Restore persisted preference after hydration; the first server/client render stays identical.
   useEffect(() => {
     const persistedTheme = loadInitialTheme();
     setThemeState(persistedTheme);
-    document.documentElement.setAttribute('data-theme', persistedTheme);
+    if (persistedTheme === 'auto') {
+      const computed = computeAutoTheme();
+      appliedThemeRef.current = computed;
+      document.documentElement.setAttribute('data-theme', computed);
+    } else {
+      document.documentElement.setAttribute('data-theme', persistedTheme);
+    }
     setThemeReady(true);
   }, []);
 
-  // Persist and apply theme after restoration.
   useEffect(() => {
     if (!themeReady) return;
-    document.documentElement.setAttribute('data-theme', theme);
+    if (theme === 'auto') {
+      const updateAutoTheme = () => {
+        const computed = computeAutoTheme();
+        if (computed !== appliedThemeRef.current) {
+          appliedThemeRef.current = computed;
+          document.documentElement.setAttribute('data-theme', computed);
+        }
+      };
+      updateAutoTheme();
+      if (autoThemeIntervalRef.current) window.clearInterval(autoThemeIntervalRef.current);
+      autoThemeIntervalRef.current = window.setInterval(updateAutoTheme, 60000);
+      return () => {
+        if (autoThemeIntervalRef.current) window.clearInterval(autoThemeIntervalRef.current);
+      };
+    } else {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (autoThemeIntervalRef.current) {
+        window.clearInterval(autoThemeIntervalRef.current);
+        autoThemeIntervalRef.current = null;
+      }
+    }
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {
@@ -172,7 +201,6 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, [theme, themeReady]);
 
-  // Persist & apply lang
   useEffect(() => {
     document.documentElement.lang = lang;
     try {
@@ -182,7 +210,6 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, [lang]);
 
-  // Load catalog with cache; report the bundled demo fallback if remote data is unavailable.
   useEffect(() => {
     let active = true;
     getCatalogWithCache().then(({ items, source }) => {
@@ -195,7 +222,6 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     };
   }, []);
 
-  // Run initial cloud sync when user logs in
   useEffect(() => {
     if (!user) {
       syncedUidRef.current = null;
@@ -237,7 +263,11 @@ export const KhatmineProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setThemeState((prev) => {
+      if (prev === 'light') return 'dark';
+      if (prev === 'dark') return 'auto';
+      return 'light';
+    });
   }, []);
 
   const t = useCallback(
