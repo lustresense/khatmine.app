@@ -11,9 +11,12 @@ import {
   type AyahItem,
 } from "@khatmine/domain";
 
-// Ornamen Bunga Nomor Ayat Ala Azkar (Rosette 8-Point Gold Floral Badge)
+// Ornamen Bunga Nomor Ayat Khas Azkar (Rosette 8-Kelopak Emas, Angka Gede & Jelas)
 const AyahRosette: React.FC<{ number: number; isSelected?: boolean }> = ({ number, isSelected = false }) => {
   const digits = toArabicNumerals(number);
+  // Ukuran font angka proporsional: 1 digit (15px), 2 digit (13.5px), 3 digit (12px)
+  const digitFontSize = digits.length > 2 ? "12px" : digits.length === 2 ? "13.5px" : "15px";
+
   return (
     <span
       className="mushaf-ayah-rosette"
@@ -22,17 +25,17 @@ const AyahRosette: React.FC<{ number: number; isSelected?: boolean }> = ({ numbe
         alignItems: "center",
         justifyContent: "center",
         verticalAlign: "middle",
-        margin: "0 4px",
+        margin: "0 3px",
         position: "relative",
-        width: "28px",
-        height: "28px",
+        width: "32px",
+        height: "32px",
         userSelect: "none",
         flexShrink: 0,
       }}
     >
       <svg
-        width="28"
-        height="28"
+        width="32"
+        height="32"
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -40,31 +43,32 @@ const AyahRosette: React.FC<{ number: number; isSelected?: boolean }> = ({ numbe
       >
         {/* Ornamen Kelopak 8 Bunga Khas Mushaf Standar */}
         <path
-          d="M18 1.5 C20 1.5 21.5 3.5 23 4.2 C24.8 5 27 4.8 28.5 6 C30 7.3 30.5 9.5 31.5 11 C32.5 12.8 34.5 14.5 34.5 16.5 C34.5 18.5 32.5 20.2 31.5 22 C30.5 23.5 30 25.7 28.5 27 C27 28.2 24.8 28 23 28.8 C21.5 29.5 20 31.5 18 31.5 C16 31.5 14.5 29.5 13 28.8 C11.2 28 9 28.2 7.5 27 C6 25.7 5.5 23.5 4.5 22 C3.5 20.2 1.5 18.5 1.5 16.5 C1.5 14.5 3.5 12.8 4.5 11 C5.5 9.5 6 7.3 7.5 6 C9 4.8 11.2 5 13 4.2 C14.5 3.5 16 1.5 18 1.5 Z"
-          fill={isSelected ? "#C8DFBD" : "#E4D1AF"}
+          d="M18 1 C20.2 1 21.8 3.2 23.5 4 C25.4 4.8 27.8 4.6 29.3 5.9 C30.8 7.3 31.2 9.7 32.3 11.3 C33.3 13.1 35 15.1 35 17.5 C35 19.9 33.3 21.9 32.3 23.7 C31.2 25.3 30.8 27.7 29.3 29.1 C27.8 30.4 25.4 30.2 23.5 31 C21.8 31.8 20.2 34 18 34 C15.8 34 14.2 31.8 12.5 31 C10.6 30.2 8.2 30.4 6.7 29.1 C5.2 27.7 4.8 25.3 3.7 23.7 C2.7 21.9 1 19.9 1 17.5 C1 15.1 2.7 13.1 3.7 11.3 C4.8 9.7 5.2 7.3 6.7 5.9 C8.2 4.6 10.6 4.8 12.5 4 C14.2 3.2 15.8 1 18 1 Z"
+          fill={isSelected ? "#C2DBB4" : "#DFCEAC"}
           stroke={isSelected ? "#2B6436" : "#8C6839"}
-          strokeWidth="1.2"
+          strokeWidth="1.3"
         />
+        {/* Lingkaran dalam tempat angka */}
         <circle
           cx="18"
-          cy="16.5"
-          r="10.5"
-          fill={isSelected ? "#FBFCF1" : "#FAF3E6"}
+          cy="17.5"
+          r="12.5"
+          fill={isSelected ? "#FBFCF1" : "#FAF4E8"}
           stroke={isSelected ? "#2B6436" : "#8C6839"}
-          strokeWidth="0.8"
+          strokeWidth="0.9"
         />
       </svg>
-      {/* Angka Arab Asli di Tengah Rosette */}
+      {/* Angka Arab Besar, Tegas & Tebal */}
       <span
         style={{
           position: "absolute",
-          top: "47%",
+          top: "48%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Amiri', serif",
-          fontSize: digits.length > 2 ? "10px" : "11px",
-          fontWeight: 700,
-          color: isSelected ? "#1E2B22" : "#4A3419",
+          fontSize: digitFontSize,
+          fontWeight: 800,
+          color: isSelected ? "#1E2B22" : "#2C1E11",
           lineHeight: 1,
           textAlign: "center",
         }}
@@ -121,10 +125,11 @@ export const ReaderPage: React.FC = () => {
 
   const isEnglish = lang === "en";
 
+  // Ukuran font yang pas dan proporsional untuk tampilan rapat ala Azkar
   const fontSizes = {
-    normal: "clamp(1.48rem, 4.4vw, 1.95rem)",
-    large: "clamp(1.72rem, 5.1vw, 2.25rem)",
-    xlarge: "clamp(1.98rem, 5.9vw, 2.65rem)",
+    normal: "clamp(1.42rem, 4.3vw, 1.88rem)",
+    large: "clamp(1.64rem, 5.0vw, 2.15rem)",
+    xlarge: "clamp(1.88rem, 5.8vw, 2.50rem)",
   };
 
   return (
@@ -136,13 +141,13 @@ export const ReaderPage: React.FC = () => {
         width: "100%",
         maxWidth: "100vw",
         overflowX: "hidden",
-        background: "var(--bg-app, #F1F3DC)",
+        background: "var(--bg-panel, #FDFDF7)",
         color: "var(--text, #1E2B22)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
         boxSizing: "border-box",
-        padding: "calc(10px + env(safe-area-inset-top, 0px)) 12px calc(24px + env(safe-area-inset-bottom, 0px))",
+        padding: "calc(6px + env(safe-area-inset-top, 0px)) 10px calc(18px + env(safe-area-inset-bottom, 0px))",
       }}
     >
       {/* 1. Header Minimalis Plek Format Azkar: [<] [Bagian X | Surah | Hal] [Bookmark] [...] */}
@@ -151,104 +156,104 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "6px 8px 12px 8px",
-          borderBottom: "1px solid var(--border, #D3DDB8)",
+          padding: "4px 4px 8px 4px",
+          borderBottom: "1px solid var(--border, #E2DEC9)",
           fontSize: "0.9rem",
           fontWeight: 600,
           background: "transparent",
+          maxWidth: "640px",
+          margin: "0 auto",
+          width: "100%",
         }}
       >
-        {/* Tombol Back */}
+        {/* Tombol Back (<) Warna Hijau Khas Azkar */}
         <button
           type="button"
-          className="ibtn"
           onClick={() => navigate("/quran")}
           style={{
             width: "44px",
             height: "44px",
-            borderRadius: "10px",
+            background: "transparent",
+            border: "none",
             display: "flex",
             alignItems: "center",
-            justifyContent: "center",
-            background: "var(--bg-panel, #FBFCF1)",
-            border: "1px solid var(--border, #D3DDB8)",
+            justifyContent: "flex-start",
+            color: "var(--accent-text, #2B6436)",
             cursor: "pointer",
+            padding: 0,
           }}
           title={isEnglish ? "Back to Quran Hub" : "Kembali ke Pusat Quran"}
         >
-          <Icon name="chev-left" size={20} />
+          <Icon name="chev-left" size={26} />
         </button>
 
-        {/* Info Tengah: Bagian (Juz), Surah, Halaman */}
-        <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <span style={{ fontSize: "0.78rem", opacity: 0.65, fontWeight: 700, letterSpacing: "0.5px" }}>
-            {isEnglish ? `Part ${currentJuz}` : `Bagian ${currentJuz}`}
-          </span>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "1px" }}>
-            <span style={{ fontSize: "1.05rem", fontWeight: 700 }}>{currentChapter.transliteration}</span>
-            <span style={{ opacity: 0.3 }}>·</span>
-            <span style={{ fontSize: "0.95rem", fontWeight: 700, opacity: 0.85 }}>{currentPage}</span>
+        {/* Info Tengah: Bagian 1, Al-Baqarah, 3 */}
+        <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: "1.2" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+            <span style={{ fontSize: "0.82rem", opacity: 0.7, fontWeight: 600 }}>
+              {isEnglish ? `Part ${currentJuz}` : `Bagian ${currentJuz}`}
+            </span>
+            <span style={{ fontSize: "0.98rem", fontWeight: 700 }}>{currentChapter.transliteration}</span>
+            <span style={{ fontSize: "0.92rem", fontWeight: 700, opacity: 0.85 }}>{currentPage}</span>
           </div>
         </div>
 
-        {/* Tombol Aksi Kanan: Bookmark & Settings */}
-        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+        {/* Tombol Kanan: Bookmark Hijau & Menu */}
+        <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
           <button
             type="button"
             onClick={toggleBookmark}
             style={{
-              width: "44px",
-              height: "44px",
-              borderRadius: "10px",
-              background: "var(--bg-panel, #FBFCF1)",
-              border: "1px solid var(--border, #D3DDB8)",
+              width: "40px",
+              height: "40px",
+              background: "transparent",
+              border: "none",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: isBookmarked ? "#d97706" : "inherit",
+              color: isBookmarked ? "#d97706" : "var(--accent-text, #2B6436)",
+              padding: 0,
             }}
             title={isBookmarked ? "Hapus Penanda" : "Tandai Halaman"}
           >
-            <Icon name={isBookmarked ? "star-filled" : "star"} size={19} />
+            <Icon name={isBookmarked ? "star-filled" : "bookmark"} size={22} />
           </button>
 
           <button
             type="button"
             onClick={() => setShowSettings(!showSettings)}
             style={{
-              width: "44px",
-              height: "44px",
-              borderRadius: "10px",
-              background: "var(--bg-panel, #FBFCF1)",
-              border: "1px solid var(--border, #D3DDB8)",
+              width: "40px",
+              height: "40px",
+              background: "transparent",
+              border: "none",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              color: "var(--accent-text, #2B6436)",
+              padding: 0,
             }}
             title="Pengaturan Tampilan"
           >
-            <Icon name="sliders" size={19} />
+            <Icon name="sliders" size={20} />
           </button>
         </div>
       </header>
 
-      {/* 2. Lembar Mushaf Murni Teks Arab (Rasm Utsmani Madinah Asli) */}
+      {/* 2. Lembar Mushaf Murni Teks Arab — Spacing Rapat, Fit ke Layar & Nyaman Dilihat */}
       <main
         style={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          margin: "12px auto",
+          justifyContent: "flex-start",
+          margin: "8px auto",
           width: "100%",
           maxWidth: "640px",
-          background: "var(--bg-panel, #FBFCF1)",
-          borderRadius: "18px",
-          border: "1px solid var(--border, #D3DDB8)",
-          padding: "24px 20px",
-          boxShadow: "0 2px 14px rgba(0,0,0,0.03)",
+          background: "transparent",
+          padding: "6px 4px 12px 4px",
           boxSizing: "border-box",
         }}
       >
@@ -259,8 +264,8 @@ export const ReaderPage: React.FC = () => {
             style={{
               textAlign: "center",
               fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Amiri', serif",
-              fontSize: "1.7rem",
-              marginBottom: "1.35rem",
+              fontSize: "1.65rem",
+              margin: "6px 0 16px 0",
               color: "var(--accent-text, #2B6436)",
             }}
           >
@@ -268,7 +273,7 @@ export const ReaderPage: React.FC = () => {
           </div>
         )}
 
-        {/* Teks Lembar Mushaf Al-Qur'an */}
+        {/* Teks Lembar Mushaf Al-Qur'an: Spacing Rapat, Justified Penuh Tanpa Celah Kejauhan */}
         <div
           dir="rtl"
           style={{
@@ -276,8 +281,9 @@ export const ReaderPage: React.FC = () => {
             textJustify: "inter-word",
             fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Traditional Arabic', serif",
             fontSize: fontSizes[fontSize],
-            lineHeight: "2.45",
-            wordSpacing: "2.5px",
+            lineHeight: "2.05",
+            wordSpacing: "0px",
+            letterSpacing: "0px",
             fontFeatureSettings: "'cv01' on, 'cv02' on, 'liga' on, 'calt' on",
           }}
         >
@@ -294,12 +300,12 @@ export const ReaderPage: React.FC = () => {
                 }}
                 style={{
                   cursor: "pointer",
-                  padding: "2px 2px",
-                  borderRadius: "6px",
+                  padding: "1px 0px",
+                  borderRadius: "4px",
                   display: "inline",
-                  backgroundColor: isSelected ? "rgba(62, 122, 71, 0.16)" : "transparent",
+                  backgroundColor: isSelected ? "rgba(62, 122, 71, 0.18)" : "transparent",
                   WebkitTapHighlightColor: "rgba(62,122,71,0.25)",
-                  transition: "background-color 0.15s ease",
+                  transition: "background-color 0.12s ease",
                 }}
                 className="mushaf-ayah-interactive"
                 title={`Ketuk untuk arti Surah ${ayah.chapter}:${ayah.verse}`}
@@ -318,8 +324,8 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "10px 8px 0 8px",
-          borderTop: "1px solid var(--border, #D3DDB8)",
+          padding: "8px 4px 0 4px",
+          borderTop: "1px solid var(--border, #E2DEC9)",
           fontSize: "0.85rem",
           maxWidth: "640px",
           margin: "0 auto",
@@ -334,10 +340,10 @@ export const ReaderPage: React.FC = () => {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "6px",
-            minHeight: "44px",
-            padding: "8px 16px",
-            borderRadius: "10px",
+            gap: "4px",
+            minHeight: "40px",
+            padding: "6px 14px",
+            borderRadius: "8px",
             fontSize: "0.85rem",
           }}
         >
@@ -357,10 +363,10 @@ export const ReaderPage: React.FC = () => {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "6px",
-            minHeight: "44px",
-            padding: "8px 16px",
-            borderRadius: "10px",
+            gap: "4px",
+            minHeight: "40px",
+            padding: "6px 14px",
+            borderRadius: "8px",
             fontSize: "0.85rem",
           }}
         >
@@ -374,7 +380,7 @@ export const ReaderPage: React.FC = () => {
         <div
           style={{
             position: "fixed",
-            bottom: "calc(30px + env(safe-area-inset-bottom, 0px))",
+            bottom: "calc(25px + env(safe-area-inset-bottom, 0px))",
             right: "16px",
             width: "280px",
             background: "var(--bg-panel, #FBFCF1)",
@@ -499,7 +505,7 @@ export const ReaderPage: React.FC = () => {
                 minHeight: "40px",
               }}
             >
-              <Icon name={isBookmarked ? "star-filled" : "star"} size={16} />
+              <Icon name={isBookmarked ? "star-filled" : "bookmark"} size={16} />
               <span>{isBookmarked ? "Hapus Penanda Halaman" : "Tandai Halaman Ini"}</span>
             </button>
           </div>
