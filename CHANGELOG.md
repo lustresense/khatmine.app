@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.5] - 2026-11-08
+### Added
+- UI v7.2 Overhaul based on engineering handoff & prototype.
+- Floating Semi-Glass Navigation Dock: 4-tab capsule layout (Beranda, Jadwal, Kitab, Salat) with 24px backdrop-filter blur & soft shadow.
+- Auto-Theme Solar Engine: 3-mode appearance (Otomatis, Terang, Gelap) dynamically computing day/night transitions between Dhuha and Magrib for user active city.
+- Standalone Profile & Appearance Settings page with back button and active city solar time explanations.
+- Sapaan Assalamualaikum, {displayName} on Beranda with compact date and top-right profile avatar.
+- 4-Day horizontal schedule strip with day status badges, vertical prayer session accordions, and quick page progress inputs.
+- Secondary Sidebar overlay navigation.
+
 All notable changes to Khatmine will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
