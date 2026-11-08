@@ -11,72 +11,13 @@ import {
   type AyahItem,
 } from "@khatmine/domain";
 
-// Ornamen Bunga Nomor Ayat Khas Azkar (Rosette 8-Kelopak Emas, Angka Gede & Tebal)
-const AyahRosette: React.FC<{ number: number; isSelected?: boolean }> = ({ number, isSelected = false }) => {
-  const digits = toArabicNumerals(number);
-  const digitFontSize = digits.length > 2 ? "13px" : digits.length === 2 ? "15.5px" : "17.5px";
-
-  return (
-    <span
-      className="mushaf-ayah-rosette"
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        verticalAlign: "middle",
-        margin: "0 2px",
-        position: "relative",
-        width: "36px",
-        height: "36px",
-        userSelect: "none",
-        flexShrink: 0,
-      }}
-    >
-      <svg
-        width="36"
-        height="36"
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ display: "block" }}
-      >
-        {/* Ornamen Kelopak 8 Bunga Khas Mushaf Standar */}
-        <path
-          d="M18 1 C20.2 1 21.8 3.2 23.5 4 C25.4 4.8 27.8 4.6 29.3 5.9 C30.8 7.3 31.2 9.7 32.3 11.3 C33.3 13.1 35 15.1 35 17.5 C35 19.9 33.3 21.9 32.3 23.7 C31.2 25.3 30.8 27.7 29.3 29.1 C27.8 30.4 25.4 30.2 23.5 31 C21.8 31.8 20.2 34 18 34 C15.8 34 14.2 31.8 12.5 31 C10.6 30.2 8.2 30.4 6.7 29.1 C5.2 27.7 4.8 25.3 3.7 23.7 C2.7 21.9 1 19.9 1 17.5 C1 15.1 2.7 13.1 3.7 11.3 C4.8 9.7 5.2 7.3 6.7 5.9 C8.2 4.6 10.6 4.8 12.5 4 C14.2 3.2 15.8 1 18 1 Z"
-          fill={isSelected ? "#C2DBB4" : "#DFCEAC"}
-          stroke={isSelected ? "#2B6436" : "#8C6839"}
-          strokeWidth="1.3"
-        />
-        {/* Lingkaran dalam tempat angka */}
-        <circle
-          cx="18"
-          cy="17.5"
-          r="13.2"
-          fill={isSelected ? "#FBFCF1" : "#FAF4E8"}
-          stroke={isSelected ? "#2B6436" : "#8C6839"}
-          strokeWidth="0.9"
-        />
-      </svg>
-      {/* Angka Arab Besar, Tegas & Tebal */}
-      <span
-        style={{
-          position: "absolute",
-          top: "48%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Amiri', serif",
-          fontSize: digitFontSize,
-          fontWeight: 800,
-          color: isSelected ? "#1E2B22" : "#2C1E11",
-          lineHeight: 1,
-          textAlign: "center",
-        }}
-      >
-        {digits}
-      </span>
-    </span>
-  );
-};
+// Helper konversi glyph nomor ayat font QuranNumbers asli Azkar (PUA 0xE900 + N)
+function getAyahGlyph(verseNum: number): string {
+  if (verseNum >= 1 && verseNum <= 286) {
+    return String.fromCharCode(0xE900 + verseNum);
+  }
+  return ` ۝${toArabicNumerals(verseNum)}`;
+}
 
 export const ReaderPage: React.FC = () => {
   const { state, updateState, lang } = useKhatmine();
@@ -124,11 +65,11 @@ export const ReaderPage: React.FC = () => {
 
   const isEnglish = lang === "en";
 
-  // Ukuran font Al-Qur'an besar & jelas ala Azkar mobile
+  // Ukuran font Al-Qur'an proporsional visual spacing persis Azkar
   const fontSizes = {
-    normal: "clamp(1.85rem, 6.2vw, 2.35rem)",
-    large: "clamp(2.15rem, 7.2vw, 2.75rem)",
-    xlarge: "clamp(2.45rem, 8.2vw, 3.15rem)",
+    normal: "clamp(1.72rem, 5.4vw, 2.22rem)",
+    large: "clamp(1.98rem, 6.3vw, 2.55rem)",
+    xlarge: "clamp(2.28rem, 7.3vw, 2.95rem)",
   };
 
   return (
@@ -140,32 +81,30 @@ export const ReaderPage: React.FC = () => {
         width: "100%",
         maxWidth: "100vw",
         overflowX: "hidden",
-        background: "var(--bg-panel, #FDFDF7)",
-        color: "var(--text, #1E2B22)",
+        background: "var(--bg-panel, #FAF9F5)",
+        color: "#1A1A1A",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
         boxSizing: "border-box",
-        padding: "calc(4px + env(safe-area-inset-top, 0px)) 6px calc(14px + env(safe-area-inset-bottom, 0px))",
+        padding: "calc(8px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px))",
       }}
     >
-      {/* 1. Header Minimalis Plek Format Azkar: [<] [Bagian X | Surah | Hal] [Bookmark] [...] */}
+      {/* 1. Header Minimalis Plek Format Azkar: [<] [Bagian X | Surah | Hal] [Bookmark] [Sliders] */}
       <header
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "2px 4px 6px 4px",
-          borderBottom: "1px solid var(--border, #E2DEC9)",
-          fontSize: "0.9rem",
-          fontWeight: 600,
+          padding: "2px 0 10px 0",
+          borderBottom: "1px solid var(--border, #E4E0CE)",
           background: "transparent",
-          maxWidth: "680px",
+          maxWidth: "640px",
           margin: "0 auto",
           width: "100%",
         }}
       >
-        {/* Tombol Back (<) Warna Hijau Khas Azkar */}
+        {/* Tombol Back (<) Hijau Azkar */}
         <button
           type="button"
           onClick={() => navigate("/quran")}
@@ -186,13 +125,13 @@ export const ReaderPage: React.FC = () => {
           <Icon name="chev-left" size={26} />
         </button>
 
-        {/* Info Tengah: Bagian 1, Al-Baqarah, 3 */}
-        <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: "1.2" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <span style={{ fontSize: "0.85rem", opacity: 0.7, fontWeight: 600 }}>
-              {isEnglish ? `Part ${currentJuz}` : `Bagian ${currentJuz}`}
-            </span>
-            <span style={{ fontSize: "1.05rem", fontWeight: 700 }}>{currentChapter.transliteration}</span>
+        {/* Info Tengah: Bagian 1 | Al-Baqarah | 3 */}
+        <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: "1.25" }}>
+          <span style={{ fontSize: "0.85rem", opacity: 0.7, fontWeight: 600 }}>
+            {isEnglish ? `Part ${currentJuz}` : `Bagian ${currentJuz}`}
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "1px" }}>
+            <span style={{ fontSize: "1.08rem", fontWeight: 700 }}>{currentChapter.transliteration}</span>
             <span style={{ fontSize: "0.95rem", fontWeight: 700, opacity: 0.85 }}>{currentPage}</span>
           </div>
         </div>
@@ -203,8 +142,8 @@ export const ReaderPage: React.FC = () => {
             type="button"
             onClick={toggleBookmark}
             style={{
-              width: "40px",
-              height: "40px",
+              width: "42px",
+              height: "42px",
               background: "transparent",
               border: "none",
               cursor: "pointer",
@@ -223,8 +162,8 @@ export const ReaderPage: React.FC = () => {
             type="button"
             onClick={() => setShowSettings(!showSettings)}
             style={{
-              width: "40px",
-              height: "40px",
+              width: "42px",
+              height: "42px",
               background: "transparent",
               border: "none",
               cursor: "pointer",
@@ -241,18 +180,18 @@ export const ReaderPage: React.FC = () => {
         </div>
       </header>
 
-      {/* 2. Lembar Mushaf Murni Teks Arab — Spacing Rapat, Fit Edge-to-Edge & Huruf Besar Jelas */}
+      {/* 2. Lembar Mushaf — Visual Spacing Asli Azkar (Tanpa Card Box Buatan, Harmonis Alami) */}
       <main
         style={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-start",
-          margin: "4px auto",
+          margin: "12px auto",
           width: "100%",
-          maxWidth: "680px",
+          maxWidth: "640px",
           background: "transparent",
-          padding: "4px 2px 8px 2px",
+          padding: "0",
           boxSizing: "border-box",
         }}
       >
@@ -262,9 +201,9 @@ export const ReaderPage: React.FC = () => {
             dir="rtl"
             style={{
               textAlign: "center",
-              fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Amiri', serif",
+              fontFamily: "'QuranFont', 'UthmanicHafs', 'AmiriQuran', serif",
               fontSize: "1.85rem",
-              margin: "4px 0 12px 0",
+              margin: "8px 0 16px 0",
               color: "var(--accent-text, #2B6436)",
             }}
           >
@@ -272,15 +211,15 @@ export const ReaderPage: React.FC = () => {
           </div>
         )}
 
-        {/* Teks Lembar Mushaf Al-Qur'an: Spacing Rapat (lineHeight 1.82, wordSpacing 0), Huruf Besar */}
+        {/* Teks Lembar Mushaf: Font Asli Azkar (QuranFont + QuranNumbers PUA Glyph), Justified Alami */}
         <div
           dir="rtl"
           style={{
             textAlign: "justify",
             textJustify: "inter-word",
-            fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Traditional Arabic', serif",
+            fontFamily: "'QuranFont', 'UthmanicHafs', 'AmiriQuran', 'Traditional Arabic', serif",
             fontSize: fontSizes[fontSize],
-            lineHeight: "1.82",
+            lineHeight: "2.15",
             wordSpacing: "0px",
             letterSpacing: "0px",
             fontFeatureSettings: "'cv01' on, 'cv02' on, 'liga' on, 'calt' on",
@@ -299,18 +238,30 @@ export const ReaderPage: React.FC = () => {
                 }}
                 style={{
                   cursor: "pointer",
-                  padding: "0px 1px",
                   borderRadius: "4px",
                   display: "inline",
-                  backgroundColor: isSelected ? "rgba(62, 122, 71, 0.18)" : "transparent",
-                  WebkitTapHighlightColor: "rgba(62,122,71,0.25)",
+                  backgroundColor: isSelected ? "rgba(43, 100, 54, 0.16)" : "transparent",
+                  WebkitTapHighlightColor: "rgba(43, 100, 54, 0.25)",
                   transition: "background-color 0.12s ease",
                 }}
                 className="mushaf-ayah-interactive"
                 title={`Ketuk untuk arti Surah ${ayah.chapter}:${ayah.verse}`}
               >
-                {ayah.textUthmani}
-                <AyahRosette number={ayah.verse} isSelected={isSelected} />{" "}
+                {ayah.textUthmani}{" "}
+                <span
+                  style={{
+                    fontFamily: "'QuranNumbers', 'UthmanicHafs', serif",
+                    fontSize: "1.15em",
+                    color: isSelected ? "#2B6436" : "#A67C43",
+                    display: "inline-block",
+                    margin: "0 3px",
+                    verticalAlign: "middle",
+                    lineHeight: 1,
+                  }}
+                  className="mushaf-number-glyph"
+                >
+                  {getAyahGlyph(ayah.verse)}
+                </span>{" "}
               </span>
             );
           })}
@@ -323,10 +274,10 @@ export const ReaderPage: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "6px 4px 0 4px",
-          borderTop: "1px solid var(--border, #E2DEC9)",
+          padding: "10px 0 0 0",
+          borderTop: "1px solid var(--border, #E4E0CE)",
           fontSize: "0.85rem",
-          maxWidth: "680px",
+          maxWidth: "640px",
           margin: "0 auto",
           width: "100%",
         }}
@@ -340,8 +291,8 @@ export const ReaderPage: React.FC = () => {
             display: "flex",
             alignItems: "center",
             gap: "4px",
-            minHeight: "40px",
-            padding: "4px 12px",
+            minHeight: "42px",
+            padding: "6px 14px",
             borderRadius: "8px",
             fontSize: "0.85rem",
           }}
@@ -350,7 +301,7 @@ export const ReaderPage: React.FC = () => {
           {isEnglish ? "Prev" : "Sebelumnya"}
         </button>
 
-        <span style={{ opacity: 0.75, fontWeight: 700, fontSize: "0.85rem" }}>
+        <span style={{ opacity: 0.75, fontWeight: 700, fontSize: "0.88rem" }}>
           {currentPage} / {TOTAL_PAGES}
         </span>
 
@@ -363,8 +314,8 @@ export const ReaderPage: React.FC = () => {
             display: "flex",
             alignItems: "center",
             gap: "4px",
-            minHeight: "40px",
-            padding: "4px 12px",
+            minHeight: "42px",
+            padding: "6px 14px",
             borderRadius: "8px",
             fontSize: "0.85rem",
           }}
@@ -382,7 +333,7 @@ export const ReaderPage: React.FC = () => {
             bottom: "calc(25px + env(safe-area-inset-bottom, 0px))",
             right: "16px",
             width: "280px",
-            background: "var(--bg-panel, #FBFCF1)",
+            background: "#FBFCF1",
             border: "1px solid var(--border, #D3DDB8)",
             borderRadius: "16px",
             boxShadow: "0 12px 35px rgba(0,0,0,0.2)",
@@ -527,7 +478,7 @@ export const ReaderPage: React.FC = () => {
         >
           <div
             style={{
-              background: "var(--bg-panel, #FBFCF1)",
+              background: "#FBFCF1",
               borderTopLeftRadius: "20px",
               borderTopRightRadius: "20px",
               padding: "20px",
@@ -581,15 +532,26 @@ export const ReaderPage: React.FC = () => {
             <p
               dir="rtl"
               style={{
-                fontSize: "1.85rem",
-                lineHeight: "2.1",
-                fontFamily: "'UthmanicHafs', 'AmiriQuran', 'Amiri', serif",
+                fontSize: "1.75rem",
+                lineHeight: "2.3",
+                fontFamily: "'QuranFont', 'UthmanicHafs', 'AmiriQuran', serif",
                 marginBottom: "14px",
                 textAlign: "right",
               }}
             >
               {selectedAyah.textUthmani}{" "}
-              <AyahRosette number={selectedAyah.verse} isSelected={true} />
+              <span
+                style={{
+                  fontFamily: "'QuranNumbers', serif",
+                  fontSize: "1.15em",
+                  color: "#2B6436",
+                  display: "inline-block",
+                  margin: "0 3px",
+                  verticalAlign: "middle",
+                }}
+              >
+                {getAyahGlyph(selectedAyah.verse)}
+              </span>
             </p>
 
             {selectedAyah.transliteration && (
@@ -599,7 +561,7 @@ export const ReaderPage: React.FC = () => {
             )}
 
             {selectedAyah.translationId && (
-              <p style={{ fontSize: "1rem", lineHeight: "1.6", margin: 0, color: "var(--text, #1E2B22)" }}>
+              <p style={{ fontSize: "1rem", lineHeight: "1.6", margin: 0, color: "#1A1A1A" }}>
                 {selectedAyah.translationId}
               </p>
             )}

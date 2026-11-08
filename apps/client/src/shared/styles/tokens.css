@@ -1,4 +1,28 @@
-/* ───────── 0. Quran Fonts (100% Halal / Open Source / Royalty-Free) ───────── */
+/* ───────── 0. Quran Fonts (Azkar Native + KFGQPC + Amiri OFL) ───────── */
+@font-face {
+  font-family: 'QuranFont';
+  src: url('/fonts/QuranFont.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'QuranNumbers';
+  src: url('/fonts/quran_numbers.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'QuranTitles';
+  src: url('/fonts/quran_titles.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'UthmanicHafs';
   src: url('/fonts/UthmanicHafs.otf') format('opentype');
@@ -14,28 +38,6 @@
   font-style: normal;
   font-display: swap;
 }
-
-
-html, body {
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow-x: hidden !important;
-  margin: 0;
-  padding: 0;
-  -webkit-text-size-adjust: 100%;
-}
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-/* ==========================================================================
-   KHATMINE DESIGN SYSTEM — UNIFIED TOKENS & CORE STYLES
-   Sources:
-   - claude/khatmine-landing-revharis.html
-   - claude/app-dashboard.html
-   - claude/app-onboarding.html
-   - KHATMINE-VISUALSYSTEM.md (Section 0–15)
-   ========================================================================== */
 
 /* ───────── 1. Tokens: Cream Meadow (Light) ───────── */
 :root {
