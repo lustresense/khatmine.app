@@ -90,7 +90,7 @@ export const SchedulePage: React.FC = () => {
   };
 
   return (
-    <section className="page">
+    <section className="page schedule-page">
       {/* 1. Header Jadwal */}
       <div className="title-row schedule-title">
         <div>
