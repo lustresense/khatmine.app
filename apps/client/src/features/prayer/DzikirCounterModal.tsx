@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { createPortal } from "preact/compat";
+
 import { Icon } from "../../shared/components/ui/Icon";
 
 const renderPortal = (children: React.ReactNode) => {
   if (typeof document !== "undefined" && document.body) {
-    return createPortal(children, document.body);
+    return (require("preact/compat")).createPortal(children, document.body);
   }
   return children;
 };

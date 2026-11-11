@@ -1,8 +1,10 @@
 import { afterAll, beforeEach, expect, mock, setSystemTime, test } from "bun:test";
+import * as preactHooks from "preact/hooks";
 
 let lang = "en";
 let view = "times";
 const hooks = {
+  ...preactHooks,
   useState: (value: any) => [value === "times" ? view : typeof value === "function" ? value() : value, () => {}],
   useEffect: () => {},
   useRef: (value: any) => ({ current: value }),
