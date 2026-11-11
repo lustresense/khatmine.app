@@ -2,6 +2,7 @@ import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "./Icon";
 import { useKhatmine } from "../../context/KhatmineContext";
+import styles from "./BottomTabBar.module.css";
 
 export interface BottomTabBarProps {
   t?: (key: string) => string;
@@ -29,7 +30,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = () => {
     },
     {
       id: "books",
-      path: "/quran",
+      path: "/reader",
       icon: "book" as const,
       label: isEnglish ? "Books" : "Kitab",
       isActive: pathname === "/quran" || pathname.startsWith("/reader"),
@@ -44,12 +45,12 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = () => {
   ];
 
   return (
-    <nav id="bottomNav" className="bottom-nav" aria-label={isEnglish ? "Main navigation" : "Navigasi utama"}>
+    <nav id="bottomNav" className={styles.bottomNav} aria-label={isEnglish ? "Main navigation" : "Navigasi utama"}>
       {tabs.map((tab) => (
         <Link
           key={tab.id}
           to={tab.path}
-          className="nav-item"
+          className={styles.navItem}
           aria-current={tab.isActive ? "page" : undefined}
           aria-label={tab.label}
         >
