@@ -1,7 +1,8 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
-import type { DependencyList, RefObject } from 'react';
+import type { RefObject } from 'react';
+// DependencyList not in Preact compat, use readonly unknown[]
 import { gsap } from 'gsap';
 
 type MatchMediaSetup = (context: gsap.Context) => void;
@@ -21,7 +22,7 @@ export function prefersReducedMotion(): boolean {
  */
 export function useGsap<T extends HTMLElement | SVGSVGElement = HTMLDivElement>(
   setup: MatchMediaSetup,
-  deps: DependencyList = []
+  deps: readonly unknown[] = []
 ): RefObject<T | null> {
   const ref = useRef<T | null>(null);
 

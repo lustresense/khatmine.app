@@ -24,7 +24,7 @@ const renderPortal = (children: React.ReactNode) => {
 };
 
 const PAPER_PRESETS = {
-  madinah: { bg: "#FBF8EE", text: "#243026", border: "#DFD7BB", name: "Madinah" },
+  madinah: { bg: "#FBF8EE", text: "#1C2A1E", border: "#DFD7BB", name: "Madinah" },
   sepia: { bg: "#F4ECD8", text: "#2A2218", border: "#D8C7A5", name: "Sepia" },
   teduh: { bg: "#EBF2EA", text: "#1B2B20", border: "#C6D6C4", name: "Teduh" },
   dark: { bg: "#0E1511", text: "#E2E9DC", border: "#263529", name: "Dark" },
@@ -157,7 +157,7 @@ export const ReaderPage: React.FC = () => {
   const activePaper = PAPER_PRESETS[paperPreset];
 
   return (
-    <section className="reader-stage page" aria-label={isEnglish ? "Read Quran" : "Baca Al-Qur\u2019an"}>
+    <section className="reader-stage page" aria-label={isEnglish ? "Read Quran" : "Baca Al-Qur'an"}>
       <div className="reader-layout">
         {/* 1. Header Mushaf (Item 5 scroll dynamics) */}
         <header className={`reader-heading ${isScrolledDown ? "is-hidden" : ""}`}>
@@ -171,7 +171,7 @@ export const ReaderPage: React.FC = () => {
               <Icon name="chev-left" size={20} />
             </button>
             <div>
-              <h1 className="reader-title">Al-Qur\u2019an</h1>
+              <h1 className="reader-title">Al-Qur'an</h1>
               <p>Juz {currentJuz}</p>
             </div>
           </div>
@@ -229,7 +229,7 @@ export const ReaderPage: React.FC = () => {
                 fontWeight: 700,
               }}
             >
-              <span>\ud83c\udfaf {isEnglish ? `Today\u2019s Target Limit (Page ${currentPage})` : `Batas Target Hari Ini (Hal. ${currentPage})`}</span>
+              <span>🎯 {isEnglish ? `Today\u2019s Target Limit (Page ${currentPage})` : `Batas Target Hari Ini (Hal. ${currentPage})`}</span>
             </div>
           )}
 
@@ -246,7 +246,7 @@ export const ReaderPage: React.FC = () => {
             onTouchEnd={(e) => { const a=touchStart.current,t=e.changedTouches[0];touchStart.current=null;if(!a||!t)return;const dx=t.clientX-a.x,dy=t.clientY-a.y;if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy)*1.5)changePage(currentPage+(dx<0?1:-1)); }}
           >
             {isFirstVerseOfSurah && (
-              <h2>\u0633\u064f\u0648\u0631\u064e\u0629\u064f {currentChapter.name}</h2>
+              <h2>سُورَةُ {currentChapter.name}</h2>
             )}
             {showBismillah && (
               <div className="bismillah">\u0628\u0650\u0633\u0652\u0645\u0650 \u0671\u0644\u0644\u0651\u064e\u0647\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0652\u0645\u064e\u0670\u0646\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0650\u064a\u0645\u0650</div>
@@ -387,7 +387,7 @@ export const ReaderPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sheet-head">
-              <h2>{isEnglish ? "Quran display" : "Tampilan Al-Qur\u2019an"}</h2>
+              <h2>{isEnglish ? "Quran display" : "Tampilan Al-Qur'an"}</h2>
               <button
                 className="icon-btn"
                 type="button"
@@ -489,7 +489,7 @@ export const ReaderPage: React.FC = () => {
             className="sheet"
             role="dialog"
             aria-modal="true"
-            aria-label={isEnglish ? "Quran Index" : "Indeks Al-Qur\u2019an"}
+            aria-label={isEnglish ? "Quran Index" : "Indeks Al-Qur'an"}
             onClick={(e) => e.stopPropagation()}
             style={{ maxHeight: "85vh" }}
           >

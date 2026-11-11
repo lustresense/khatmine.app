@@ -2,48 +2,38 @@
 
 import { useCallback, useRef, useState } from 'react';
 import { PRODUCTS } from '../data/products';
-import {
-  apiClient,
-  type SaveProfilePayload,
-  type SyncProgressPayload,
-} from '../services/apiClient';
-import type {
-  AuthUser,
-  KhatmineState,
-  ProductItem,
-  SyncQueueItem,
-  SyncStatus,
-} from '../types';
+import { apiClient, type SaveProfilePayload, type SyncProgressPayload } from '../services/apiClient';
+import type { AuthUser, KhatmineState, ProductItem, SyncQueueItem, SyncStatus, AuthMode } from '../types';
+import { getPendingKey, getStateKey } from '../utils/storage';
 
-const PENDING_KEY = 'khatmine_pendingSync';
 const STORE_CACHE_KEY = 'khatmine_storeCache';
 const STORE_CACHE_TTL = 60 * 60 * 1000; // 1 hour
 
-function getPendingQueue(): SyncQueueItem[] {
+function getPendingQueue(authMode: AuthMode, uid?: string): SyncQueueItem[] {
   try {
-    const raw = localStorage.getItem(PENDING_KEY);
+    const raw = localStorage.getItem(getPendingKey(authMode, uid));
     return raw ? (JSON.parse(raw) as SyncQueueItem[]) : [];
   } catch {
     return [];
   }
 }
 
-function addToPendingQueue(item: Omit<SyncQueueItem, 'timestamp'>): void {
+function addToPendingQueue(authMode: AuthMode, uid: string | undefined, item: Omit<SyncQueueItem, 'timestamp'>): void {
   try {
-    const queue = getPendingQueue();
+    const queue = getPendingQueue(authMode, uid);
     queue.push({ ...item, timestamp: Date.now() });
-    localStorage.setItem(PENDING_KEY, JSON.stringify(queue));
+    localStorage.setItem(getPendingKey(authMode, uid), JSON.stringify(queue));
   } catch {
     // ignore storage quota errors
   }
 }
 
-function setPendingQueue(items: SyncQueueItem[]): void {
+function setPendingQueue(authMode: AuthMode, uid: string | undefined, items: SyncQueueItem[]): void {
   try {
     if (items.length === 0) {
-      localStorage.removeItem(PENDING_KEY);
+      localStorage.removeItem(getPendingKey(authMode, uid));
     } else {
-      localStorage.setItem(PENDING_KEY, JSON.stringify(items));
+      localStorage.setItem(getPendingKey(authMode, uid), JSON.stringify(items));
     }
   } catch {
     // ignore
@@ -92,7 +82,8 @@ export function useSyncEngine() {
 
   const processPendingQueue = useCallback(async (user: AuthUser, token: string) => {
     if (queueProcessingRef.current) return false;
-    const queue = getPendingQueue();
+    const authMode = 'real';
+    const queue = getPendingQueue(authMode, user.uid);
     if (queue.length === 0) return true;
     queueProcessingRef.current = true;
     setSyncStatus('syncing');
@@ -110,9 +101,9 @@ export function useSyncEngine() {
           remaining.push(item);
         }
       }
-      const currentQueue = getPendingQueue();
+      const currentQueue = getPendingQueue(authMode, user.uid);
       const pending = [...remaining, ...currentQueue.slice(queue.length)];
-      setPendingQueue(pending);
+      setPendingQueue(authMode, user.uid, pending);
       setSyncStatus(pending.length === 0 ? 'synced' : 'error');
       return pending.length === 0;
     } finally {
@@ -207,17 +198,17 @@ export function useSyncEngine() {
         let success = true;
         if (results[0].status === 'rejected') {
           success = false;
-          addToPendingQueue({ action: 'saveProfile', payload: profile as unknown as Record<string, unknown> });
+          addToPendingQueue('real', user.uid, { action: 'saveProfile', payload: profile as unknown as Record<string, unknown> });
         }
         if (results[1].status === 'rejected') {
           success = false;
-          addToPendingQueue({ action: 'syncProgress', payload: progress as unknown as Record<string, unknown> });
+          addToPendingQueue('real', user.uid, { action: 'syncProgress', payload: progress as unknown as Record<string, unknown> });
         }
         setSyncStatus(success ? 'synced' : 'error');
         return success;
       } catch {
-        addToPendingQueue({ action: 'saveProfile', payload: profile as unknown as Record<string, unknown> });
-        addToPendingQueue({ action: 'syncProgress', payload: progress as unknown as Record<string, unknown> });
+        addToPendingQueue('real', user.uid, { action: 'saveProfile', payload: profile as unknown as Record<string, unknown> });
+        addToPendingQueue('real', user.uid, { action: 'syncProgress', payload: progress as unknown as Record<string, unknown> });
         setSyncStatus('error');
         return false;
       }
@@ -233,10 +224,7 @@ export function useSyncEngine() {
         .then((token) => apiClient.saveProfile(user, token, payload))
         .then(() => setSyncStatus('synced'))
         .catch(() => {
-          addToPendingQueue({
-            action: 'saveProfile',
-            payload: payload as unknown as Record<string, unknown>,
-          });
+          addToPendingQueue('real', user.uid, { action: 'saveProfile', payload: payload as unknown as Record<string, unknown> });
           setSyncStatus('error');
         });
     },
@@ -251,16 +239,12 @@ export function useSyncEngine() {
         .then((token) => apiClient.syncProgress(user, token, payload))
         .then(() => setSyncStatus('synced'))
         .catch(() => {
-          addToPendingQueue({
-            action: 'syncProgress',
-            payload: payload as unknown as Record<string, unknown>,
-          });
+          addToPendingQueue('real', user.uid, { action: 'syncProgress', payload: payload as unknown as Record<string, unknown> });
           setSyncStatus('error');
         });
     },
     []
   );
-
 
   return {
     syncStatus,

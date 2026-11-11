@@ -60,6 +60,20 @@ export const HeroPathArt: React.FC<HeroPathArtProps> = ({
       role="img"
       aria-label={ariaLabel}
     >
+      <defs>
+        <pattern id="mow" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+          <rect width="110" height="110" className="il-base" />
+          <rect width="55" height="110" className="il-base2" />
+        </pattern>
+        <radialGradient id="sand" cx="50%" cy="48%" r="62%">
+          <stop offset="0" className="il-s0" />
+          <stop offset="1" className="il-s1" />
+        </radialGradient>
+        <filter id="grain" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n" />
+          <feColorMatrix in="n" type="saturate" values="0" />
+        </filter>
+      </defs>
       <rect width="520" height="640" fill="url(#mow)" />
       <circle cx="322" cy="376" r="262" className="il-mid" />
 
@@ -167,11 +181,11 @@ export const HeroPathArt: React.FC<HeroPathArtProps> = ({
           strokeLinecap="round"
         />
         <g transform="translate(22 32) rotate(-24)">
-          <rect x="-24" y="-15" width="24" height="30" rx="3" style={{ fill: 'var(--il-page-left)' }} />
-          <rect x="0" y="-15" width="24" height="30" rx="3" style={{ fill: 'var(--il-page-right)' }} />
+          <rect x="-24" y="-15" width="24" height="30" rx="3" fill="#F6F8E6" />
+          <rect x="0" y="-15" width="24" height="30" rx="3" fill="#E7EBCB" />
           <path
             d="M-17 -7h11M-17 0h11M-17 7h11M6 -7h11M6 0h11M6 7h11"
-            style={{ stroke: 'var(--il-page-line)' }}
+            stroke="#A5B67E"
             strokeWidth="2"
             strokeLinecap="round"
           />

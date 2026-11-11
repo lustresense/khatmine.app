@@ -1,11 +1,14 @@
 {
   "extends": "./tsconfig.base.json",
+  "files": [
+    "apps/client/src/main.tsx",
+    "apps/client/src/vite-env.d.ts"
+  ],
   "include": [
-    "apps/client/src",
     "apps/client/vite.config.ts"
   ],
   "exclude": [
     "node_modules",
-    "apps/client/dist"
+    "dist"
   ]
 }

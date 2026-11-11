@@ -57,12 +57,12 @@ export const DzikirCounterModal: React.FC<DzikirCounterModalProps> = ({ isEnglis
         className="sheet dzikir-modal"
         role="dialog"
         aria-modal="true"
-        aria-label={isEnglish ? "Post-Prayer Dhikr" : "Dzikir Ba\u2019da Salat"}
+        aria-label={isEnglish ? "Post-Prayer Dhikr" : "Dzikir Ba'da Salat"}
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: "440px", textAlign: "center" }}
       >
         <div className="sheet-head">
-          <h2>{isEnglish ? "Post-Prayer Dhikr" : "Dzikir Ba\u2019da Salat"}</h2>
+          <h2>{isEnglish ? "Post-Prayer Dhikr" : "Dzikir Ba'da Salat"}</h2>
           <button className="icon-btn" type="button" onClick={onClose} aria-label="Close">
             <Icon name="x" size={18} />
           </button>

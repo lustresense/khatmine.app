@@ -1,7 +1,7 @@
 .hero-actions .dashboard-hero-button {
   min-height: 44px;
   padding: 10px 20px;
-  border-radius: 999px;
+  border-radius: 999px !important;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -21,11 +21,16 @@
 .hero-actions .dashboard-hero-button--secondary {
   background: transparent;
   color: var(--pd-text, #EEF2DC);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   font-weight: 600;
 }
 
 :root[data-theme="dark"] .hero-actions .dashboard-hero-button--secondary {
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: transparent;
+}
+
+:root:not([data-theme="dark"]) .hero-actions .dashboard-hero-button--secondary {
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
   background: transparent;
 }

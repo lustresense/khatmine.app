@@ -16,7 +16,6 @@ export function getRemainingPages(total: string | number, current: string | numb
   return Math.max(0, (Number(total) || 0) - (Number(current) || 0));
 }
 
-
 export function getTargetDaysCount(
   mode: 'days' | 'range',
   days: string,
@@ -26,7 +25,6 @@ export function getTargetDaysCount(
   return mode === 'days' ? Number(days) || 0 : getRangeDaysCount(startIso, endIso);
 }
 
-
 export function getPagesPerDayEstimate(state: Pick<
   KhatmineState,
   'total' | 'current' | 'mode' | 'days' | 'start' | 'end'
@@ -34,7 +32,6 @@ export function getPagesPerDayEstimate(state: Pick<
   const d = getTargetDaysCount(state.mode, state.days, state.start, state.end);
   return d > 0 ? getRemainingPages(state.total, state.current) / d : 0;
 }
-
 
 export function getProfileSlotRatios(
   profileId: ProfileId,
@@ -46,7 +43,6 @@ export function getProfileSlotRatios(
   }
   return getProfileById(profileId).slots.map((s) => ({ name: s[0], p: s[1] }));
 }
-
 
 export function buildKhatamSchedule(
   state: Pick<
@@ -121,11 +117,15 @@ export function buildKhatamSchedule(
   };
 }
 
-
-export function isSessionChecked(checked: CheckedMap, key: string, pages: number): boolean {
-  return pages === 0 || Boolean(checked[key]);
+export function isSessionChecked(
+  checked: CheckedMap,
+  key: string,
+  pages: number,
+  legacyKey?: string
+): boolean {
+  // An explicit UI false must override a previously checked legacy key.
+  return pages === 0 || Boolean(checked[key] ?? (legacyKey === undefined ? false : checked[legacyKey]));
 }
-
 
 export function calculateProgress(result: KhatamPlanResult, checked: CheckedMap): ProgressStats {
   let total = 0;
@@ -134,8 +134,8 @@ export function calculateProgress(result: KhatamPlanResult, checked: CheckedMap)
   let sDone = 0;
 
   result.schedule.forEach((d, i) => {
-    d.sessions.forEach((s) => {
-      const ok = isSessionChecked(checked, `${i}_${s.name}`, s.pages);
+    d.sessions.forEach((s, sIdx) => {
+      const ok = isSessionChecked(checked, `${i}-${sIdx}`, s.pages, `${i}_${s.name}`);
       total += s.pages;
       sTot++;
       if (ok) {
@@ -153,7 +153,6 @@ export function calculateProgress(result: KhatamPlanResult, checked: CheckedMap)
     pct: total ? Math.round((done / total) * 100) : 0,
   };
 }
-
 
 export function getTodayIndex(result: KhatamPlanResult): number {
   const start = new Date(result.start);

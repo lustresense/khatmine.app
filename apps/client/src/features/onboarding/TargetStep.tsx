@@ -109,7 +109,7 @@ export const TargetStep: React.FC = () => {
             min={1}
             placeholder="30"
             value={state.days}
-            onChange={(e) => updateState({ days: e.target.value })}
+            onChange={(e) => updateState({ days: e.currentTarget.value })}
           />
         </div>
       ) : (

@@ -1,3 +1,4 @@
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -7,10 +8,12 @@
   place-items: center;
   background: var(--bg-app);
   color: var(--mark-a);
+  will-change: transform;
 }
 
 .overlay svg {
-  width: min(64vw, 360px, 96vh);
+  width: min(44vw, 220px);
+  max-width: 220px;
   height: auto;
   display: block;
   overflow: visible;

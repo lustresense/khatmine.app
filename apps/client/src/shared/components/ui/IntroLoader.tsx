@@ -126,25 +126,19 @@ export const IntroLoader: React.FC = () => {
         ease: 'back.out(1.8)',
       }, smileStart);
 
-    // 4) Hold sebentar, fade logo lalu fade seluruh overlay — transisi halus ke konten
-    tl.to(logo, {
-        autoAlpha: 0,
-        scale: 0.95,
-        duration: 0.45,
-        ease: 'power2.in',
-      }, smileStart + 0.9)
-      .to(root, {
-        autoAlpha: 0,
-        duration: 0.5,
-        ease: 'power2.inOut',
-      }, smileStart + 1.25);
+    // 4) Hold sebentar, lalu transisi sliding ke atas seperti jendela yang dibuka
+    tl.to(root, {
+        yPercent: -100,
+        duration: 0.7,
+        ease: 'power3.inOut',
+      }, smileStart + 1.0);
   }, []);
 
   if (done) return null;
 
   return (
     <div
-      ref={ref}
+      ref={ref as React.RefObject<HTMLDivElement>}
       className={styles.overlay}
       role="status"
       aria-busy="true"

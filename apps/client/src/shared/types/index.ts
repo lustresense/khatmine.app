@@ -62,7 +62,7 @@ export type IconName =
   | 'star-filled'
   | 'sliders'
   | 'book-open'
-  | 'kaaba';;
+  | 'kaaba';
 
 export interface ReadingSlotRatio {
   name: string;
@@ -189,6 +189,11 @@ export interface AuthUser {
   photoURL?: string;
 }
 
+export const DEMO_UID = 'demo:udin' as const;
+export const DEMO_EMAIL = 'udin@example.invalid' as const;
+export const DEMO_DISPLAY_NAME = 'Udin' as const;
+
+export type AuthMode = 'guest' | 'demo' | 'real';
 export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
 
 export interface SyncQueueItem {

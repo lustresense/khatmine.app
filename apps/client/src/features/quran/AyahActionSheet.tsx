@@ -144,7 +144,7 @@ export const AyahActionSheet: React.FC<AyahActionSheetProps> = ({
               borderRadius: "999px",
             }}
           >
-            <Icon name={isPlaying ? "bell" : "clock"} size={18} />
+            <Icon name={isPlaying ? "volume-x" : "volume-2"} size={18} />
             <span>{isPlaying ? (isEnglish ? "Stop" : "Berhenti") : (isEnglish ? "Audio" : "Murottal")}</span>
           </button>
 
@@ -185,7 +185,7 @@ export const AyahActionSheet: React.FC<AyahActionSheetProps> = ({
               borderRadius: "999px",
             }}
           >
-            <Icon name="arrow-right" size={18} />
+            <Icon name="share-2" size={18} />
             <span>{isEnglish ? "Share" : "Bagikan"}</span>
           </button>
         </div>

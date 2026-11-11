@@ -73,7 +73,7 @@ function AppShell() {
 
 function RoutedApp() {
   return <Routes>
-    <Route path="/" element={<LandingPage />} />
+    <Route path="/" element={<Navigate to="/dashboard" replace />} />
     <Route path="*" element={<AppShell />} />
   </Routes>;
 }

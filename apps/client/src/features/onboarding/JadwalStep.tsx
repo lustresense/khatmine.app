@@ -42,7 +42,7 @@ const GoogleGIcon: React.FC = () => (
 export const JadwalStep: React.FC = () => {
   const navigate = useNavigate();
   const { state, updateState, createPlan, lang, t } = useKhatmine();
-  const { user, signIn, loading: authLoading } = useAuth();
+  const { user, signIn, loading: authLoading, isDemo } = useAuth();
   const [signInError, setSignInError] = useState(false);
   const loginGateRef = useRef<HTMLDivElement>(null);
   const [showLoginGate, setShowLoginGate] = useState(false);
@@ -125,15 +125,16 @@ export const JadwalStep: React.FC = () => {
   const saldo = estRounded - customSum;
   const canCreate = state.profile !== 'custom' || saldo === 0;
 
-  const handleCreateSchedule = () => {
-    if (!canCreate) return;
-    if (!authLoading && !user) {
-      setShowLoginGate(true);
-      return;
+  // Ref to track if we should createPlan after auth settles
+  const pendingCreatePlanRef = useRef(false);
+
+  useEffect(() => {
+    if (pendingCreatePlanRef.current && !authLoading && (user || isDemo)) {
+      pendingCreatePlanRef.current = false;
+      createPlan();
+      navigate('/dashboard');
     }
-    createPlan();
-    navigate('/dashboard');
-  };
+  }, [authLoading, user, isDemo, createPlan]);
 
   const handleGoogleSignIn = async () => {
     if (signingIn) return;
@@ -141,6 +142,7 @@ export const JadwalStep: React.FC = () => {
     setSignInError(false);
     try {
       await signIn();
+      // createPlan uses functional updater in context - captures latest state
       createPlan();
       navigate('/dashboard');
     } catch {
@@ -148,6 +150,21 @@ export const JadwalStep: React.FC = () => {
     } finally {
       setSigningIn(false);
     }
+  };
+
+  const handleCreateSchedule = () => {
+    if (!canCreate) return;
+    if (!authLoading && !user && !isDemo) {
+      setShowLoginGate(true);
+      return;
+    }
+    if (authLoading) {
+      // Defer createPlan until auth settles
+      pendingCreatePlanRef.current = true;
+      return;
+    }
+    createPlan();
+    navigate('/dashboard');
   };
 
   return (

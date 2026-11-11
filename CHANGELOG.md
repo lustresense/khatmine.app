@@ -1,21 +1,24 @@
 # Changelog
 
-## [0.0.5] - 2026-11-08
-### Added
-- UI v7.2 Overhaul based on engineering handoff & prototype.
-- Floating Semi-Glass Navigation Dock: 4-tab capsule layout (Beranda, Jadwal, Kitab, Salat) with 24px backdrop-filter blur & soft shadow.
-- Auto-Theme Solar Engine: 3-mode appearance (Otomatis, Terang, Gelap) dynamically computing day/night transitions between Dhuha and Magrib for user active city.
-- Standalone Profile & Appearance Settings page with back button and active city solar time explanations.
-- Sapaan Assalamualaikum, {displayName} on Beranda with compact date and top-right profile avatar.
-- 4-Day horizontal schedule strip with day status badges, vertical prayer session accordions, and quick page progress inputs.
-- Secondary Sidebar overlay navigation.
-
-All notable changes to Khatmine will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
 ## [Unreleased]
+
+### Status
+- **Full-app correction IN_PROGRESS** — this is not a public release acceptance. The 0.0.5 entry below documents claimed features that have known defects currently being corrected. No version bump; no release.
+
+### Remaining Release Gates
+- Real Google OAuth, account sync, production database/TLS, physical Safari and Capacitor are not verified; DELETE profile returns 405.
+- Full prototype parity and independent security review remain open; no absolute security or zero-bug claim.
+- Dalang acceptance remains blocked by commit requirement and VM/WSL execution mismatch; no commit or deploy performed.
+
+### Verified Corrections
+- Total 340+ application tests pass across 35+ test files in WSL without regressions.
+- API tests: 131 pass (enforced production DB TLS rejectUnauthorized: true, canonical schema.sql for users_progress & sync_requests, profile GET/PUT/405-DELETE (profile GET/PUT/405-DELETE, bounded stream cancel, CAS versioning, fake-pool 17 tests); production authentication/database are not verified.
+- Storage tests: 47 pass, including missing real UID rejection and malformed schedule rejection.
+- Prayer suite: 26 pass (simulation notices, countdown timezone, compass helper 21 tests); physical sensor not tested.
+- Quran interaction: 7 pass (Books opens selected day, fallback page 1).
+- Progress display & context toggle: 36 pass (dash-index and legacy underscore parity, single-click toggle undo).
+- Client entry-graph typecheck passes (tsc --noEmit -p tsconfig.json exit 0).
+- Isolated WSL cache build and Chromium checks: 32/32 pass at mobile/desktop widths, light/dark; this is not full visual parity or physical-device acceptance.
 
 ### Added
 - Modul Kitab & Reader (`src/features/quran/QuranPage.tsx`, `ReaderPage.tsx`) untuk katalog dan navigasi mushaf.
@@ -32,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Font: Libre Baskerville with system fallbacks
 
 ### Fixed
+- Verified source regression RED then GREEN: async API progress reads, demo and blank-auth rejection before fetch, unavailable checkout fails closed (2 tests, 7 assertions). Not deployed.
+- Fixed landing page mobile layout: resolved .hero selector collision from tokens.css, defined missing tokens (--gut, --ease, --bg-rgb, --il-*), restored .brand/.tools navbar layout, and enabled mobile body scrolling on landing page.
+- Reader keyboard/swipe and device-only display preference persistence verified in isolated Chromium with synthetic touch.
 - CSS token import in AstroApp.tsx entrypoint
 - Cloudflare Tunnel routing via WSL (localhost:4321)
 - BaseLayout slot rendering for hydration islands
@@ -40,6 +46,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Folder scraping lama (Mushaf Makkah & Azkar) diarsipkan ke `khatmine-datascrapping/`
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
+
+## [0.0.5] - 2026-11-08
+### Added
+- UI v7.2 Overhaul based on engineering handoff & prototype.
+- Floating Semi-Glass Navigation Dock: 4-tab capsule layout (Beranda, Jadwal, Kitab, Salat) with 24px backdrop-filter blur & soft shadow.
+- Auto-Theme Solar Engine: 3-mode appearance (Otomatis, Terang, Gelap) dynamically computing day/night transitions between Dhuha and Magrib for user active city.
+- Standalone Profile & Appearance Settings page with back button and active city solar time explanations.
+- Sapaan Assalamualaikum, {displayName} on Beranda with compact date and top-right profile avatar.
+- 4-Day horizontal schedule strip with day status badges, vertical prayer session accordions, and quick page progress inputs.
+- Secondary Sidebar overlay navigation.
+
+All notable changes to Khatmine will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.0.4] - 2026-11-06
 
@@ -110,4 +131,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Domain: `khatmine.lustresense.me`
 - WSL dev server on port 4321
 - SSH LAN access VM111 → WSL (10.252.173.211:2222)
-

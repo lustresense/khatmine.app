@@ -10,7 +10,7 @@ import type {
   TargetMode,
 } from '../types';
 
-const API_BASE = import.meta.env.PUBLIC_API_BASE_URL || '/api';
+const API_BASE = import.meta.env?.VITE_API_BASE_URL || '/api';
 
 export interface SaveProfilePayload {
   displayName?: string;
@@ -58,6 +58,7 @@ async function requestJson<T>(path: string, options: RequestInit = {}): Promise<
 }
 
 function buildAuthHeaders(user: AuthUser, token: string): Record<string, string> {
+  if (user.uid.startsWith('demo:') || !token.trim() || token === 'mock-token') throw new Error('Real authentication required; demo is local only');
   return {
     Authorization: `Bearer ${token}`,
     'x-user-email': user.email,
@@ -79,10 +80,7 @@ export const apiClient = {
     items: Array<{ id: string; qty: number }>,
     email?: string
   ): Promise<DemoOrder> {
-    return requestJson<DemoOrder>('/catalog/orders', {
-      method: 'POST',
-      body: JSON.stringify({ orderNo, total, items, email }),
-    });
+    throw new Error('Checkout unavailable in demo');
   },
 
   async loadProfile(user: AuthUser, token: string): Promise<SaveProfilePayload | null> {

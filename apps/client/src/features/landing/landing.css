@@ -3,8 +3,60 @@
    Scoped under .landing-root so there are zero style collisions with App tabs
    ========================================================================== */
 
+body.landing-mode {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
 .landing-root {
   --wrapw: 1360px;
+  --gut: 22px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --bg-rgb: 241 243 220;
+  --blur: blur(18px) saturate(140%);
+  --blur-lg: blur(26px) saturate(150%);
+  --glass-hi: rgba(255, 255, 255, .75);
+  --line: rgba(61, 80, 67, .38);
+  --track: rgba(30, 43, 34, .13);
+  --il-base: #4B8A50;
+  --il-base2: #54925A;
+  --il-mid: #8BAE5F;
+  --il-sand: #E2E4C3;
+  --il-sand-in: #D0D3AB;
+  --il-dark: #25331F;
+  --il-cream: #F3F5DF;
+  --il-tea: #7A5230;
+  --il-fig: #E8873A;
+  --il-done: rgba(30, 43, 34, .36);
+  --vp-a: #24402D;
+  --vp-b: #2E5A4E;
+  --cl-a: #DDE8C4;
+  --cl-b: #C6DDC4;
+  --pf-end: #C9DFC2;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+:root[data-theme="dark"] .landing-root {
+  --bg-rgb: 18 26 21;
+  --glass-hi: rgba(255, 255, 255, .08);
+  --line: rgba(238, 242, 220, .24);
+  --il-base: #2B4E32;
+  --il-base2: #33593A;
+  --il-mid: #5D8049;
+  --il-sand: #3D4434;
+  --il-sand-in: #4D5640;
+  --il-dark: #EEF2DC;
+  --il-cream: #1C2720;
+  --il-tea: #A87E5A;
+  --il-fig: #F2A766;
+  --vp-a: #16221A;
+  --vp-b: #1E342B;
+  --cl-a: #1D2A22;
+  --cl-b: #27382E;
+  --pf-end: #223428;
 }
 
 .landing-root .wrap {
@@ -89,6 +141,30 @@
 .landing-root .brand {
   --mark-a: var(--ink-on);
   --mark-smile: var(--ink-on);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px 8px 11px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--ink-on);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.landing-root .bm,
+.landing-root .bm svg {
+  display: block;
+}
+.landing-root .tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
 }
 
 .landing-root .menu {
@@ -134,10 +210,22 @@
 
 /* ───────── Hero (revharis) ───────── */
 .landing-root .hero {
-  padding: 4px var(--gut) 0;
+  display: block !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  border-radius: 0 !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding: 4px var(--gut, 22px) 0 !important;
+  position: static !important;
+}
+.landing-root .hero::before {
+  display: none !important;
 }
 .landing-root .frame {
-  max-width: var(--wrapw);
+  width: 100% !important;
+  box-sizing: border-box;
+  max-width: var(--wrapw, 1360px);
   margin: 0 auto;
   padding: 14px;
   border-radius: 28px;
@@ -924,4 +1012,61 @@
   .js .landing-root .path .step .d {
     opacity: 1;
   }
+}
+
+/* ───────── Skip to content ───────── */
+.skip {
+  position: absolute;
+  left: 14px;
+  top: -80px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--ink-on);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: top .2s ease;
+}
+.skip:focus {
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+}
+
+/* ───────── Landing Buttons & Ink Variant ───────── */
+.landing-root .btn.ink {
+  background: var(--ink);
+  color: var(--ink-on);
+  border-color: var(--ink);
+}
+.landing-root .btn.ink:hover {
+  filter: brightness(1.15);
+  background: var(--ink);
+}
+
+/* ───────── SVG Illustration Tokens & Fills ───────── */
+.il-base { fill: var(--il-base, #4B8A50); }
+.il-base2 { fill: var(--il-base2, #54925A); }
+.il-mid { fill: var(--il-mid, #8BAE5F); }
+.il-sand { fill: url(#sand); stroke: var(--il-mid, #8BAE5F); stroke-width: 24; stroke-linejoin: round; }
+.il-s0 { stop-color: var(--il-sand-in, #D0D3AB); }
+.il-s1 { stop-color: var(--il-sand, #E2E4C3); }
+.il-dark { fill: var(--il-dark, #25331F); }
+.il-cream { fill: var(--il-cream, #F3F5DF); }
+.il-fig { fill: var(--il-fig, #E8873A); }
+.il-done { stroke: var(--il-done, rgba(30, 43, 34, .36)); }
+.il-ahead { stroke: var(--il-cream, #F3F5DF); }
+
+/* ───────── Animations ───────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise .6s var(--ease, cubic-bezier(.22, .61, .36, 1)) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
 }

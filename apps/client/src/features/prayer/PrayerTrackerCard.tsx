@@ -56,7 +56,7 @@ export const PrayerTrackerCard: React.FC<PrayerTrackerCardProps> = ({ isEnglish 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
         <div>
           <h3 style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: "var(--text)" }}>
-            \u2705 {isEnglish ? "Daily Prayer Checklist" : "Ceklis Salat 5 Waktu"}
+            ✅ {isEnglish ? "Daily Prayer Checklist" : "Ceklis Salat 5 Waktu"}
           </h3>
           <small style={{ color: "var(--text-3)", fontSize: "11px" }}>
             {completedCount} / 5 {isEnglish ? "prayers completed today" : "waktu tertunaikan hari ini"}

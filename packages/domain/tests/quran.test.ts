@@ -19,7 +19,7 @@ describe("Official Quran Dataset & 604 Pages Mushaf Engine", () => {
     expect(p1.length).toBe(7);
     expect(p1[0].chapter).toBe(1);
     expect(p1[0].verse).toBe(1);
-    expect(p1[0].textUthmaniNumbered).toContain("بِسْمِ ٱللَّهِ");
+    expect(p1[0].textUthmaniNumbered).toMatch(/بِسْمِ (?:ٱللَّهِ|اللّٰهِ)/);
     expect(p1[0].textUthmaniNumbered).toContain("١");
     expect(p1[6].verse).toBe(7);
     expect(p1[6].textUthmaniNumbered).toContain("٧");

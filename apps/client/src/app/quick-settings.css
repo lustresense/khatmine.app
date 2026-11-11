@@ -212,23 +212,24 @@
   gap: 10px !important;
   min-height: 48px !important;
   padding: 12px 18px !important;
-  border: 1px solid var(--border-strong) !important;
+  border: 1px solid var(--accent, #B5D58A) !important;
   border-radius: 999px !important;
-  background: var(--accent-soft) !important;
-  color: var(--text) !important;
+  background: rgba(181, 213, 138, 0.12) !important;
+  color: var(--pd-text, #EEF2DC) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   text-decoration: none !important;
   box-sizing: border-box !important;
-  transition: transform 0.1s ease, background 0.15s ease !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease !important;
 }
 
-.quick-settings-footer .support-btn:visited,
 .quick-settings-footer .support-btn:hover,
 .quick-settings-footer .support-btn:focus,
-.quick-settings-footer .support-btn:active {
-  color: var(--text) !important;
-  background: var(--accent-soft) !important;
+.quick-settings-footer .support-btn:active,
+.quick-settings-footer .support-btn:visited {
+  background: rgba(181, 213, 138, 0.22) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-2, #8FBF7E) !important;
   text-decoration: none !important;
 }
 

@@ -31,7 +31,7 @@ export const PosisiStep: React.FC = () => {
           id="kitab"
           className="input"
           value={state.kitab}
-          onChange={(e) => updateState({ kitab: e.target.value })}
+          onChange={(e) => updateState({ kitab: e.currentTarget.value })}
           placeholder="Al-Qur'an"
         />
       </div>
@@ -48,7 +48,7 @@ export const PosisiStep: React.FC = () => {
             inputMode="numeric"
             min={1}
             value={state.total}
-            onChange={(e) => updateState({ total: e.target.value })}
+            onChange={(e) => updateState({ total: e.currentTarget.value })}
           />
         </div>
         <div className="field">
@@ -62,7 +62,7 @@ export const PosisiStep: React.FC = () => {
             inputMode="numeric"
             min={0}
             value={state.current}
-            onChange={(e) => updateState({ current: e.target.value })}
+            onChange={(e) => updateState({ current: e.currentTarget.value })}
           />
         </div>
       </div>

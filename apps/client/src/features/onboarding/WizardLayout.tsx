@@ -55,7 +55,7 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({ stepIndex, children 
   }, []);
 
   return (
-    <section className="stage" ref={sectionRef}>
+    <section className="stage" ref={sectionRef as React.RefObject<HTMLDivElement>}>
       <div className="frame">
         <div className="wz">{children}</div>
         <div className="hero-art">
