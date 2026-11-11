@@ -1,7 +1,10 @@
-import React, { useState, useEffect } from "react";
+import "./reader.css";
+import { createPortal } from "preact/compat";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Icon } from "../../shared/components/ui/Icon";
 import { useKhatmine } from "../../shared/context/KhatmineContext";
+import { useScrollDirection } from "./useScrollDirection";
 import {
   getPageVerses,
   getChapterMeta,
@@ -11,9 +14,16 @@ import {
   type AyahItem,
 } from "@khatmine/domain";
 
+const renderPortal = (children: React.ReactNode) => {
+  if (typeof document !== "undefined" && document.body) {
+    return createPortal(children, document.body);
+  }
+  return children;
+};
+
 export const ReaderPage: React.FC = () => {
   const navigate = useNavigate();
-  const { state, updateState, lang } = useKhatmine();
+  const { state, updateState, lang, showToast } = useKhatmine();
   const isEnglish = lang === "en";
 
   const currentPage = Math.max(1, Math.min(TOTAL_PAGES, (state as any).readerPage || 1));
@@ -33,10 +43,34 @@ export const ReaderPage: React.FC = () => {
   const [showNav, setShowNav] = useState(false);
   const [jumpInput, setJumpInput] = useState(String(currentPage));
 
-  // Reading preferences
-  const [showTranslation, setShowTranslation] = useState(true);
-  const [showLatin, setShowLatin] = useState(false);
-  const [fontScale, setFontScale] = useState<number>(100);
+  // Device-only display preferences.
+  const [prefs] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(khatmine-reader-display) || {}); }
+    catch { return {}; }
+  });
+  const [showTranslation, setShowTranslation] = useState(prefs.showTranslation !== false);
+  const [showLatin, setShowLatin] = useState(prefs.showLatin === true);
+  const [fontScale, setFontScale] = useState<number>([95, 105, 120].includes(prefs.fontScale) ? prefs.fontScale : 100);
+  const touchStart = useRef<{x:number;y:number} | null>(null);
+  const scrollDir = useScrollDirection();
+  const isScrolledDown = scrollDir === "down";
+
+  useEffect(() => {
+    try { localStorage.setItem(khatmine-reader-display, JSON.stringify({showTranslation,showLatin,fontScale})); } catch {}
+  }, [showTranslation,showLatin,fontScale]);
+
+  useEffect(() => {
+    const handle = (e: KeyboardEvent) => {
+      if (showPrefs || showNav || e.altKey || e.ctrlKey || e.metaKey ||
+          (e.target instanceof Element && e.target.closest(input,select,textarea,button,[contenteditable=true],[role=dialog]))) return;
+      if (e.key === ArrowRight || e.key === ArrowLeft) {
+        e.preventDefault();
+        updateState({readerPage: Math.max(1,Math.min(TOTAL_PAGES,currentPage+(e.key === ArrowRight?1:-1)))});
+      }
+    };
+    window.addEventListener(keydown,handle);
+    return () => window.removeEventListener(keydown,handle);
+  },[currentPage,showPrefs,showNav,updateState]);
 
   useEffect(() => {
     setJumpInput(String(currentPage));
@@ -74,7 +108,7 @@ export const ReaderPage: React.FC = () => {
     <section className="reader-stage page" aria-label={isEnglish ? "Read Quran" : "Baca Al-Qur’an"}>
       <div className="reader-layout">
         {/* 1. Header Mushaf */}
-        <header className="reader-heading">
+        <header className={`reader-heading ${isScrolledDown ? "is-hidden" : ""}`}>
           <div className="reader-heading-left">
             <button
               className="icon-btn"
@@ -87,13 +121,13 @@ export const ReaderPage: React.FC = () => {
             <div>
               <h1 className="reader-title">Al-Qur’an</h1>
               <p>
-                {currentChapter.transliteration} &middot; Hafs Madinah
+                Juz {currentJuz}
               </p>
             </div>
           </div>
           <div className="reader-head-actions">
             <button
-              className="icon-btn"
+              className="icon-btn btn-menu"
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("khatmine:openSidebar"))}
               aria-label={isEnglish ? "Open sidebar" : "Buka menu samping"}
@@ -101,7 +135,7 @@ export const ReaderPage: React.FC = () => {
               <Icon name="menu" size={19} />
             </button>
             <button
-              className="icon-btn"
+              className={`icon-btn btn-settings ${isScrolledDown ? "is-floating" : ""}`}
               type="button"
               onClick={() => setShowPrefs(true)}
               aria-label={isEnglish ? "Reading settings" : "Pengaturan bacaan"}
@@ -114,7 +148,10 @@ export const ReaderPage: React.FC = () => {
         {/* 2. Main Mushaf Card */}
         <div className="reader-main-card">
           <div className="reader-page-meta">
-            <b>{isEnglish ? "Mushaf page" : "Halaman mushaf"}</b>
+            <div className="reader-surah-meta">
+              <span className="surah-title">{currentChapter.transliteration}</span>
+              <span className="surah-edition">&middot; Hafs Madinah</span>
+            </div>
             <button
               className="reader-page-picker"
               type="button"
@@ -125,7 +162,10 @@ export const ReaderPage: React.FC = () => {
             </button>
           </div>
 
-          <article className="reader-paper" id="readerPaper" dir="rtl">
+          <article className="reader-paper" id="readerPaper" dir="rtl"
+            onTouchStart={(e) => { const t=e.touches[0];touchStart.current=e.touches.length===1?{x:t.clientX,y:t.clientY}:null; }}
+            onTouchEnd={(e) => { const a=touchStart.current,t=e.changedTouches[0];touchStart.current=null;if(!a||!t)return;const dx=t.clientX-a.x,dy=t.clientY-a.y;if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy)*1.5)changePage(currentPage+(dx<0?1:-1)); }}>
+
             {isFirstVerseOfSurah && (
               <h2>سُورَةُ {currentChapter.name}</h2>
             )}
@@ -136,7 +176,7 @@ export const ReaderPage: React.FC = () => {
             <div
               className="ayahs"
               style={{
-                fontSize: `calc(clamp(24px, 4.5vw, 32px) * ${fontScale} / 100)`,
+                fontSize: `calc(clamp(28px, 6.2vw, 36px) * ${fontScale} / 100)`,
                 lineHeight: "2.45",
                 textAlign: "justify",
                 textJustify: "inter-word",
@@ -154,6 +194,7 @@ export const ReaderPage: React.FC = () => {
                     role="button"
                     tabIndex={0}
                     onClick={() => setSelectedAyah(ayah)}
+                    onKeyDown={(e) => {if(e.key === "Enter" || e.key === " "){e.preventDefault();setSelectedAyah(ayah);}}}
                     aria-label={`Ayat ${ayah.verse}`}
                   >
                     {ayah.textUthmani}{" "}
@@ -244,7 +285,7 @@ export const ReaderPage: React.FC = () => {
       </div>
 
       {/* Settings Modal (readerPrefs) */}
-      {showPrefs && (
+      {showPrefs && renderPortal(
         <div className="backdrop" onClick={() => setShowPrefs(false)}>
           <div
             className="sheet"
@@ -274,7 +315,7 @@ export const ReaderPage: React.FC = () => {
                 className="switch"
                 type="checkbox"
                 checked={showTranslation}
-                onChange={(e) => setShowTranslation(e.target.checked)}
+                onChange={(e) => setShowTranslation(e.currentTarget.checked)}
               />
             </div>
 
@@ -287,7 +328,7 @@ export const ReaderPage: React.FC = () => {
                 className="switch"
                 type="checkbox"
                 checked={showLatin}
-                onChange={(e) => setShowLatin(e.target.checked)}
+                onChange={(e) => setShowLatin(e.currentTarget.checked)}
               />
             </div>
 
@@ -298,22 +339,22 @@ export const ReaderPage: React.FC = () => {
               <div className="segmented">
                 <button
                   type="button"
-                  aria-pressed={fontScale === 90}
-                  onClick={() => setFontScale(90)}
+                  aria-pressed={fontScale === 95}
+                  onClick={() => setFontScale(95)}
                 >
                   A−
                 </button>
                 <button
                   type="button"
-                  aria-pressed={fontScale === 100}
-                  onClick={() => setFontScale(100)}
+                  aria-pressed={fontScale === 105}
+                  onClick={() => setFontScale(105)}
                 >
                   A
                 </button>
                 <button
                   type="button"
-                  aria-pressed={fontScale === 115}
-                  onClick={() => setFontScale(115)}
+                  aria-pressed={fontScale === 120}
+                  onClick={() => setFontScale(120)}
                 >
                   A+
                 </button>
@@ -332,7 +373,7 @@ export const ReaderPage: React.FC = () => {
       )}
 
       {/* Jump Page Modal (readerNav) */}
-      {showNav && (
+      {showNav && renderPortal(
         <div className="backdrop" onClick={() => setShowNav(false)}>
           <div
             className="sheet"
@@ -363,7 +404,7 @@ export const ReaderPage: React.FC = () => {
                 min="1"
                 max="604"
                 value={jumpInput}
-                onChange={(e) => setJumpInput(e.target.value)}
+                onChange={(e) => setJumpInput(e.currentTarget.value)}
               />
             </label>
 

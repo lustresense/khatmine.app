@@ -1,0 +1,57 @@
+/* Amiri Quran is bundled locally (OFL) and covers the Kemenag waqf marks.
+   Specificity overrides legacy global QuranFont/Georgia reader declarations. */
+.reader-stage .reader-paper .ayahs,
+.reader-stage .reader-paper .bismillah,
+.reader-stage .reader-paper h2 {
+  font-family: "AmiriQuran", "UthmanicHafs", serif !important;
+  font-weight: normal;
+  font-synthesis: none;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+/* Item 4: Single clean ring CSS badge ayah-number (lingkaran tunggal border 1.5px tanpa tabrakan glyph \u06DD) */
+.reader-stage .reader-paper .ayah-number {
+  border: 1.5px solid var(--accent, #41624A) !important;
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  vertical-align: middle !important;
+  margin: 0 4px !important;
+  font: 700 13px/1 AmiriQuran, UthmanicHafs, serif !important;
+  color: var(--accent, #41624A) !important;
+  direction: ltr !important;
+  box-sizing: border-box !important;
+}
+
+:root[data-theme="dark"] .reader-stage .reader-paper .ayah-number {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* Item 5: Scroll dynamics & dissolve */
+.reader-heading {
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.reader-heading.is-hidden .reader-heading-left {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.96);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.reader-heading.is-hidden .btn-menu {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.reader-head-actions .btn-settings.is-floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+}

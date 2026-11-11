@@ -15,9 +15,13 @@ export const QuranPage: React.FC = () => {
     ? (state as any).bookmarkedPages
     : [];
 
-  const mainPage = state.result
-    ? (state.result.schedule[0] ? state.result.schedule[0].startPage : 1)
-    : 1;
+  const schedule = state.result?.schedule;
+  const numDays = schedule?.length || 0;
+  const rawDay = Number((state as any).selectedDay);
+  const selectedDay = numDays > 0 && Number.isFinite(rawDay)
+    ? Math.min(numDays - 1, Math.max(0, Math.trunc(rawDay)))
+    : 0;
+  const mainPage = schedule && schedule[selectedDay] ? schedule[selectedDay].ps : 1;
 
   const handleAddBookmark = () => {
     const pageStr = prompt(
