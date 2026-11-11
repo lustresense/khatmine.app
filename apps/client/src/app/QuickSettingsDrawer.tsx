@@ -36,7 +36,7 @@ export function QuickSettingsDrawer({ onClose }: { onClose: () => void }) {
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); onClose(); return; }
       if (event.key !== "Tab") return;
-      const buttons = Array.from(panelRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") || []);
+      const buttons = Array.from(panelRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled), a:not(:disabled)") || []);
       const first = buttons[0], last = buttons[buttons.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -53,7 +53,7 @@ export function QuickSettingsDrawer({ onClose }: { onClose: () => void }) {
   const toggleNotifications = () => {
     const next = !notifications;
     setNotifications(next);
-    try { localStorage.setItem(NOTIFICATIONS_KEY, String(next)); } catch { /* Session-only if storage is unavailable. */ }
+    try { localStorage.setItem(NOTIFICATIONS_KEY, String(next)); } catch { /* Session-only */ }
   };
 
   return renderPortal(
@@ -65,41 +65,94 @@ export function QuickSettingsDrawer({ onClose }: { onClose: () => void }) {
             <Icon name="x" size={20} />
           </button>
         </header>
-        <div className="quick-settings-profile">
+
+        {/* Avatar drawer ke /account sesuai spec USER.md */}
+        <button
+          type="button"
+          className="quick-settings-profile"
+          onClick={() => { onClose(); navigate("/account"); }}
+          aria-label={isEnglish ? "Open profile & settings" : "Buka profil & pengaturan"}
+        >
           <span className="avatar" aria-hidden="true">{displayName.charAt(0).toUpperCase()}</span>
-          <div><strong>{displayName}</strong><small>{isEnglish ? "Demo / Guest account" : "Akun Demo / Tamu"}</small></div>
-        </div>
+          <div className="profile-info">
+            <strong>{displayName}</strong>
+            <small>{isEnglish ? "Demo / Guest account \u00b7 Settings \u2192" : "Akun Demo / Tamu \u00b7 Pengaturan \u2192"}</small>
+          </div>
+        </button>
+
         <section className="quick-settings-section" aria-labelledby="quickThemeLabel">
           <h3 id="quickThemeLabel">{isEnglish ? "Display mode" : "Mode Tampilan"}</h3>
           <div className="segmented" role="group" aria-labelledby="quickThemeLabel">
             {(["auto", "light", "dark"] as const).map((mode, index) => (
-              <button key={mode} type="button" className={theme === mode ? "active" : ""} aria-pressed={theme === mode} onClick={() => setTheme(mode)}>
+              <button
+                key={mode}
+                type="button"
+                className={theme === mode ? "active" : ""}
+                aria-pressed={theme === mode}
+                onClick={() => setTheme(mode)}
+              >
                 {(isEnglish ? ["Auto", "Light", "Dark"] : ["Otomatis", "Terang", "Gelap"])[index]}
               </button>
             ))}
           </div>
         </section>
+
         <section className="quick-settings-section" aria-labelledby="quickLanguageLabel">
           <h3 id="quickLanguageLabel">{isEnglish ? "Language" : "Bahasa"}</h3>
           <div className="segmented" role="group" aria-labelledby="quickLanguageLabel">
             {(["id", "en"] as const).map(language => (
-              <button key={language} type="button" className={lang === language ? "active" : ""} aria-pressed={lang === language} onClick={() => setLang(language)}>{language.toUpperCase()}</button>
+              <button
+                key={language}
+                type="button"
+                className={lang === language ? "active" : ""}
+                aria-pressed={lang === language}
+                onClick={() => setLang(language)}
+              >
+                {language.toUpperCase()}
+              </button>
             ))}
           </div>
         </section>
+
         <section className="quick-settings-section">
           <div className="between">
             <h3 id="quickNotificationsLabel">{isEnglish ? "Prayer notifications" : "Notifikasi Salat"}</h3>
-            <button type="button" className="quick-settings-switch" role="switch" aria-checked={notifications} aria-labelledby="quickNotificationsLabel" aria-describedby="quickNotificationsNote" onClick={toggleNotifications}><span /></button>
+            <button
+              type="button"
+              className="quick-settings-switch"
+              role="switch"
+              aria-checked={notifications}
+              aria-labelledby="quickNotificationsLabel"
+              aria-describedby="quickNotificationsNote"
+              onClick={toggleNotifications}
+            >
+              <span />
+            </button>
           </div>
-          <p id="quickNotificationsNote" className="quick-settings-note">{isEnglish ? "Preference saved on this device. Demo mode does not send alerts." : "Preferensi disimpan di perangkat ini. Mode demo tidak mengirim notifikasi."}</p>
+          <p id="quickNotificationsNote" className="quick-settings-note">
+            {isEnglish ? "Preference saved on this device. Demo mode does not send alerts." : "Preferensi disimpan di perangkat ini. Mode demo tidak mengirim notifikasi."}
+          </p>
         </section>
+
         <footer className="quick-settings-footer">
-          <a href="https://trakteer.id/khatmine/tip" target="_blank" rel="noopener noreferrer" className="btn support" aria-label={isEnglish ? "Buy us a kolak" : "Sedekah kolak"}>
-            <Icon name="coffee" size={18} /> {isEnglish ? "Buy us a kolak" : "Sedekah kolak"}
+          {/* Item 8: Tombol Sedekah kolak tepat di atas Pengaturan lebih lanjut */}
+          <a
+            href="https://trakteer.id/khatmine/tip"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="support-btn"
+            aria-label={isEnglish ? "Buy us a kolak" : "Sedekah kolak"}
+          >
+            <Icon name="coffee" size={18} />
+            <span>{isEnglish ? "Buy us a kolak" : "Sedekah kolak"}</span>
           </a>
-          <button type="button" className="btn dark" onClick={() => { onClose(); navigate("/account"); }}>
-            {isEnglish ? "More settings" : "Pengaturan lebih lanjut"} <Icon name="arrow-right" size={18} />
+          <button
+            type="button"
+            className="btn-more"
+            onClick={() => { onClose(); navigate("/account"); }}
+          >
+            <span>{isEnglish ? "More settings" : "Pengaturan lebih lanjut"}</span>
+            <Icon name="arrow-right" size={18} />
           </button>
         </footer>
       </aside>
