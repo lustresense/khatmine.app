@@ -10,6 +10,16 @@
 - Full prototype parity and independent security review remain open; no absolute security or zero-bug claim.
 - Dalang acceptance remains blocked by commit requirement and VM/WSL execution mismatch; no commit or deploy performed.
 
+### Fixed (2026-11-12 Mobile UI Live Verification)
+- **IntroLoader Lockout**: Added sessionStorage guard (`khatmine_intro_done`) and 2s safety timer to prevent repeated splash lockout on navigation/refresh.
+- **Global Dock Overlay**: Applied `padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important` on `.app-shell` scroll container to prevent bottom floating dock from covering CTAs and pagination.
+- **Dashboard Hero Button Optical Parity**: Restored hairline outline pill geometry (`border: 1px solid rgba(0,0,0,0.2)`, `border-radius: 999px`) for "Jadwal" button matching "Lanjut membaca".
+- **Schedule 3-Segment Pagination**: Centered and visible 3-segment controls (`<\`, "Hari X dari Y", \`>\`) with zero-wrap flex layout.
+- **Typography & Unicode Escapes**: Replaced raw JSX string literal unicode escapes (`\u2019`, `\u0633`, `\u2705`) with native typography in Reader and Prayer tracker.
+- **AyahActionSheet & Icons**: Added SVG path implementations for `volume-2`, `volume-x`, and `share-2` in Icon component; single-ring ayah marker verified.
+- **Prayer Toggle Geometry**: Enforced `border-radius: 999px !important` on `.prayer-toggle` container and its tab buttons.
+- **QuickSettingsDrawer Contrast**: Fixed "Sedekah kolak" support button to use `var(--text, #1E2B22)` with dark green border outline for WCAG AAA contrast against cream backdrop.
+
 ### Verified Corrections
 - Total 340+ application tests pass across 35+ test files in WSL without regressions.
 - API tests: 131 pass (enforced production DB TLS rejectUnauthorized: true, canonical schema.sql for users_progress & sync_requests, profile GET/PUT/405-DELETE (profile GET/PUT/405-DELETE, bounded stream cancel, CAS versioning, fake-pool 17 tests); production authentication/database are not verified.
