@@ -18,9 +18,16 @@ export const IntroLoader: React.FC = () => {
 
   // sessionStorage guard: skip intro if already seen this session
   useEffect(() => {
+    const safetyTimer = setTimeout(() => {
+      setDone(true);
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem('khatmine_intro_done', 'true');
+      }
+    }, 2000);
+
     if (typeof window !== "undefined") {
       const introDone = sessionStorage.getItem("khatmine_intro_done");
-      if (introDone === "true") {
+      if (introDone === "true") { clearTimeout(safetyTimer);
         setDone(true);
       }
     }
@@ -57,7 +64,7 @@ export const IntroLoader: React.FC = () => {
       onComplete: () => {
         setDone(true);
         if (typeof window !== "undefined") {
-          sessionStorage.setItem("khatmine_intro_done", "true");
+          sessionStorage.setItem('khatmine_intro_done', 'true');
         }
       },
     });

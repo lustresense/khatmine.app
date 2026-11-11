@@ -115,7 +115,7 @@ export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' })
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </>
         );
-      case volume-2:
+      case 'volume-2':
         return (
           <>
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -123,7 +123,7 @@ export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' })
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
           </>
         );
-      case volume-x:
+      case 'volume-x':
         return (
           <>
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -131,7 +131,7 @@ export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' })
             <line x1="16" x2="22" y1="9" y2="15" />
           </>
         );
-      case share-2:
+      case 'share-2':
         return (
           <>
             <circle cx="18" cy="5" r="3" />
