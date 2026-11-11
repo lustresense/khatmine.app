@@ -1,9 +1,10 @@
 import React from "react";
+import "./dashboard.css";
 import { useNavigate } from "react-router-dom";
 import { Icon } from "../../shared/components/ui/Icon";
 import { useKhatmine } from "../../shared/context/KhatmineContext";
-import { calculateProgress, getTodayIndex } from "../onboarding";
-import { calculatePrayerTimes } from "@khatmine/domain";
+import { calculateProgress, getTodayIndex, isSessionChecked } from "../onboarding";
+import { calculatePrayerTimes, INDONESIA_CITIES } from "@khatmine/domain";
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -33,21 +34,23 @@ export const DashboardPage: React.FC = () => {
   const todayIdx = Math.min(totalDays - 1, Math.max(0, getTodayIndex(r)));
   const dayData = r.schedule[todayIdx] || r.schedule[0];
 
-  const targetCount = dayData.pages;
+  const targetCount = dayData.dp;
   const completedToday = (dayData.sessions || []).reduce((acc: number, s: any, sIdx: number) => {
-    return state.checked[`${todayIdx}-${sIdx}`] ? acc + s.pages : acc;
+    return isSessionChecked(state.checked, `${todayIdx}-${sIdx}`, s.pages, `${todayIdx}_${s.name}`) ? acc + s.pages : acc;
   }, 0);
   const remainingToday = Math.max(0, targetCount - completedToday);
   const complete = remainingToday === 0;
 
-  const displayName = state.name ? state.name.trim() : "Ujang";
+  const displayName = state.name ? state.name.trim() : "Udin";
   const initial = displayName.charAt(0).toUpperCase() || "U";
   const readerPage = (state as any).readerPage || 1;
-  const city = state.demoCity || "Jakarta";
+  const cityName = state.demoCity || "Jakarta";
+  const cityPreset = INDONESIA_CITIES.find(c => c.name.toLowerCase() === cityName.toLowerCase()) || INDONESIA_CITIES.find(c => c.id === "jkt")!;
 
   // Calculate real prayer time
   const today = new Date();
-  const prayerTimes = calculatePrayerTimes(today, city);
+  const prayerResult = calculatePrayerTimes(cityPreset, today);
+  const prayerTimes = prayerResult.times;
   const prayerList = [
     { id: "fajr", name: isEnglish ? "Fajr" : "Subuh", time: prayerTimes.fajr },
     { id: "sunrise", name: isEnglish ? "Sunrise" : "Terbit", time: prayerTimes.sunrise },
@@ -58,13 +61,8 @@ export const DashboardPage: React.FC = () => {
     { id: "isha", name: isEnglish ? "Isha" : "Isya", time: prayerTimes.isha },
   ];
 
-  // Find next prayer
-  const nowMins = today.getHours() * 60 + today.getMinutes();
-  const parseMins = (tStr: string) => {
-    const [h, m] = tStr.split(":").map(Number);
-    return h * 60 + m;
-  };
-  let nextPrayer = prayerList.find((pr) => parseMins(pr.time) > nowMins) || prayerList[0];
+  // Find next prayer - use domain nextPrayer (excludes sunrise/dhuha)
+  const nextPrayer = prayerResult.nextPrayer;
 
   // 12-day timeline
   const firstTimeline = Math.max(0, Math.min(totalDays - 1, todayIdx - 2));
@@ -84,7 +82,7 @@ export const DashboardPage: React.FC = () => {
     const d = r.schedule[dIdx];
     if (!d) return 0;
     return (d.sessions || []).reduce((acc: number, s: any, sIdx: number) => {
-      return state.checked[`${dIdx}-${sIdx}`] ? acc + s.pages : acc;
+      return isSessionChecked(state.checked, `${dIdx}-${sIdx}`, s.pages, `${dIdx}_${s.name}`) ? acc + s.pages : acc;
     }, 0);
   };
 
@@ -92,19 +90,13 @@ export const DashboardPage: React.FC = () => {
     const d = r.schedule[dIdx];
     if (!d) return "";
     const prog = getDayProgress(dIdx);
-    if (prog >= d.pages) return "complete";
+    if (prog >= d.dp) return "complete";
     if (dIdx < todayIdx) return "overdue";
     if (prog > 0) return "progress";
     return "";
   };
 
-  const totalCompletedPages = Object.keys(state.checked).reduce((acc, k) => {
-    if (!state.checked[k]) return acc;
-    const [dStr, sStr] = k.split("-");
-    const d = r.schedule[Number(dStr)];
-    const s = d?.sessions?.[Number(sStr)];
-    return s ? acc + s.pages : acc;
-  }, 0);
+  const totalCompletedPages = p.done;
 
   const todayStr = new Intl.DateTimeFormat(isEnglish ? "en-US" : "id-ID", {
     weekday: "short",
@@ -132,18 +124,11 @@ export const DashboardPage: React.FC = () => {
         <div className="head-actions">
           <span className="date-mini">{todayStr}</span>
           <button
-            className="icon-btn"
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent("khatmine:openSidebar"))}
-            aria-label={isEnglish ? "Open menu" : "Buka menu"}
-          >
-            <Icon name="menu" size={19} />
-          </button>
-          <button
             className="avatar"
             type="button"
-            onClick={() => navigate("/account")}
-            aria-label={isEnglish ? "Profile and settings" : "Profil dan pengaturan"}
+            onClick={() => window.dispatchEvent(new CustomEvent("khatmine:openSettingsDrawer"))}
+            aria-haspopup="dialog"
+            aria-label={isEnglish ? "Quick settings" : "Pengaturan cepat"}
           >
             {initial}
           </button>
@@ -179,7 +164,7 @@ export const DashboardPage: React.FC = () => {
               </h2>
               <div className="hero-numbers">
                 {isEnglish ? "Day" : "Hari"} {todayIdx + 1}/{totalDays} ·{" "}
-                {isEnglish ? "Pages" : "Halaman"} {dayData.startPage}–{dayData.endPage}
+                {isEnglish ? "Pages" : "Halaman"} {dayData.ps}–{dayData.pe}
               </div>
               <p>
                 {complete
@@ -191,12 +176,12 @@ export const DashboardPage: React.FC = () => {
                   : "Lanjutkan bacaanmu atau lihat target halaman hari ini."}
               </p>
             </div>
-            <div className="hero-actions">
+            <div className="hero-actions dashboard-hero-actions">
               <button
-                className="btn"
+                className="btn dashboard-hero-button dashboard-hero-button--primary"
                 type="button"
                 onClick={() => {
-                  updateState({ readerPage: dayData.startPage } as any);
+                  updateState({ readerPage: dayData.ps } as any);
                   navigate("/reader");
                 }}
               >
@@ -204,7 +189,7 @@ export const DashboardPage: React.FC = () => {
                 {isEnglish ? "Continue reading" : "Lanjut membaca"}
               </button>
               <button
-                className="btn ghost"
+                className="btn ghost dashboard-hero-button dashboard-hero-button--secondary"
                 type="button"
                 onClick={() => navigate("/schedule")}
               >
@@ -224,12 +209,10 @@ export const DashboardPage: React.FC = () => {
               <Icon name="clock" size={20} />
             </span>
             <span className="details">
-              <b>
-                {nextPrayer.name} · {isEnglish ? "next" : "berikutnya"}
-              </b>
+              <b>{nextPrayer.name}</b>
               <small>
                 <Icon name="pin" size={12} />
-                {city}, Indonesia
+                {cityName}, Indonesia
               </small>
             </span>
             <strong>{nextPrayer.time}</strong>
@@ -272,7 +255,7 @@ export const DashboardPage: React.FC = () => {
                     updateState({ selectedDay: t } as any);
                     navigate("/schedule");
                   }}
-                  aria-label={`${isEnglish ? "Day" : "Hari"} ${t + 1}`}
+                  aria-label={`${isEnglish ? "Day" : "Hari"} ${t + 1}: ${getDayProgress(t)} ${isEnglish ? "pages" : "halaman"}`}
                 >
                   <span>
                     {getDayStatus(t) === "complete" ? (
@@ -306,47 +289,6 @@ export const DashboardPage: React.FC = () => {
                 {isEnglish ? "Open mushaf" : "Buka mushaf"}{" "}
                 <Icon name="arrow-right" size={14} />
               </button>
-            </div>
-          </div>
-
-          <div className="card week-card">
-            <div className="between">
-              <h3>{isEnglish ? "7-day reading activity" : "Aktivitas 7 hari"}</h3>
-              <button
-                className="plain-button"
-                type="button"
-                onClick={() => navigate("/schedule")}
-                aria-label={isEnglish ? "Open schedule" : "Buka jadwal"}
-              >
-                <Icon name="arrow-right" size={17} />
-              </button>
-            </div>
-            <p className="muted">
-              {isEnglish
-                ? "Completed pages each day, not session counts."
-                : "Halaman yang tercatat selesai per hari, bukan jumlah sesi."}
-            </p>
-            <div className="week-cells">
-              {sevenDays.map((t) => {
-                const dData = r.schedule[t];
-                const dDate = new Date(dData ? dData.date : today);
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    className={`week-cell ${getDayStatus(t) === "complete" ? "has-progress" : ""}`}
-                    onClick={() => {
-                      updateState({ selectedDay: t } as any);
-                      navigate("/schedule");
-                    }}
-                    aria-label={`${isEnglish ? "Day" : "Hari"} ${t + 1}: ${getDayProgress(t)} ${isEnglish ? "pages" : "halaman"}`}
-                  >
-                    <span>{dDate.getDate()}</span>
-                    <b>{getDayProgress(t)}</b>
-                    <i></i>
-                  </button>
-                );
-              })}
             </div>
           </div>
         </div>
