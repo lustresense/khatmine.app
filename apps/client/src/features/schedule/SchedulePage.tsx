@@ -1,8 +1,17 @@
 import React, { useState } from "react";
+import { createPortal } from "preact/compat";
 import { useNavigate } from "react-router-dom";
 import { Icon } from "../../shared/components/ui/Icon";
 import { useKhatmine } from "../../shared/context/KhatmineContext";
-import { getTodayIndex } from "../onboarding";
+import { getTodayIndex, isSessionChecked } from "../onboarding";
+import "./schedule-nav.css";
+
+const renderPortal = (children: React.ReactNode) => {
+  if (typeof document !== "undefined" && document.body) {
+    return createPortal(children, document.body);
+  }
+  return children;
+};
 
 export const SchedulePage: React.FC = () => {
   const navigate = useNavigate();
@@ -17,7 +26,7 @@ export const SchedulePage: React.FC = () => {
   const r = state.result;
   const totalDays = r.schedule.length;
   const todayIdx = Math.min(totalDays - 1, Math.max(0, getTodayIndex(r)));
-  const selectedDay = Math.min(totalDays - 1, Math.max(0, (state as any).selectedDay || 0));
+  const selectedDay = Math.min(totalDays - 1, Math.max(0, (Number.isFinite(Number((state as any).selectedDay)) ? Math.trunc(Number((state as any).selectedDay)) : 0)));
   const dayData = r.schedule[selectedDay] || r.schedule[0];
 
   const [expandedSession, setExpandedSession] = useState<number | null>(0);
@@ -35,7 +44,7 @@ export const SchedulePage: React.FC = () => {
     const d = r.schedule[dIdx];
     if (!d) return 0;
     return (d.sessions || []).reduce((acc: number, s: any, sIdx: number) => {
-      return state.checked[`${dIdx}-${sIdx}`] ? acc + s.pages : acc;
+      return isSessionChecked(state.checked, `${dIdx}-${sIdx}`, s.pages, `${dIdx}_${s.name}`) ? acc + s.pages : acc;
     }, 0);
   };
 
@@ -43,7 +52,7 @@ export const SchedulePage: React.FC = () => {
     const d = r.schedule[dIdx];
     if (!d) return "";
     const prog = getDayProgress(dIdx);
-    if (prog >= d.pages) return "complete";
+    if (prog >= d.dp) return "complete";
     if (dIdx < todayIdx) return "overdue";
     if (prog > 0) return "progress";
     return "";
@@ -68,7 +77,7 @@ export const SchedulePage: React.FC = () => {
   }).format(dayDate);
 
   const handleApplyReadCount = () => {
-    if (readCount <= 0) return;
+    if (!Number.isFinite(readCount) || !Number.isInteger(readCount) || readCount <= 0 || readCount > dayData.dp) return;
     let accumulated = 0;
     const newChecked = { ...state.checked };
     (dayData.sessions || []).forEach((s: any, idx: number) => {
@@ -139,6 +148,7 @@ export const SchedulePage: React.FC = () => {
           className="day-choice see-all"
           type="button"
           onClick={() => setShowCalendar(true)}
+          aria-label={isEnglish ? "Open calendar" : "Buka kalender"}
         >
           <Icon name="cal" size={21} />
           <span className="dn">{isEnglish ? "See all" : "Lihat semua"}</span>
@@ -150,14 +160,14 @@ export const SchedulePage: React.FC = () => {
         <div className="day-header">
           <div>
             <h2>
-              {isEnglish ? "Pages" : "Halaman"} {dayData.startPage}–{dayData.endPage}
+              {isEnglish ? "Pages" : "Halaman"} {dayData.ps}–{dayData.pe}
             </h2>
             <p>
               {dayInfo} · {hijriDayInfo}
             </p>
           </div>
           <span className="pill">
-            {completedToday}/{dayData.pages}
+            {completedToday}/{dayData.dp}
           </span>
         </div>
 
@@ -166,11 +176,11 @@ export const SchedulePage: React.FC = () => {
           role="progressbar"
           aria-valuenow={completedToday}
           aria-valuemin={0}
-          aria-valuemax={dayData.pages}
+          aria-valuemax={dayData.dp}
         >
           <i
             style={{
-              width: `${Math.min(100, Math.round((completedToday * 100) / Math.max(1, dayData.pages)))}%`,
+              width: `${Math.min(100, Math.round((completedToday * 100) / Math.max(1, dayData.dp)))}%`,
             }}
           ></i>
         </div>
@@ -192,10 +202,10 @@ export const SchedulePage: React.FC = () => {
               type="number"
               inputMode="numeric"
               min="0"
-              max={dayData.pages}
+              max={dayData.dp}
               value={readCount || ""}
               placeholder={String(completedToday)}
-              onChange={(e) => setReadCount(Number(e.target.value))}
+              onChange={(e) => setReadCount(Number(e.currentTarget.value))}
               aria-label={isEnglish ? "Completed page count" : "Jumlah halaman selesai"}
             />
             <button
@@ -211,7 +221,9 @@ export const SchedulePage: React.FC = () => {
         {/* Sesi Sholat Accordion Vertikal */}
         <div className="sessions-list">
           {(dayData.sessions || []).map((s: any, idx: number) => {
-            const isDone = Boolean(state.checked[`${selectedDay}-${idx}`]);
+            const startPage=dayData.ps+dayData.sessions.slice(0,idx).reduce((sum,item)=>sum+item.pages,0);
+            const endPage=startPage+s.pages-1;
+            const isDone = isSessionChecked(state.checked, `${selectedDay}-${idx}`, s.pages, `${selectedDay}_${s.name}`);
             const isExpanded = expandedSession === idx;
             return (
               <article
@@ -233,24 +245,45 @@ export const SchedulePage: React.FC = () => {
                     </strong>
                     {!isDone && (
                       <small>
-                        {isEnglish ? "P." : "Hal."} {s.startPage}–{s.endPage}
+                        {isEnglish ? "P." : "Hal."} {startPage}–{endPage}
                       </small>
                     )}
                   </span>
+                  {isDone && !isExpanded && (
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      className="session-undo-icon"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleSession(`${selectedDay}-${idx}`);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.stopPropagation();
+                          toggleSession(`${selectedDay}-${idx}`);
+                        }
+                      }}
+                      title={isEnglish ? "Undo" : "Urungkan"}
+                      aria-label={`${isEnglish ? "Undo session" : "Urungkan sesi"} ${sessionNames[idx]}`}
+                    >
+                      <Icon name="rotate" size={16} />
+                    </span>
+                  )}
                   <Icon name={isExpanded ? "chev-up" : "chev-down"} size={17} />
                 </button>
 
                 {isExpanded && (
                   <div className="session-details">
                     <p>
-                      {isEnglish ? "Target pages" : "Target halaman"} {s.startPage}–{s.endPage}
+                      {isEnglish ? "Target pages" : "Target halaman"} {startPage}–{endPage}
                     </p>
                     <div className="session-actions">
                       <button
                         className="btn sm"
                         type="button"
                         onClick={() => {
-                          updateState({ readerPage: s.startPage } as any);
+                          updateState({ readerPage: startPage } as any);
                           navigate("/reader");
                         }}
                       >
@@ -260,7 +293,7 @@ export const SchedulePage: React.FC = () => {
                       <button
                         className="btn sm dark"
                         type="button"
-                        onClick={() => toggleSession(selectedDay, idx)}
+                        onClick={() => toggleSession(`${selectedDay}-${idx}`)}
                       >
                         <Icon name="check" size={15} />
                         {isDone
@@ -275,46 +308,29 @@ export const SchedulePage: React.FC = () => {
                   </div>
                 )}
 
-                {isDone && (
-                  <button
-                    type="button"
-                    className="session-undo"
-                    onClick={() => toggleSession(selectedDay, idx)}
-                    aria-label={`${isEnglish ? "Undo session" : "Batalkan sesi"} ${sessionNames[idx]}`}
-                  >
-                    {isEnglish ? "Undo" : "Urungkan"}
-                  </button>
-                )}
+
               </article>
             );
           })}
         </div>
 
         {/* Day Navigation */}
-        <div className="day-nav">
-          <button
-            className="btn sm"
-            type="button"
-            disabled={selectedDay === 0}
-            onClick={() => updateState({ selectedDay: selectedDay - 1 } as any)}
-          >
-            <Icon name="chev-left" size={14} />
-            {isEnglish ? "Previous" : "Sebelumnya"}
+        <nav className="schedule-pagination" aria-label={isEnglish ? "Schedule navigation" : "Navigasi jadwal"}>
+          <button className="schedule-page-arrow" type="button" disabled={selectedDay === 0} onClick={() => updateState({ selectedDay: selectedDay - 1 } as any)} aria-label={isEnglish ? "Previous day" : "Hari sebelumnya"}>
+            <Icon name="chev-left" size={18} />
           </button>
-          <button
-            className="btn sm"
-            type="button"
-            disabled={selectedDay >= totalDays - 1}
-            onClick={() => updateState({ selectedDay: selectedDay + 1 } as any)}
-          >
-            {isEnglish ? "Next" : "Berikutnya"}
-            <Icon name="chev-right" size={14} />
+          <button className="schedule-page-current" type="button" onClick={() => setShowCalendar(true)} aria-label={isEnglish ? `Choose day, ${dayInfo}` : `Pilih hari, ${dayInfo}`}>
+            <Icon name="cal" size={16} />
+            <span>{isEnglish ? `Day ${selectedDay + 1} of ${totalDays}` : `Hari ${selectedDay + 1} dari ${totalDays}`}</span>
           </button>
-        </div>
+          <button className="schedule-page-arrow" type="button" disabled={selectedDay >= totalDays - 1} onClick={() => updateState({ selectedDay: selectedDay + 1 } as any)} aria-label={isEnglish ? "Next day" : "Hari berikutnya"}>
+            <Icon name="chev-right" size={18} />
+          </button>
+        </nav>
       </div>
 
       {/* Calendar Modal */}
-      {showCalendar && (
+      {showCalendar && renderPortal(
         <div className="backdrop" onClick={() => setShowCalendar(false)}>
           <div
             className="sheet calendar-sheet"
