@@ -36,7 +36,7 @@ export const FastingTrackerCard: React.FC<FastingTrackerCardProps> = ({ isEnglis
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
         <h3 style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: "var(--text)" }}>
-          \ud83c\udf19 {isEnglish ? "Fasting Today?" : "Puasa Hari Ini?"}
+          🌙 {isEnglish ? "Fasting Today?" : "Puasa Hari Ini?"}
         </h3>
         <small style={{ color: "var(--text-3)", fontSize: "11px" }}>
           {status === "wajib" ? (isEnglish ? "Obligatory / Ramadan" : "Wajib / Ramadan") :
