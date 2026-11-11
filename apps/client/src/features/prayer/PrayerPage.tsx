@@ -1,7 +1,16 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "preact/compat";
 import { useKhatmine } from "../../shared/context/KhatmineContext";
 import { ALL_CITIES, calculatePrayerTimes, type CityPreset } from "@khatmine/domain";
 import { Icon } from "../../shared/components/ui/Icon";
+import { useCompass } from "./hooks/useCompass";
+
+const renderPortal = (children: React.ReactNode) => {
+  if (typeof document !== "undefined" && document.body) {
+    return createPortal(children, document.body);
+  }
+  return children;
+};
 
 export const PrayerPage: React.FC = () => {
   const { state, updateState, lang } = useKhatmine();
@@ -10,7 +19,7 @@ export const PrayerPage: React.FC = () => {
   const [qiblaView, setQiblaView] = useState<"times" | "qibla">("times");
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [heading, setHeading] = useState<number>(295);
+  const { heading: sensorHeading, displayHeading: heading, setManualHeading: setHeading, enableCompass, status } = useCompass({ initialManualHeading: 295 });
   const [notifyPrefs, setNotifyPrefs] = useState<Record<string, boolean>>({
     fajr: false,
     sunrise: false,
@@ -21,14 +30,19 @@ export const PrayerPage: React.FC = () => {
     isha: false,
   });
   const [notifyLead, setNotifyLead] = useState<number>(0);
+  const [clock, setClock] = useState(Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setClock(Date.now()), 10000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const selectedCityName = state.demoCity || (state as any).selectedCity || "Jakarta";
   const defaultCity =
     ALL_CITIES.find((c) => c.name.toLowerCase() === selectedCityName.toLowerCase()) ||
     ALL_CITIES[0];
 
-  const now = new Date();
-  const prayerResult = calculatePrayerTimes(defaultCity);
+  const now = new Date(clock);
+  const prayerResult = calculatePrayerTimes(defaultCity, now);
 
   // Bearing Ka'bah dari koordinat kota
   const lat1 = (defaultCity.latitude * Math.PI) / 180;
@@ -44,24 +58,24 @@ export const PrayerPage: React.FC = () => {
   const prayerTimeline = [
     { id: "fajr", name: isEnglish ? "Fajr" : "Subuh", time: times.fajr, icon: "sun" as const },
     { id: "sunrise", name: isEnglish ? "Sunrise" : "Terbit", sub: isEnglish ? "Sunrise" : "Terbit matahari", time: times.sunrise, icon: "sun" as const },
-    { id: "duha", name: "Dhuha", sub: isEnglish ? "Voluntary prayer" : "Salat sunah", time: times.dhuha, icon: "sun" as const },
+    { id: "duha", name: "Dhuha", sub: isEnglish ? "Voluntary prayer" : "Salat sunah", time: times.dhuha || "", icon: "sun" as const },
     { id: "dhuhr", name: isEnglish ? "Dhuhr" : "Zuhur", time: times.dhuhr, icon: "clock" as const },
     { id: "asr", name: isEnglish ? "Asr" : "Asar", time: times.asr, icon: "clock" as const },
-    { id: "maghrib", name: "Magrib", time: times.maghrib, icon: "moon" as const },
+    { id: "maghrib", name: isEnglish ? "Maghrib" : "Magrib", time: times.maghrib, icon: "moon" as const },
     { id: "isha", name: isEnglish ? "Isha" : "Isya", time: times.isha, icon: "moon" as const },
   ];
 
-  // Find next prayer & countdown
-  const nowMins = now.getHours() * 60 + now.getMinutes();
-  const parseMins = (tStr: string) => {
-    const [h, m] = tStr.split(":").map(Number);
-    return h * 60 + m;
-  };
-  let nextPrayer = prayerTimeline.find((pr) => parseMins(pr.time) > nowMins) || prayerTimeline[0];
-  let diffMins = parseMins(nextPrayer.time) - nowMins;
-  if (diffMins < 0) diffMins += 24 * 60;
-  const remHours = Math.floor(diffMins / 60);
-  const remMinutes = diffMins % 60;
+  // Compare absolute instants, independent of device timezone.
+
+  const nextName=prayerResult.nextPrayer.name;
+  const id=nextName.startsWith('Subuh')?'fajr':nextName==='Dzuhur'?'dhuhr':nextName==='Ashar'?'asr':nextName==='Maghrib'?'maghrib':'isha';
+  const nextPrayer = prayerTimeline.find(p => p.id === id)!;
+  const nextPrayerLabel = nextPrayer.name + (nextName.includes("(Besok)")
+    ? isEnglish ? " (Tomorrow)" : " (Besok)"
+    : "");
+  const nextInstant=Date.parse(prayerResult.nextPrayer.iso || prayerResult.rawDates[id as keyof typeof prayerResult.rawDates]);
+  const diffMins=Number.isFinite(nextInstant)?Math.max(0,Math.ceil((nextInstant-clock)/60000)):0;
+  const remHours=Math.floor(diffMins/60),remMinutes=diffMins%60;
 
   const notifyCount = Object.values(notifyPrefs).filter(Boolean).length;
 
@@ -111,13 +125,15 @@ export const PrayerPage: React.FC = () => {
   );
 
   const fullDateStr = new Intl.DateTimeFormat(isEnglish ? "en-US" : "id-ID", {
+    timeZone: defaultCity.timezone,
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
   }).format(now);
 
-  const hijriStr = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
+  const hijriStr = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-islamic-umalqura" : "id-ID-u-ca-islamic-umalqura", {
+    timeZone: defaultCity.timezone,
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -188,7 +204,7 @@ export const PrayerPage: React.FC = () => {
                 {isEnglish ? "Next prayer" : "Salat berikutnya"} &middot;{" "}
                 {defaultCity.name}
               </small>
-              <h2>{nextPrayer.name}</h2>
+              <h2>{nextPrayerLabel}</h2>
               <p>
                 {isEnglish ? "In" : "Kurang"}{" "}
                 <b>
@@ -233,7 +249,7 @@ export const PrayerPage: React.FC = () => {
                     type="button"
                     aria-pressed={isBellOn}
                     onClick={() => handleToggleBell(pr.id)}
-                    aria-label={`${isEnglish ? "Reminder" : "Pengingat"} ${pr.name}`}
+                    aria-label={`${isEnglish ? "Local reminder" : "Pengingat lokal"} ${pr.name}`}
                   >
                     <Icon name={isBellOn ? "bell" : "belloff"} size={18} />
                   </button>
@@ -244,9 +260,9 @@ export const PrayerPage: React.FC = () => {
 
           <div className="prayer-control">
             <div>
-              <b>{isEnglish ? "Reminders" : "Pengingat"}</b>
+              <b>{isEnglish ? "Local reminders" : "Pengingat lokal"}</b>
               <p>
-                {notifyCount}/7 {isEnglish ? "enabled" : "aktif"}
+                {notifyCount}/7 {isEnglish ? "enabled (in-app only; simulation only; no alerts)" : "aktif (hanya di aplikasi; simulasi saja; tanpa notifikasi)"}
               </p>
             </div>
             <button
@@ -275,14 +291,15 @@ export const PrayerPage: React.FC = () => {
             </div>
             <select
               id="notifyLead"
+              aria-label="Reminder simulation lead time"
               className="input"
               value={notifyLead}
-              onChange={(e) => setNotifyLead(Number(e.target.value))}
+              onChange={(e) => setNotifyLead(Number(e.currentTarget.value))}
             >
-              <option value={0}>0 menit</option>
-              <option value={5}>5 menit</option>
-              <option value={10}>10 menit</option>
-              <option value={15}>15 menit</option>
+              <option value={0}>{isEnglish ? "0 min" : "0 mnt"}</option>
+              <option value={5}>{isEnglish ? "5 min" : "5 mnt"}</option>
+              <option value={10}>{isEnglish ? "10 min" : "10 mnt"}</option>
+              <option value={15}>{isEnglish ? "15 min" : "15 mnt"}</option>
             </select>
           </div>
 
@@ -306,7 +323,29 @@ export const PrayerPage: React.FC = () => {
               "--qibla-rotation": `${(qiblaBearing - heading).toFixed(1)}deg`,
             } as React.CSSProperties}
           >
-            <span className="qibla-n">N</span>
+            {/* Degree markings around the perimeter of the compass circle */}
+            <span className="qibla-tick-label qibla-tick-0">N 0&deg;</span>
+            <span className="qibla-tick-label qibla-tick-45">45&deg;</span>
+            <span className="qibla-tick-label qibla-tick-90">E 90&deg;</span>
+            <span className="qibla-tick-label qibla-tick-135">135&deg;</span>
+            <span className="qibla-tick-label qibla-tick-180">S 180&deg;</span>
+            <span className="qibla-tick-label qibla-tick-225">225&deg;</span>
+            <span className="qibla-tick-label qibla-tick-270">W 270&deg;</span>
+            <span className="qibla-tick-label qibla-tick-315">315&deg;</span>
+
+            {/* Qibla bearing badge on the ring */}
+            <div
+              className="qibla-bearing-marker"
+              style={{ transform: `rotate(${(qiblaBearing - heading).toFixed(1)}deg)` }}
+            >
+              <span
+                className="qibla-bearing-pin"
+                style={{ transform: `translateX(-50%) rotate(-${(qiblaBearing - heading).toFixed(1)}deg)` }}
+              >
+                🕋 {qiblaBearing}&deg;
+              </span>
+            </div>
+
             <div className="qibla-direction">
               <svg width="176" height="176" viewBox="0 0 112 112" aria-hidden="true">
                 <path d="M56 3 79 74 56 63 33 74Z" fill="currentColor" />
@@ -319,32 +358,30 @@ export const PrayerPage: React.FC = () => {
                 />
               </svg>
             </div>
+
             <div className="qibla-center">
-              <span>{isEnglish ? "Qibla" : "Kiblat"}</span>
+              <strong style={{ fontSize: "17px", fontWeight: 700, color: "var(--text)" }}>
+                {Math.round(heading)}&deg;
+              </strong>
+              <span style={{ fontSize: "10px", color: "var(--accent-text)", fontWeight: 600 }}>
+                {isEnglish ? "Heading" : "Arah"}
+              </span>
             </div>
           </div>
 
-          <p className="muted" style={{ textAlign: "center" }}>
-            {isEnglish
-              ? "The bearing uses your coordinates. Enable device sensor or try the orientation slider."
-              : "Sudut kiblat dihitung dari koordinat lintang/bujur kota. Putar slider orientasi untuk simulasi."}
+          <p className="muted mt16" role="status" aria-live="polite" style={{ textAlign: "center" }}>
+            {status === "denied"
+              ? isEnglish ? "Compass permission denied." : "Izin kompas ditolak."
+              : status === "unavailable"
+              ? isEnglish ? "Orientation sensor unavailable." : "Sensor orientasi tidak tersedia."
+              : status === "granted"
+              ? sensorHeading === null
+                ? isEnglish ? "Waiting for absolute compass heading..." : "Menunggu arah kompas..."
+                : isEnglish ? "Compass active." : "Kompas aktif."
+              : isEnglish ? "Simulation mode." : "Mode simulasi."}
           </p>
 
           <div className="flex wrap mt16" style={{ justifyContent: "center" }}>
-            <button
-              className="btn dark"
-              type="button"
-              onClick={() => {
-                if (window.DeviceOrientationEvent) {
-                  window.addEventListener("deviceorientation", (e) => {
-                    if (e.alpha !== null) setHeading(e.alpha);
-                  });
-                }
-              }}
-            >
-              <Icon name="compass" size={16} />{" "}
-              {isEnglish ? "Enable compass" : "Aktifkan kompas"}
-            </button>
             <button
               className="btn"
               type="button"
@@ -357,26 +394,11 @@ export const PrayerPage: React.FC = () => {
               {isEnglish ? "Change location" : "Ubah lokasi"}
             </button>
           </div>
-
-          <label className="field mt16" htmlFor="headingDemo">
-            {isEnglish ? "Demo orientation" : "Rotasi simulasi"}{" "}
-            <span id="headingRead">{Math.round(heading)}&deg;</span>
-            <input
-              id="headingDemo"
-              className="range"
-              type="range"
-              min="0"
-              max="359"
-              step="1"
-              value={Math.round(heading)}
-              onChange={(e) => setHeading(Number(e.target.value))}
-            />
-          </label>
         </div>
       )}
 
       {/* Location Modal */}
-      {showLocationModal && (
+      {showLocationModal && renderPortal(
         <div className="backdrop" onClick={() => setShowLocationModal(false)}>
           <div
             className="sheet"
@@ -422,7 +444,7 @@ export const PrayerPage: React.FC = () => {
                 autoComplete="off"
                 placeholder={isEnglish ? "Example: Surabaya, Bandung..." : "Contoh: Surabaya, Bandung..."}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => setSearchQuery(e.currentTarget.value)}
               />
             </label>
 
