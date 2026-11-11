@@ -141,7 +141,7 @@ export const Icon: React.FC<IconProps> = ({ name, size = 18, className = 'ic' })
             <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
           </>
         );
-      case book:
+      case 'book':
         return <path d="M12 7v14M3 5.5C6 4 9 4.4 12 6v14c-3-1.6-6-2-9-.5zM21 5.5c-3-1.5-6-1.1-9 .5v14c3-1.6 6-2 9-.5z" />;
       case 'clock':
         return (
