@@ -7,8 +7,13 @@
     "packages/*"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build:client": "bun --filter @khatmine/client build",
-    "test": "bun --filter @khatmine/client test"
+    "start": "bun run scripts/serve-web.ts",
+    "dev:client": "npm --prefix apps/client run dev",
+    "dev:api": "bun --filter @khatmine/api dev",
+    "build:client": "npm --prefix apps/client run build",
+    "cap:sync": "npm --prefix apps/client run cap:sync",
+    "test:api": "bun --filter @khatmine/api test",
+    "test:domain": "bun test packages/domain",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   }
 }

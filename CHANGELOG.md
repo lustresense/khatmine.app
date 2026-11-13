@@ -10,6 +10,12 @@
 - Full prototype parity and independent security review remain open; no absolute security or zero-bug claim.
 - Dalang acceptance remains blocked by commit requirement and VM/WSL execution mismatch; no commit or deploy performed.
 
+### Documentation & Bun Tooling Modernization (2026-11-12)
+- **Monorepo Architecture & README**: Completely rewrote root `README.md` to document the unified Preact + Capacitor + Bun monorepo architecture, script workflows, and systemd service deployment.
+- **Sub-app Documentation**: Added modular `README.md` for `apps/client` and `apps/api`.
+- **Bun Tooling Workspaces**: Added standard Bun workspace scripts in root `package.json` (`dev:client`, `dev:api`, `build:client`, `cap:sync`, `test:api`, `test:domain`, `start`).
+- **Audit & Verification Report**: Documented full mobile UI audit verification, Playwright video proof, and Bun runtime execution in `docs/report/2026-11-12-migrasi-bun-dan-verifikasi-ui-mobile.md`.
+
 ### Fixed (2026-11-12 Mobile UI Live Verification)
 - **IntroLoader Lockout**: Added sessionStorage guard (`khatmine_intro_done`) and 2s safety timer to prevent repeated splash lockout on navigation/refresh.
 - **Global Dock Overlay**: Applied `padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important` on `.app-shell` scroll container to prevent bottom floating dock from covering CTAs and pagination.
