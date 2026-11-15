@@ -59,7 +59,7 @@ function AppShell() {
       </main>
 
       {/* Floating Semi-Glass Bottom Nav Dock (v7.2) - hidden during onboarding */}
-      {!pathname.startsWith("/posisi") && !pathname.startsWith("/target") && !pathname.startsWith("/jadwal") && <BottomTabBar />}
+      {!isReader && !pathname.startsWith("/posisi") && !pathname.startsWith("/target") && !pathname.startsWith("/jadwal") && <BottomTabBar />}
 
       {/* Avatar-triggered quick settings; full settings remain on /account. */}
       {settingsOpen && <QuickSettingsDrawer onClose={closeSettings} />}

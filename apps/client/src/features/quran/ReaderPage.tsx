@@ -76,6 +76,7 @@ export const ReaderPage:React.FC=()=>{
  const [showBooklist,setShowBooklist]=useState(false),[booklistVerse,setBooklistVerse]=useState<AyahItem|null>(null),[showAyah,setShowAyah]=useState(false),[showTafsir,setShowTafsir]=useState(false);
  const [selected,setSelected]=useState<AyahItem|null>(null),[selectedPage,setSelectedPage]=useState(currentPage);
  const [arrowSide,setArrowSide]=useState<"left"|"right">("left");
+ const [chromeVisible,setChromeVisible]=useState(true);
  const touchStart=useRef<{x:number;y:number}|null>(null);
  const spreadRef=useRef<HTMLDivElement>(null);
  const turningRef=useRef(false);
@@ -86,7 +87,14 @@ export const ReaderPage:React.FC=()=>{
  const firstChapter=getChapterMeta(first?.chapter||1);
  const secondPage=display.spread&&desktop&&currentPage<604?currentPage+1:null;
  const bookmarked=state.bookmarkedPages?.includes(currentPage)||uniqueKeys.has("page-"+currentPage);
- const go=(page:number)=>updateState({readerPage:Math.max(1,Math.min(TOTAL_PAGES,page))});
+ const go=(page:number)=>{
+   const next=Math.max(1,Math.min(TOTAL_PAGES,page));
+   if(next===currentPage)return;
+   setChromeVisible(true);
+   updateState({readerPage:next});
+   window.scrollTo({top:0,behavior:"auto"});
+   document.getElementById("app")?.scrollTo({top:0,behavior:"auto"});
+ };
  const flip=(delta:number,side:"left"|"right")=>{
    const next=currentPage+delta;
    if(turningRef.current||next<1||next>TOTAL_PAGES)return;
@@ -112,6 +120,42 @@ export const ReaderPage:React.FC=()=>{
    try{localStorage.setItem("khatmine-ref-reader-display",JSON.stringify(display));}catch{}
  },[display]);
  useEffect(()=>{const f=()=>setDesktop(window.innerWidth>=1024);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
+
+ // Directional scroll chrome: hide on downward reading, show on upward reading.
+ // Support document/window scrolling and the application shell when it is scrollable.
+ useEffect(()=>{
+   const app=document.getElementById("app");
+   const readY=()=>Math.max(0,window.scrollY||0,document.documentElement.scrollTop||0,app?.scrollTop||0);
+   let previousY=readY();
+   let travel=0;
+   let frame=0;
+   const measure=()=>{
+     frame=0;
+     const y=readY();
+     const delta=y-previousY;
+     previousY=y;
+     if(y<=32){travel=0;setChromeVisible(true);return;}
+     if(Math.abs(delta)<0.5)return;
+     travel=delta>0?Math.max(0,travel)+delta:Math.min(0,travel)+delta;
+     if(y>80&&travel>=16){setChromeVisible(false);travel=0;}
+     if(travel<=-12){setChromeVisible(true);travel=0;}
+   };
+   const onScroll=(e:Event)=>{
+     if(e.target instanceof Element&&e.target.closest(".kmr-sheet,.kmr-overlay"))return;
+     if(!frame)frame=window.requestAnimationFrame(measure);
+   };
+   window.addEventListener("scroll",onScroll,{passive:true});
+   app?.addEventListener("scroll",onScroll,{passive:true});
+   return ()=>{
+     window.removeEventListener("scroll",onScroll);
+     app?.removeEventListener("scroll",onScroll);
+     if(frame)window.cancelAnimationFrame(frame);
+   };
+ },[]);
+ useEffect(()=>{
+   if(showNav||showSettings||showBooklist||showAyah||showTafsir)setChromeVisible(true);
+ },[showNav,showSettings,showBooklist,showAyah,showTafsir]);
+
  useEffect(()=>()=>{const sheets=spreadRef.current?.querySelectorAll(".kmr-mushaf-sheet");if(sheets)gsap.killTweensOf(sheets);},[]);
  useEffect(()=>{
    const key=(e:KeyboardEvent)=>{if(showNav||showSettings||showBooklist||showAyah||showTafsir||e.ctrlKey||e.altKey||e.metaKey||(e.target instanceof Element&&e.target.closest("input,button,textarea,[role=dialog]")))return;
@@ -126,7 +170,7 @@ export const ReaderPage:React.FC=()=>{
  };
  const overlay=(content:React.ReactNode)=>createPortal(content,document.body);
  return <section className={"kmr page "+(display.paper==="dark"?"kmr-paper-dark":"")} aria-label="Mushaf Al-Qur'an">
-   <header className="kmr-topbar">
+   <header className={"kmr-topbar"+(chromeVisible?"":" is-hidden")}>
      <div className="kmr-topbar-row">
        <button className="kmr-back" onClick={()=>navigate("/quran")} aria-label="Kembali ke Kitab"><ReferenceIcon name="arrow-left"/><span>Kitab</span></button>
        <button className="kmr-title-pill" onClick={()=>setShowNav(true)} aria-label="Pilih Surah, Halaman atau Juz">
@@ -139,14 +183,16 @@ export const ReaderPage:React.FC=()=>{
        </div>
      </div><div className="kmr-progress-track"><span style={{width:(currentPage/TOTAL_PAGES*100)+"%"}}/></div>
    </header>
-   <div className="kmr-stage" ref={spreadRef} onTouchStart={e=>{if(e.touches.length!==1)return;touchStart.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}}
+   <div className="kmr-stage" ref={spreadRef}
+     onClick={e=>{if(!(e.target as Element).closest("button,a,input,[role=button]"))setChromeVisible(v=>!v);}}
+     onTouchStart={e=>{if(e.touches.length!==1)return;touchStart.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}}
      onTouchEnd={e=>{const t=e.changedTouches[0];if(t)onSwipeEnd(t.clientX,t.clientY);}}>
       <div className={"kmr-spread "+(secondPage?"is-double":"")}>
         <MushafSheet page={currentPage} translation={display.translation} latin={display.latin} size={display.size} paper={display.paper} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select}/>
         {secondPage&&<MushafSheet page={secondPage} translation={display.translation} latin={display.latin} size={display.size} paper={display.paper} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select} asSecond/>}
       </div>
    </div>
-   <div className="kmr-bottom-bar">
+   <div className={"kmr-bottom-bar"+(chromeVisible?"":" is-hidden")}>
       <div className="kmr-bottom-inner">
        <div className="kmr-study-controls">
          <button aria-pressed={display.translation} onClick={()=>updateDisplay({translation:!display.translation})}>Terjemah</button>

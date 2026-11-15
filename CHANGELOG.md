@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Immersive Mushaf Reader Navigation (2026-11-15)
+
+#### Changed
+- **Reader-only navigation boundary**: the global four-tab `BottomTabBar` is not rendered for `/reader`. Kitab (`/quran`) and all other application routes retain their existing app navigation. Fixes the CSS Module mismatch seen in the phone screenshot where both navigation systems appeared at once.
+- **One floating reader dock**: regrouped the existing Terjemah, Latin, Tafsir Lengkap, unavailable Audio control and RTL page actions into a compact, semi-translucent floating panel above the safe area. Reduced competing outlines on the reader's top and bottom controls, retaining keyboard focus visibility.
+- **Reading immersion**: header and dock fade/slide away when scrolling down and return on scrolling up or reaching the page top. A tap on noninteractive paper toggles controls without stealing verse taps, dialogs or page navigation.
+- **Responsive reflow**: on narrow viewports, study controls become a two-column layout with 44px targets. Reader-only full-bleed shell and bottom clearance prevent controls from covering the last content.
+- Applied relevant [antislop-layoutmobile](https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop-layoutmobile) rules. The upstream skill was reviewed, not vendored or installed. No Quran content, theme preference, API, authentication or backend changes.
+
+#### Verification
+- Source changes are committed to `can`. CI build/typecheck results and actual device screenshots must be recorded separately; none are asserted by this entry.
+
+
 ### Status
 - **Full-app correction IN_PROGRESS** — this is not a public release acceptance. The 0.0.5 entry below documents claimed features that have known defects currently being corrected. No version bump; no release.
 

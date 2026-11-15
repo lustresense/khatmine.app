@@ -39,3 +39,20 @@ The HTML prototype contains hardcoded preloaded verses and generated fallback ve
 - [ ] No overlap with existing navigation or phone safe areas; iOS Safari and Android WebView physical QA.
 
 The above checks passed on the base TSX port commit; the follow-up saved-ayah patch requires its own CI rerun. Unchecked boxes must remain unchecked until evidence is collected. Scope excludes any edits to Beranda, Jadwal, Salat, or their styles.
+
+## Immersive reader controls regression (2026-11-15)
+
+**Reported device screenshot:** `IMG_7113.jpeg`. The four-tab application navigation was visible directly below the reader controls.
+
+**Source fix:** `apps/client/src/app/AstroApp.tsx` skips `BottomTabBar` in `/reader`. `ReaderPage.tsx` observes reader/document scrolling and conditionally hides the header and reader dock. Feature-local `reference.css` supplies a safe-area-aware glass dock, restrained controls, and distinct narrow-screen reflow. Other feature routes are intentionally unchanged.
+
+- [ ] App tabs absent from Reader DOM but still visible on Kitab, Beranda, Jadwal and Salat.
+- [ ] Reader header and floating dock visible on first entry.
+- [ ] Downward scroll (past threshold) hides both, upward scroll restores both, scroll to top restores both.
+- [ ] Tapping blank mushaf area toggles controls without intercepting verse tap, page-turn or dialog.
+- [ ] 320, 360, 390, 430 px layouts show all actions without clipped labels; medium/desktop layout remains usable.
+- [ ] Safe-area inset tested on a physical iPhone; reader's last ayah remains reachable at page bottom.
+- [ ] Visible keyboard focus and reduced-motion preference remain supported.
+- [ ] Repeat in light/dark and warm/light/dark paper styles with navigator, bookmark, tafsir and settings sheets.
+
+Source reviewed: https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop-layoutmobile and its required `antislop.md` core. These checks are not considered visually passed until screenshot and interaction evidence exists.
