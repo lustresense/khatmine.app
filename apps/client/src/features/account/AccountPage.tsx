@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { BookOpen, Landmark, Target, Cloud, Coffee } from "lucide-preact";
 import "./account.css";
 import { ALL_CITIES, calculatePrayerTimes, PRAYER_CALCULATION_METHODS } from "@khatmine/domain";
 import { useNavigate } from "react-router-dom";
@@ -12,7 +13,6 @@ import { calculateProgress } from "../onboarding";
 
 const PRAYER_SETTINGS_KEY = "khatmine-prayer-advanced-settings";
 const KHGT_CORRECTION_KEY = "khatmine-khgt-correction";
-const READER_PAPER_KEY = "khatmine-reader-paper";
 
 export const AccountPage: React.FC = () => {
   const navigate = useNavigate();
@@ -51,21 +51,10 @@ export const AccountPage: React.FC = () => {
     showLatin: readerPrefs.showLatin === true,
     fontScale: [90, 100, 115].includes(readerPrefs.fontScale) ? readerPrefs.fontScale : 100,
   });
-  const [paperPreset, setPaperPreset] = useState(() => {
-    try { return localStorage.getItem(READER_PAPER_KEY) || "madinah"; }
-    catch { return "madinah"; }
-  });
-
   const saveReaderDisplay = (patch: Partial<typeof readerDisplay>) => {
     const next = { ...readerDisplay, ...patch };
     setReaderDisplay(next);
     try { localStorage.setItem("khatmine-reader-display", JSON.stringify(next)); }
-    catch {}
-  };
-
-  const savePaperPreset = (preset: string) => {
-    setPaperPreset(preset);
-    try { localStorage.setItem(READER_PAPER_KEY, preset); }
     catch {}
   };
 
@@ -288,41 +277,14 @@ export const AccountPage: React.FC = () => {
         {/* Card Preferensi Mushaf & Preset Kertas (Item 10) */}
         <div className="card profile-card" style={{ background: "var(--bg-panel)", borderRadius: "20px", padding: "18px 20px", border: "1px solid var(--border)", boxShadow: "0 2px 14px rgba(0,0,0,0.05)" }}>
           <h3 style={{ fontSize: "15px", fontWeight: 700, marginBottom: "16px", color: "var(--text)" }}>
-            📖 {isEnglish ? "Mushaf Defaults & Paper" : "Preferensi Mushaf & Kertas"}
+            <BookOpen aria-hidden="true" size={18} style={{verticalAlign:"middle",marginRight:8}} /> {isEnglish ? "Mushaf Defaults & Paper" : "Preferensi Mushaf & Kertas"}
           </h3>
 
-          {/* Paper Preset */}
-          <div style={{ marginBottom: "14px" }}>
-            <span style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "var(--text)", marginBottom: "8px" }}>
-              {isEnglish ? "Reading Paper Tone" : "Pilihan Warna Kertas Tilawah"}
-            </span>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "6px" }}>
-              {[
-                { key: "madinah", label: "Madinah", bg: "#FBF8EE", color: "#243026" },
-                { key: "sepia", label: "Sepia", bg: "#F4ECD8", color: "#2A2218" },
-                { key: "teduh", label: "Teduh", bg: "#EBF2EA", color: "#1B2B20" },
-                { key: "dark", label: "Dark", bg: "#0E1511", color: "#E2E9DC" },
-              ].map((p) => (
-                <button
-                  key={p.key}
-                  type="button"
-                  onClick={() => savePaperPreset(p.key)}
-                  style={{
-                    padding: "8px 4px",
-                    borderRadius: "999px",
-                    border: paperPreset === p.key ? "2px solid var(--accent)" : "1px solid var(--border)",
-                    background: p.bg,
-                    color: p.color,
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          <p style={{ fontSize: "12px", color: "var(--text-2)", lineHeight: 1.65, marginBottom: "16px" }}>
+            {isEnglish
+              ? "Mushaf paper follows the app appearance. Light uses white paper; Dark uses a dark page. Change Auto / Light / Dark in Appearance above."
+              : "Kertas Mushaf mengikuti tema aplikasi. Terang memakai kertas putih, Gelap memakai kertas gelap. Atur Otomatis / Terang / Gelap pada Tampilan di atas."}
+          </p>
 
           {/* Arabic Text Size */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
@@ -382,7 +344,7 @@ export const AccountPage: React.FC = () => {
         {/* Card Pengaturan Jadwal Salat (Parity Penuh Item 9) */}
         <div className="card profile-card" style={{ background: "var(--bg-panel)", borderRadius: "20px", padding: "18px 20px", border: "1px solid var(--border)", boxShadow: "0 2px 14px rgba(0,0,0,0.05)" }}>
           <h3 style={{ fontSize: "15px", fontWeight: 700, marginBottom: "16px", color: "var(--text)" }}>
-            🕌 {isEnglish ? "Prayer Calculation & KHGT" : "Kalkulasi Salat & Kalender KHGT"}
+            <Landmark aria-hidden="true" size={18} style={{verticalAlign:"middle",marginRight:8}} /> {isEnglish ? "Prayer Calculation & KHGT" : "Kalkulasi Salat & Kalender KHGT"}
           </h3>
 
           {/* Default City */}
@@ -552,7 +514,7 @@ export const AccountPage: React.FC = () => {
         {/* Card Rencana Khatam */}
         <div className="card profile-card" style={{ background: "var(--bg-panel)", borderRadius: "20px", padding: "18px 20px", border: "1px solid var(--border)", boxShadow: "0 2px 14px rgba(0,0,0,0.05)" }}>
           <h3 style={{ fontSize: "15px", fontWeight: 700, marginBottom: "16px", color: "var(--text)" }}>
-            🎯 {isEnglish ? "Reading Plan" : "Rencana Khatam"}
+            <Target aria-hidden="true" size={18} style={{verticalAlign:"middle",marginRight:8}} /> {isEnglish ? "Reading Plan" : "Rencana Khatam"}
           </h3>
           {r && progress ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -580,7 +542,7 @@ export const AccountPage: React.FC = () => {
         {/* Card Cloud Sync */}
         <div className="card profile-card" style={{ background: "var(--bg-panel)", borderRadius: "20px", padding: "18px 20px", border: "1px solid var(--border)", boxShadow: "0 2px 14px rgba(0,0,0,0.05)" }}>
           <h3 style={{ fontSize: "15px", fontWeight: 700, marginBottom: "16px", color: "var(--text)" }}>
-            ☁️ {t("cloudSec")}
+            <Cloud aria-hidden="true" size={18} style={{verticalAlign:"middle",marginRight:8}} /> {t("cloudSec")}
           </h3>
           {user ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -618,7 +580,7 @@ export const AccountPage: React.FC = () => {
 
       <footer className="account-support" style={{ marginTop: "32px", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
         <a href="https://trakteer.id/khatmine/tip" target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700, color: "var(--accent-text)" }}>
-          ☕ {isEnglish ? "Buy us a kolak" : "Sedekah kolak"}
+          <Coffee aria-hidden="true" size={18} style={{verticalAlign:"middle",marginRight:8}} /> {isEnglish ? "Buy us a kolak" : "Sedekah kolak"}
         </a>
         <a href="https://www.tiktok.com/@khatmine.app" target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", color: "var(--text-3)" }}>
           TikTok @khatmine.app

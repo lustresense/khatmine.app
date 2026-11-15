@@ -284,7 +284,7 @@ export const SchedulePage: React.FC = () => {
                         type="button"
                         onClick={() => {
                           updateState({ readerPage: startPage } as any);
-                          navigate("/reader");
+                          navigate("/quran");
                         }}
                       >
                         <Icon name="book" size={15} />

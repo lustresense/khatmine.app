@@ -44,8 +44,8 @@ Bun workspaces are managed by root `package.json` and lockfile, not Python. **`r
 | Bottom navigation | `apps/client/src/shared/components/ui/BottomTabBar.tsx` |
 | Beranda | `apps/client/src/features/dashboard/` |
 | Jadwal | `apps/client/src/features/schedule/` |
-| Kitab | `apps/client/src/features/quran/QuranPage.tsx` |
-| Mushaf | `apps/client/src/features/quran/ReaderPage.tsx` |
+| Kitab | `apps/client/src/features/quran/KitabPage.tsx` |
+| Mushaf | `apps/client/src/features/quran/MushafPage.tsx` |
 | Reader reference components and styles | `apps/client/src/features/quran/ReferenceSheets.tsx`, `reference.css` |
 | Salat and Qibla | `apps/client/src/features/prayer/` |
 | Quran canonical data | `packages/domain/src/quran/loader.ts` |
@@ -99,3 +99,13 @@ Apply those documents as a mandatory security value check even when the plugin i
 ## 9. Documentation authority
 
 Read [repository README](README.md), [Architecture boundaries](docs/architecture/README.md), [Actual stack](docs/architecture/STACK_AND_BOUNDARIES.md), [Feature map](docs/architecture/CLIENT_FEATURE_MAP.md), [Reader parity audit](docs/qa/READER_REFERENCE_PARITY.md), [Two-host rollout](docs/operations/DEPLOY_TWO_HOSTS.md), [Data policy](data/README.md) and [CHANGELOG](CHANGELOG.md). If a document conflicts with source code, source code determines *what currently runs*, while approved architecture documents determine *the target*. Flag and resolve discrepancies instead of silently rewriting source to fit stale docs.
+
+## 10. Versioning and design fidelity
+
+- Khatmine is currently alpha. Root `VERSION` and every package's `version` field must match `MAJOR.MINOR.PATCH-alpha`. The single source of truth is root `VERSION`, checked by `bun run version:check` in CI.
+- Follow `docs/architecture/VERSIONING.md` for bump classification and evidence. Do not advance to beta or stable without explicit owner approval.
+- `/kitab` is the bookshelf; `/quran` is the immersive Mushaf, and `/reader` is a backward-compatible redirect. Global tabs must never render inside `/quran`.
+- Immersive Reader owns the full viewport. Fixed top/bottom chrome cannot be nested in a transformed parent. Match iOS overscroll background to the reader theme, never expose a white default canvas in dark mode.
+- Reader themes are only Light and Dark, no cream/warm mode. All reader controls and the Quran paper must use the same active theme.
+- Do not substitute emoji for icons. Use accessible SVG components from `reference-ui.tsx` or the shared icon library. Preserve Quranic glyph integrity, do not treat Arabic orthography as emoji.
+- Before a phone UI commit, follow `docs/qa/READER_REFERENCE_PARITY.md` and https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop-layoutmobile; check 320–1280px, safe area, physical Safari bounce and up/down scroll behavior.

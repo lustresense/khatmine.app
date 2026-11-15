@@ -5,22 +5,22 @@ import {createPortal} from "preact/compat";
 import {useNavigate} from "react-router-dom";
 import {CHAPTERS,getChapterMeta,getJuzNumber,getPageVerses,toArabicNumerals,TOTAL_PAGES,type AyahItem} from "@khatmine/domain";
 import {useKhatmine} from "../../shared/context/KhatmineContext";
-import {ReferenceIcon,PageBookIcon} from "./reference-ui";
+import {ReferenceIcon,PageBookIcon,AyahMedallion} from "./reference-ui";
 import {ReferenceNavigator,ReferenceBooklistSheet,ReferenceSheet} from "./ReferenceSheets";
 import {useReferenceBooklists} from "./reference-booklists";
 
-type PaperTheme="warm"|"light"|"dark";
+type PaperTheme="light"|"dark";
 const PAPER:Record<PaperTheme,{bg:string;fg:string;line:string}>={
- warm:{bg:"#F7F1E3",fg:"#242E23",line:"rgba(138,122,86,.32)"},
- light:{bg:"#FFFFFF",fg:"#1E3026",line:"rgba(110,128,94,.28)"},
- dark:{bg:"#142018",fg:"#E9EFD9",line:"rgba(185,217,142,.2)"}
+ light:{bg:"#FFFFFF",fg:"#1E2B22",line:"rgba(29,55,36,.12)"},
+ dark:{bg:"#18251D",fg:"#EFF3EA",line:"rgba(208,225,201,.14)"}
 };
+const currentAppPaper=():PaperTheme=>document.documentElement.dataset.theme==="dark"?"dark":"light";
 const BASMALAH="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
 function readDisplay(){
  try{const v=JSON.parse(localStorage.getItem("khatmine-ref-reader-display")||"{}");
- return {paper:(["warm","light","dark"].includes(v.paper)?v.paper:"warm") as PaperTheme,size:Number.isInteger(v.size)?Math.max(22,Math.min(40,v.size)):28,
+ return {size:Number.isInteger(v.size)?Math.max(22,Math.min(40,v.size)):28,
    translation:v.translation===true,latin:v.latin===true,spread:v.spread===true};}
- catch{return {paper:"warm" as PaperTheme,size:28,translation:false,latin:false,spread:false};}
+ catch{return {size:28,translation:false,latin:false,spread:false};}
 }
 interface VerseGroup {chapter:number;startAtOne:boolean;items:AyahItem[]}
 function groupVerses(v:AyahItem[]):VerseGroup[]{
@@ -51,12 +51,12 @@ function MushafSheet({page,translation,latin,size,paper,selected,onSelect,asSeco
                <span className={"kmr-ayah "+(selected===v.chapter+":"+v.verse?"chosen":"")} role="button" tabIndex={0}
                  aria-label={`Ayat ${v.chapter}:${v.verse}, buka detail`}
                  onClick={()=>onSelect(v,page)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onSelect(v,page);}}}>
-                 {v.textUthmani}<span className="kmr-ayah-medallion">{toArabicNumerals(v.verse)}</span>
+                 {v.textUthmani}<AyahMedallion verse={v.verse}/>
                </span>{" "}
              </React.Fragment>)}
            </div>:
            <div className="kmr-study-list">{group.items.map(v=><button className="kmr-study-item" key={v.chapter+":"+v.verse} onClick={()=>onSelect(v,page)}>
-             <span lang="ar" dir="rtl" className="kmr-arabic-flow" style={{fontSize:size}}>{v.textUthmani} <span className="kmr-ayah-medallion">{toArabicNumerals(v.verse)}</span></span>
+             <span lang="ar" dir="rtl" className="kmr-arabic-flow" style={{fontSize:size}}>{v.textUthmani} <AyahMedallion verse={v.verse}/></span>
              {latin&&<span className="kmr-study-latin">{v.transliteration||"Transliterasi belum tersedia."}</span>}
              {translation&&<span className="kmr-study-translation">{v.translationId||"Terjemahan belum tersedia."}</span>}
            </button>)}</div>
@@ -68,10 +68,12 @@ function MushafSheet({page,translation,latin,size,paper,selected,onSelect,asSeco
  </article>;
 }
 
-export const ReaderPage:React.FC=()=>{
- const navigate=useNavigate(),{state,updateState,showToast}=useKhatmine();
+export const MushafPage:React.FC=()=>{
+ const navigate=useNavigate(),{state,updateState,showToast,setTheme}=useKhatmine();
  const currentPage=Math.max(1,Math.min(TOTAL_PAGES,Number(state.readerPage)||1));
  const [display,setDisplay]=useState(readDisplay);
+ const [appPaper,setAppPaper]=useState<PaperTheme>(currentAppPaper);
+ const paperTheme=appPaper;
  const [showNav,setShowNav]=useState(false),[showSettings,setShowSettings]=useState(false);
  const [showBooklist,setShowBooklist]=useState(false),[booklistVerse,setBooklistVerse]=useState<AyahItem|null>(null),[showAyah,setShowAyah]=useState(false),[showTafsir,setShowTafsir]=useState(false);
  const [selected,setSelected]=useState<AyahItem|null>(null),[selectedPage,setSelectedPage]=useState(currentPage);
@@ -119,6 +121,25 @@ export const ReaderPage:React.FC=()=>{
  useEffect(()=>{
    try{localStorage.setItem("khatmine-ref-reader-display",JSON.stringify(display));}catch{}
  },[display]);
+ // Keep Mushaf paper and both floating toolbars on the same light/dark canvas,
+ // including system auto-theme transitions, without altering global app preferences.
+ useEffect(()=>{
+   const doc=document.documentElement;
+   const refresh=()=>setAppPaper(doc.dataset.theme==="dark"?"dark":"light");
+   const observer=new MutationObserver(refresh);
+   observer.observe(doc,{attributes:true,attributeFilter:["data-theme"]});
+   refresh();
+   return ()=>observer.disconnect();
+ },[]);
+ useEffect(()=>{
+   const root=document.documentElement;
+   root.classList.add("mushaf-root");
+   root.dataset.mushafTheme=paperTheme;
+   return ()=>{
+     root.classList.remove("mushaf-root");
+     delete root.dataset.mushafTheme;
+   };
+ },[paperTheme]);
  useEffect(()=>{const f=()=>setDesktop(window.innerWidth>=1024);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
 
  // Directional scroll chrome: hide on downward reading, show on upward reading.
@@ -169,7 +190,7 @@ export const ReaderPage:React.FC=()=>{
    if(Math.abs(dx)>=54&&Math.abs(dx)>Math.abs(dy)*1.3)flip(dx>0?1:-1,dx>0?"left":"right");
  };
  const overlay=(content:React.ReactNode)=>createPortal(content,document.body);
- return <section className={"kmr page "+(display.paper==="dark"?"kmr-paper-dark":"")} aria-label="Mushaf Al-Qur'an">
+ return <section className={"kmr kmr-paper-"+paperTheme} data-paper={paperTheme} aria-label="Mushaf Al-Qur'an">
    <header className={"kmr-topbar"+(chromeVisible?"":" is-hidden")}>
      <div className="kmr-topbar-row">
        <button className="kmr-back" onClick={()=>navigate("/quran")} aria-label="Kembali ke Kitab"><ReferenceIcon name="arrow-left"/><span>Kitab</span></button>
@@ -188,8 +209,8 @@ export const ReaderPage:React.FC=()=>{
      onTouchStart={e=>{if(e.touches.length!==1)return;touchStart.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}}
      onTouchEnd={e=>{const t=e.changedTouches[0];if(t)onSwipeEnd(t.clientX,t.clientY);}}>
       <div className={"kmr-spread "+(secondPage?"is-double":"")}>
-        <MushafSheet page={currentPage} translation={display.translation} latin={display.latin} size={display.size} paper={display.paper} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select}/>
-        {secondPage&&<MushafSheet page={secondPage} translation={display.translation} latin={display.latin} size={display.size} paper={display.paper} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select} asSecond/>}
+        <MushafSheet page={currentPage} translation={display.translation} latin={display.latin} size={display.size} paper={paperTheme} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select}/>
+        {secondPage&&<MushafSheet page={secondPage} translation={display.translation} latin={display.latin} size={display.size} paper={paperTheme} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select} asSecond/>}
       </div>
    </div>
    <div className={"kmr-bottom-bar"+(chromeVisible?"":" is-hidden")}>
@@ -213,7 +234,7 @@ export const ReaderPage:React.FC=()=>{
    }}/>)}
    {showSettings&&overlay(<ReferenceSheet title="Pengaturan Mushaf" onClose={()=>setShowSettings(false)} className="kmr-settings">
       <div className="kmr-settings-section"><label>Tema Kertas Bacaan</label><div className="kmr-themes">
-       {(["warm","light","dark"] as const).map(k=><button key={k} aria-pressed={display.paper===k} className={"theme-"+k} onClick={()=>updateDisplay({paper:k})}>{k==="warm"?"Krem Mushaf":k==="light"?"Terang":"Gelap"}</button>)}
+       {(["light","dark"] as const).map(k=><button key={k} aria-pressed={paperTheme===k} className={"theme-"+k} onClick={()=>setTheme(k)}>{k==="light"?"Terang":"Gelap"}</button>)}
       </div></div>
       <div className="kmr-settings-section"><div className="kmr-settings-label"><label>Ukuran Khat Arab</label><b>{display.size}px</b></div>
        <div className="kmr-size-row"><button aria-label="Perkecil Khat" onClick={()=>updateDisplay({size:Math.max(22,display.size-2)})}>A-</button><span lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ</span><button aria-label="Perbesar Khat" onClick={()=>updateDisplay({size:Math.min(40,display.size+2)})}>A+</button></div>
@@ -233,4 +254,4 @@ export const ReaderPage:React.FC=()=>{
    </ReferenceSheet>)}
  </section>;
 };
-export default ReaderPage;
+export default MushafPage;

@@ -1,2 +1,2 @@
-export { QuranPage } from './QuranPage';
-export { ReaderPage } from './ReaderPage';
+export { KitabPage, KitabPage as QuranPage } from "./KitabPage";
+export { MushafPage, MushafPage as ReaderPage } from "./MushafPage";

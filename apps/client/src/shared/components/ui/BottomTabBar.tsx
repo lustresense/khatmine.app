@@ -30,10 +30,10 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = () => {
     },
     {
       id: "books",
-      path: "/reader",
+      path: "/kitab",
       icon: "book" as const,
       label: isEnglish ? "Books" : "Kitab",
-      isActive: pathname === "/quran" || pathname.startsWith("/reader"),
+      isActive: pathname === "/kitab",
     },
     {
       id: "prayer",

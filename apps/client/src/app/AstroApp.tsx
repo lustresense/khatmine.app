@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AccountPage } from "../features/account";
 import { DashboardPage } from "../features/dashboard";
-import { QuranPage, ReaderPage } from "../features/quran";
+import { KitabPage, MushafPage } from "../features/quran";
 import { PrayerPage } from "../features/prayer";
 import { JadwalStep, PosisiStep, TargetStep } from "../features/onboarding";
 import { SchedulePage } from "../features/schedule";
@@ -17,7 +17,7 @@ function AppShell() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
-  const isReader = pathname.startsWith("/reader");
+  const isReader = pathname === "/quran" || pathname.startsWith("/reader");
   const isProfile = pathname === "/account";
 
   useEffect(() => {
@@ -47,8 +47,10 @@ function AppShell() {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/schedule" element={<SchedulePage />} />
-          <Route path="/quran" element={<QuranPage />} />
-          <Route path="/reader" element={<ReaderPage />} />
+          <Route path="/kitab" element={<KitabPage />} />
+          <Route path="/quran" element={<MushafPage />} />
+          <Route path="/reader" element={<Navigate to="/quran" replace />} />
+          <Route path="/reader/*" element={<Navigate to="/quran" replace />} />
           <Route path="/prayer" element={<PrayerPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/posisi" element={<PosisiStep />} />

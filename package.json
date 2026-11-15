@@ -1,6 +1,6 @@
 {
   "name": "khatmine",
-  "version": "3.0.0",
+  "version": "0.0.6-alpha",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -19,6 +19,9 @@
     "test:api": "bun --filter @khatmine/api test",
     "test:domain": "bun test packages/domain",
     "check:data-boundary": "bun run scripts/check-data-boundary.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "version:check": "bun scripts/version.ts --check",
+    "version:bump": "bun scripts/version.ts --bump",
+    "check:mushaf-ui": "bun scripts/check-mushaf-ui.ts"
   }
 }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { CircleDot, Moon, Compass } from "lucide-preact";
 import { createPortal } from "preact/compat";
 import { useKhatmine } from "../../shared/context/KhatmineContext";
 import { ALL_CITIES, calculatePrayerTimes, type CityPreset } from "@khatmine/domain";
@@ -260,7 +261,7 @@ export const PrayerPage: React.FC = () => {
                 cursor: "pointer",
               }}
             >
-              <span>📿 {isEnglish ? "Post-Prayer Dhikr & Tasbih Counter" : "Dzikir Ba'da Salat & Counter Tasbih"}</span>
+              <span><CircleDot aria-hidden="true" size={17} style={{verticalAlign:"middle",marginRight:7}} /> {isEnglish ? "Post-Prayer Dhikr & Tasbih Counter" : "Dzikir Ba'da Salat & Counter Tasbih"}</span>
             </button>
           </div>
 
@@ -306,7 +307,7 @@ export const PrayerPage: React.FC = () => {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, color: "var(--text)" }}>
-              <span>🌙</span>
+              <Moon aria-hidden="true" size={17} />
               <span>{isEnglish ? "Sunnah Times & Night Prayer" : "Waktu Sunnah & Qiyamul Lail"}</span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-2)" }}>
@@ -404,7 +405,7 @@ export const PrayerPage: React.FC = () => {
                 className="qibla-bearing-pin"
                 style={{ transform: `translateX(-50%) rotate(-${(qiblaBearing - heading).toFixed(1)}deg)` }}
               >
-                🕋 {qiblaBearing}&deg;
+                <Compass aria-hidden="true" size={16} style={{verticalAlign:"middle",marginRight:4}} /> {qiblaBearing}&deg;
               </span>
             </div>
 

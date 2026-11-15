@@ -1,5 +1,7 @@
 # Khatmine
 
+Current development version `0.0.6-alpha` (not a production release). See [VERSION](VERSION), [Version policy](docs/architecture/VERSIONING.md), and [CHANGELOG](CHANGELOG.md). 
+
 > Agent instructions: [AGENTS.md](AGENTS.md). Security review tooling: [tools/plugins/security-guidance](tools/plugins/security-guidance/README.md). Current technical stack and package ownership: [docs/architecture/STACK_AND_BOUNDARIES.md](docs/architecture/STACK_AND_BOUNDARIES.md).
 
 
@@ -87,3 +89,11 @@ bun run cap:sync
 Claude Code [security-guidance](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) uses rules from `.claude/claude-security-guidance.md` after independent plugin installation. This is not a substitute for CI or security testing.
 
 The previous root README architecture (one client only) is superseded by this bootstrapped two-frontend design. Existing app APIs and production routing have not been silently changed.
+
+## Current Kitab/Mushaf routes
+
+- `/kitab`: Kitab library and booklists, with the application navbar.
+- `/quran`: immersive Mushaf, independent floating header and reader controls; application navbar intentionally absent.
+- `/reader`: legacy URL redirect to `/quran`.
+
+Light and Dark appearance are shared with Khatmine's existing automatic Dhuha/Maghrib preference; no additional cream paper option exists. The reference UI's Arabic verse medallions are SVG (no emoji icons). See `docs/qa/READER_REFERENCE_PARITY.md`.

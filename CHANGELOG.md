@@ -122,6 +122,20 @@
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
 
+## [0.0.6-alpha] - 2026-11-15
+
+Versioned development snapshot. Still alpha, not a production release or public acceptance. Baseline follows the previously documented `0.0.5` application history; the former root `3.0.0` package field was an architecture milestone label, not a coherent product release version.
+
+### Perbaikan Mushaf immersif dan skema versi
+- Routes now separate the bookshelf `/kitab` from immersive Quran `/quran`, with legacy `/reader` redirect. Internal TSX screens are renamed `KitabPage` and `MushafPage`, with compatibility exports for older imports. Existing buttons from Beranda and Jadwal use the new route.
+- Reader floats separate top and bottom navigation pills directly on the viewport by removing the parent `.page` transform that interfered with fixed positioning. iOS overscroll reveals a matching light/dark canvas, not a white gap.
+- Removed warm/cream reader setting. Reader paper, backdrop, labels, study controls and dialogs follow the same light/dark mode. Quran verse endings use SVG medallions with Arabic-Indic numerals instead of unframed numbers.
+- Development versioning is tracked in `VERSION` and synchronized with workspace packages using `bun run version:check` and `bun run version:bump`. CI validates versions before builds.
+- No fabricated Quran text, no emojis used as UI icons, no extra production deployment or beta status claimed.
+
+#### QA status
+- Source and CI gates for this snapshot are documented separately. iPhone Safari physical overscroll, anti-overlap visual checks, and exact HTML parity require manual device verification.
+
 ## [0.0.5] - 2026-11-08
 ### Added
 - UI v7.2 Overhaul based on engineering handoff & prototype.

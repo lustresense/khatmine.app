@@ -28,13 +28,13 @@ test("renders fixed dock navigation with one active route and all four destinati
   const links = nodes.filter(node => node.props && "to" in node.props);
   expect(nav.props.className).toBe(styles.bottomNav);
   expect(nav.props["aria-label"]).toBe("Navigasi utama");
-  expect(links.map(link => link.props.to)).toEqual(["/dashboard", "/schedule", "/reader", "/prayer"]);
+  expect(links.map(link => link.props.to)).toEqual(["/dashboard", "/schedule", "/kitab", "/prayer"]);
   expect(links.filter(link => link.props["aria-current"] === "page")).toHaveLength(1);
   expect(links.at(-1).props["aria-current"]).toBe("page");
 });
 
 test("localizes accessible navigation labels in English", () => {
-  pathname = "/reader/2";
+  pathname = "/kitab";
   lang = "en";
   const links = flatten(BottomTabBar({})).filter(node => node.props && "to" in node.props);
   expect(links.map(link => link.props["aria-label"])).toEqual(["Home", "Schedule", "Books", "Prayer"]);

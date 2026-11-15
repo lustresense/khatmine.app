@@ -6,16 +6,17 @@
 | --- | --- | --- |
 | `/dashboard` | `DashboardPage` | Beranda, unchanged in reader migration |
 | `/schedule` | `SchedulePage` | Reading plan, unchanged |
-| `/quran` | `QuranPage` | Kitab tab, HTML reference port |
-| `/reader` | `ReaderPage` | Contextual per-page Mushaf reader, HTML reference port |
+| `/kitab` | `KitabPage` | Kitab/bookshelf tab, HTML reference port |
+| `/quran` | `MushafPage` | Immersive per-page Al-Quran reader, HTML reference port |
+| `/reader` | Redirect to `/quran` | Legacy path compatibility |
 | `/prayer` | `PrayerPage` | Salat/Kiblat, unchanged |
 | `/account` | `AccountPage` | Account/preferences, unchanged |
 | `/posisi`, `/target`, `/jadwal` | Onboarding steps | Unchanged |
 
 ## Kitab/Reader component ownership
 
-- `QuranPage.tsx` contains the Kitab surface and its saved-bookmark list.
-- `ReaderPage.tsx` contains contextual header, paper, RTL navigation and study controls.
+- `KitabPage.tsx` contains the Kitab surface and its saved-bookmark list.
+- `MushafPage.tsx` contains contextual header, paper, RTL navigation and study controls.
 - `ReferenceSheets.tsx` renders navigation, booklist and bottom sheets used only in these routes.
 - `reference-ui.tsx` ports exact SVG paths from the supplied HTML for these routes only.
 - `reference-booklists.ts` stores local booklist labels/verse keys under an account-scoped key. Existing `KhatmineState.bookmarkedPages` remains the page bookmark source.

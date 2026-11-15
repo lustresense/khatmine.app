@@ -17,6 +17,17 @@ export function ReferenceIcon({name,size=20,filled=false}:{name:GlyphName;size?:
   };
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill={filled?"currentColor":"none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
+export function AyahMedallion({verse}:{verse:number}){
+  const numerals=String(verse).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+  return <span className="kmr-ayah-medallion" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="44" height="44" focusable="false" aria-hidden="true">
+      <path d="M24 2.7 29.2 7l6.6-1.3 2.9 6.1 6.6 2.5-.1 6.8L47 24l-1.8 2.9.1 6.8-6.6 2.5-2.9 6.1-6.6-1.3L24 45.3l-5.2-4.3-6.6 1.3-2.9-6.1-6.6-2.5.1-6.8L1 24l1.8-2.9-.1-6.8 6.6-2.5 2.9-6.1 6.6 1.3Z" fill="none" stroke="currentColor" strokeWidth="1.35"/>
+      <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" strokeWidth=".7" opacity=".7"/>
+      <text x="24" y="26" fill="currentColor" dominantBaseline="middle" textAnchor="middle" fontFamily="AmiriQuran, Scheherazade New, serif" fontSize={verse>=100?13:verse>=10?16:19} fontWeight="600">{numerals}</text>
+    </svg>
+  </span>;
+}
+
 export function PageBookIcon({page}:{page:number}) {
   return <svg className="kmr-book-leaves" width="32" height="20" viewBox="0 0 32 20" fill="none" aria-hidden="true">
     <path d="M16 4.5C12.8 3 7.5 2.8 3 3.8V16.8C7.5 15.8 12.8 16 16 17.5V4.5Z" stroke="currentColor" strokeWidth={page%2===0?2:1.1} strokeLinejoin="round"/>

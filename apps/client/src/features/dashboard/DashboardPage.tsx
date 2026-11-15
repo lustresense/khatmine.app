@@ -182,7 +182,7 @@ export const DashboardPage: React.FC = () => {
                 type="button"
                 onClick={() => {
                   updateState({ readerPage: dayData.ps } as any);
-                  navigate("/reader");
+                  navigate("/quran");
                 }}
               >
                 <Icon name="book" size={15} />
@@ -284,7 +284,7 @@ export const DashboardPage: React.FC = () => {
               <button
                 className="btn sm mt12"
                 type="button"
-                onClick={() => navigate("/reader")}
+                onClick={() => navigate("/quran")}
               >
                 {isEnglish ? "Open mushaf" : "Buka mushaf"}{" "}
                 <Icon name="arrow-right" size={14} />

@@ -7,7 +7,7 @@ import {ReferenceIcon} from "./reference-ui";
 import {ReferenceNavigator,ReferenceBooklistSheet} from "./ReferenceSheets";
 import {useReferenceBooklists} from "./reference-booklists";
 
-export const QuranPage:React.FC=()=>{
+export const KitabPage:React.FC=()=>{
   const navigate=useNavigate();
   const {state,updateState}=useKhatmine();
   const [navOpen,setNavOpen]=useState(false);
@@ -31,7 +31,7 @@ export const QuranPage:React.FC=()=>{
     return found;
   },[uniqueKeys]);
   const labelFor=(key:string)=>lists.find(list=>list.keys.includes(key))?.name||"Pribadi";
-  const open=(page:number)=>{updateState({readerPage:Math.max(1,Math.min(604,page))});navigate("/reader");};
+  const open=(page:number)=>{updateState({readerPage:Math.max(1,Math.min(604,page))});navigate("/quran");};
   return <section className="kmk page" aria-label="Kitab">
     <header className="kmk-heading">
       <div><h1>Kitab</h1><p>Temukan kembali halaman yang ingin kamu baca.</p></div>
@@ -89,4 +89,4 @@ export const QuranPage:React.FC=()=>{
     }}/>}
   </section>;
 };
-export default QuranPage;
+export default KitabPage;

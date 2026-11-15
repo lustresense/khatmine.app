@@ -12,7 +12,7 @@ export const ResumeReadingCard: React.FC<ResumeReadingCardProps> = ({ readerPage
       <div className="k-card">
         <div className="k-section-head">
           <h2>Lanjut dari halaman terakhir</h2>
-          <Link className="k-minilink" to="/quran">
+          <Link className="k-minilink" to="/kitab">
             Lihat Kitab
             <Icon name="arrow-right" size={14} />
           </Link>
@@ -25,7 +25,7 @@ export const ResumeReadingCard: React.FC<ResumeReadingCardProps> = ({ readerPage
             <div className="k-strongline">Al-Qur’an</div>
             <p className="k-muted">Halaman {readerPage} / 604</p>
             <div className="k-btnrow">
-              <Link className="btn sm" to="/reader">
+              <Link className="btn sm" to="/quran">
                 Buka mushaf
                 <Icon name="arrow-right" size={14} />
               </Link>
