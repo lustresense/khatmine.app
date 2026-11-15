@@ -11,12 +11,14 @@
 - Replaced the `/quran` Kitab layout and `/reader` Mushaf view with TSX versions of the user-supplied per-page adaptive HTML reference. Preserved card geometry, book-style paper, contextual reader header, RTL page arrows/swipe, one/two-page spread, page navigator, and modal layout. Styling changes are scoped to these two routes and palette-mapped to existing Khatmine tokens; the other tabs and global navigation were not edited.
 - Replaced the HTML prototype's inline DOM mutation and external Tailwind/GSAP runtime scripts with typed event handlers, React-compatible Preact components and scoped CSS.
 - Preserved `@khatmine/domain` Quran page, surah, juz and translation data rather than copying sample fallback verses or adding an unreviewed Quran API. Absent tafsir/audio show unavailable states rather than invented content.
-- Added user-scoped local Booklist grouping while preserving `bookmarkedPages` in the existing application state.
+- Added user-scoped local Booklist grouping for saved pages and saved ayahs while preserving `bookmarkedPages` in the existing application state.
 - Replaced stale root `.agent-context.md` with detailed `AGENTS.md` for the actual Preact/Bun/Astro stack; added `tools/{mcp,plugins,qa,skills}` documentation and references to official Anthropic Security Guidance with the canonical `.claude/claude-security-guidance.md` policy.
 - Added `requirements.txt` explicitly documenting that this Bun/TypeScript application has no Python package dependencies, plus architecture, QA parity, and security review documentation.
 
-#### Verification still required
-- Clean Bun install/typecheck/build and browser screenshot comparisons against the supplied HTML are not yet confirmed by this commit. Do not call the result pixel-verified 1:1 or a production release.
+#### Verification
+- GitHub Actions Architecture smoke checks run [43674108559](https://github.com/lustresense/khatmine.app/actions/runs/43674108559) on commit `3f9190e` passed installation, typecheck, domain/API tests, restricted-data boundary check, Astro site build and Preact client build.
+- A follow-up booklist parity correction has been applied; its final CI run must also pass.
+- Browser screenshot comparisons against the supplied HTML are not yet confirmed by this commit. Do not call the result pixel-verified 1:1 or a production release.
 - Actual third-party tafsir, Quran API licensing, audio integration, cross-account sync, and installed Claude Code plugin are not validated by this source change.
 
 ### Architecture V3 Implementation (2026-11-15, in branch `can`)
