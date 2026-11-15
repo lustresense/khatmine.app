@@ -1,5 +1,8 @@
 # Khatmine
 
+> Agent instructions: [AGENTS.md](AGENTS.md). Security review tooling: [tools/plugins/security-guidance](tools/plugins/security-guidance/README.md). Current technical stack and package ownership: [docs/architecture/STACK_AND_BOUNDARIES.md](docs/architecture/STACK_AND_BOUNDARIES.md).
+
+
 Khatmine is a Quran reading and daily khatam planning product built as a Bun workspace monorepo. Architecture V3 separates the public website, the interactive product, and the API as independently deployable applications.
 
 **Status:** Architecture V3 source split bootstrapped on branch `can`. **DNS and production traffic have not been switched.** This is not a full app release or evidence that all audit gates passed.
@@ -67,6 +70,12 @@ bun run cap:sync
 `PUBLIC_SITE_URL` and `PUBLIC_APP_URL` configure the Astro site. Use actual HTTPS hostnames before production. Firebase and API server variables are managed separately. Do not put secrets in `PUBLIC_*` or `VITE_*` variables.
 
 ## Documentation and security
+
+- [Canonical agent contract](AGENTS.md)
+- [Developer tools registry](tools/README.md)
+- [Feature and routing map](docs/architecture/CLIENT_FEATURE_MAP.md)
+- [Kitab and Mushaf HTML parity checklist](docs/qa/READER_REFERENCE_PARITY.md)
+- [Security validation checklist](docs/security/SECURITY_REVIEW_WORKFLOW.md)
 
 - [Architecture boundary and rollout status](docs/architecture/README.md)
 - [Two-host deployment and rollback](docs/operations/DEPLOY_TWO_HOSTS.md)

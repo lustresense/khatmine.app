@@ -1,232 +1,71 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Icon } from "../../shared/components/ui/Icon";
-import { useKhatmine } from "../../shared/context/KhatmineContext";
+import "./reference.css";
+import React,{useState,useRef} from "react";
+import {useNavigate} from "react-router-dom";
+import {getPageVerses,getChapterMeta,TOTAL_PAGES} from "@khatmine/domain";
+import {useKhatmine} from "../../shared/context/KhatmineContext";
+import {ReferenceIcon} from "./reference-ui";
+import {ReferenceNavigator,ReferenceBooklistSheet} from "./ReferenceSheets";
+import {useReferenceBooklists} from "./reference-booklists";
 
-export const QuranPage: React.FC = () => {
-  const navigate = useNavigate();
-  const { state, updateState, lang } = useKhatmine();
-  const isEnglish = lang === "en";
-
-  const [selectedList, setSelectedList] = useState<string>("schedule");
-
-  const lastReadPage = (state as any).readerPage || 1;
-  const bookmarks: number[] = Array.isArray((state as any).bookmarkedPages)
-    ? (state as any).bookmarkedPages
-    : [];
-
-  const schedule = state.result?.schedule;
-  const numDays = schedule?.length || 0;
-  const rawDay = Number((state as any).selectedDay);
-  const selectedDay = numDays > 0 && Number.isFinite(rawDay)
-    ? Math.min(numDays - 1, Math.max(0, Math.trunc(rawDay)))
-    : 0;
-  const mainPage = schedule && schedule[selectedDay] ? schedule[selectedDay].ps : 1;
-
-  const handleAddBookmark = () => {
-    const pageStr = prompt(
-      isEnglish
-        ? "Enter page number to bookmark (1–604):"
-        : "Masukkan nomor halaman yang ingin ditandai (1–604):",
-      String(lastReadPage)
-    );
-    if (!pageStr) return;
-    const pNum = parseInt(pageStr, 10);
-    if (pNum >= 1 && pNum <= 604 && !bookmarks.includes(pNum)) {
-      const nextBookmarks = [...bookmarks, pNum].sort((a, b) => a - b);
-      updateState({ bookmarkedPages: nextBookmarks } as any);
-    }
-  };
-
-  const handleOpenReader = (pNum: number) => {
-    updateState({ readerPage: pNum } as any);
-    navigate("/reader");
-  };
-
-  return (
-    <section className="page">
-      {/* 1. Title Row */}
-      <div className="title-row">
-        <div>
-          <h1>{isEnglish ? "Books" : "Kitab"}</h1>
-          <p>
-            {isEnglish
-              ? "Find your saved pages and continue reading."
-              : "Temukan kembali halaman yang ingin kamu baca."}
-          </p>
-        </div>
-        <button
-          className="icon-btn"
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent("khatmine:openSidebar"))}
-          aria-label={isEnglish ? "Open menu" : "Buka menu"}
-        >
-          <Icon name="menu" size={19} />
+export const QuranPage:React.FC=()=>{
+  const navigate=useNavigate();
+  const {state,updateState}=useKhatmine();
+  const [navOpen,setNavOpen]=useState(false);
+  const [listOpen,setListOpen]=useState(false);
+  const bookmarkRef=useRef<HTMLDivElement>(null);
+  const {lists,uniqueKeys}=useReferenceBooklists();
+  const lastPage=Math.max(1,Math.min(TOTAL_PAGES,Number(state.readerPage)||1));
+  const bookmarks=Array.isArray(state.bookmarkedPages)?state.bookmarkedPages.filter(n=>n>=1&&n<=604):[];
+  const checkedPage=(page:number)=>bookmarks.includes(page);
+  const savedPages=Array.from(new Set([...bookmarks,...[...uniqueKeys].map(k=>k.startsWith("page-")?Number(k.slice(5)):0).filter(n=>n>=1&&n<=604)])).sort((a,b)=>a-b);
+  const open=(page:number)=>{updateState({readerPage:Math.max(1,Math.min(604,page))});navigate("/reader");};
+  return <section className="kmk page" aria-label="Kitab">
+    <header className="kmk-heading">
+      <div><h1>Kitab</h1><p>Temukan kembali halaman yang ingin kamu baca.</p></div>
+      <button className="kmk-icon-btn" aria-label="Cari Surah atau Halaman" onClick={()=>setNavOpen(true)}><ReferenceIcon name="search"/></button>
+    </header>
+    <section className="kmk-content-section">
+      <div className="kmk-section-head"><h2>Penanda</h2><button className="kmk-icon-btn plus" aria-label="Kelola Booklist" onClick={()=>setListOpen(true)}><ReferenceIcon name="plus"/></button></div>
+      <div className="kmk-bookmark-cards">
+        <button className="kmk-bookmark-card active" onClick={()=>open(lastPage)}>
+          <span className="kmk-small-icon"><ReferenceIcon name="calendar" size={17}/></span>
+          <span><strong>Sesuai jadwal</strong><small>Lanjut di hal. {lastPage}</small></span>
         </button>
-      </div>
-
-      {/* 2. Penanda (Bookmarks) Section */}
-      <div className="between section-title bookmark-heading">
-        <h2>{isEnglish ? "Bookmarks" : "Penanda"}</h2>
-        <button
-          className="bookmark-add"
-          type="button"
-          onClick={handleAddBookmark}
-          aria-label={isEnglish ? "Create a new bookmark" : "Buat penanda baru"}
-          title={isEnglish ? "New bookmark" : "Penanda baru"}
-        >
-          <Icon name="plus" size={23} />
+        <button className="kmk-bookmark-card" onClick={()=>bookmarkRef.current?.scrollIntoView({behavior:"smooth",block:"start"})}>
+          <span className="kmk-small-icon"><ReferenceIcon name="bookmark" size={17}/></span>
+          <span><strong>Pribadi</strong><small>{savedPages.length} item · {lists.length} booklist</small></span>
         </button>
-      </div>
-
-      {/* 3. Horizontal Strip of Bookmark Collections */}
-      <div className="collect-strip" aria-label={isEnglish ? "Bookmark collections" : "Daftar penanda"}>
-        <button
-          className="collect-card"
-          type="button"
-          aria-pressed={selectedList === "schedule"}
-          onClick={() => setSelectedList("schedule")}
-        >
-          <span className="symbol">
-            <Icon name="cal" size={17} />
-          </span>
-          <span>
-            <b>{isEnglish ? "On schedule" : "Sesuai jadwal"}</b>
-            <small>
-              {isEnglish ? "Resume at p." : "Lanjut di hal."} {mainPage}
-            </small>
-          </span>
-        </button>
-
-        <button
-          className="collect-card"
-          type="button"
-          aria-pressed={selectedList === "personal"}
-          onClick={() => setSelectedList("personal")}
-        >
-          <span className="symbol">
-            <Icon name="bookmark" size={17} />
-          </span>
-          <span>
-            <b>{isEnglish ? "Personal" : "Pribadi"}</b>
-            <small>
-              {bookmarks.length} {isEnglish ? "pages" : "halaman"}
-            </small>
-          </span>
-        </button>
-      </div>
-
-      {/* 4. Active Bookmark Card */}
-      <div className="card mt8">
-        <div className="between">
-          <div>
-            <h3>
-              {selectedList === "schedule"
-                ? isEnglish
-                  ? "Continue your plan"
-                  : "Lanjut sesuai jadwal"
-                : isEnglish
-                ? "Personal Bookmarks"
-                : "Penanda Pribadi"}
-            </h3>
-            <p className="muted mt8">
-              {selectedList === "schedule"
-                ? isEnglish
-                  ? "Open the selected day’s goal."
-                  : "Buka target hari yang dipilih."
-                : isEnglish
-                ? "Pages you saved yourself."
-                : "Halaman yang kamu simpan sendiri."}
-            </p>
-          </div>
-          {selectedList === "schedule" ? (
-            <button
-              className="icon-btn"
-              type="button"
-              onClick={() => navigate("/schedule")}
-              aria-label={isEnglish ? "Open schedule" : "Buka jadwal"}
-            >
-              <Icon name="arrow-right" size={18} />
-            </button>
-          ) : (
-            <button
-              className="icon-btn"
-              type="button"
-              onClick={handleAddBookmark}
-              aria-label={isEnglish ? "Add page" : "Tambah halaman"}
-            >
-              <Icon name="plus" size={18} />
-            </button>
-          )}
-        </div>
-
-        <div className="col-pages">
-          {(selectedList === "schedule" ? [mainPage] : bookmarks).map((n) => (
-            <button
-              key={n}
-              className="page-token"
-              type="button"
-              onClick={() => handleOpenReader(n)}
-            >
-              <Icon name="book" size={13} />
-              {isEnglish ? "P." : "Hal."} {n}
-              <Icon name="chev-right" size={12} />
-            </button>
-          ))}
-          {selectedList !== "schedule" && bookmarks.length === 0 && (
-            <p className="muted">
-              {isEnglish
-                ? "No pages yet. Add one from the reader."
-                : "Belum ada halaman. Tambahkan dari dalam reader."}
-            </p>
-          )}
-        </div>
-
-        {selectedList !== "schedule" && (
-          <button
-            className="btn sm mt16"
-            type="button"
-            onClick={handleAddBookmark}
-          >
-            <Icon name="plus" size={14} />
-            {isEnglish ? "Add page" : "Tambah halaman"}
-          </button>
-        )}
-      </div>
-
-      {/* 5. Pilih Kitab Section */}
-      <div className="between section-title mt28">
-        <h2>{isEnglish ? "Choose a book" : "Pilih kitab"}</h2>
-      </div>
-
-      <article className="card book-card">
-        <div className="book-cover" style={{ width: "72px", height: "100px" }}>
-          <Icon name="book" size={32} />
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h3>Al-Qur’an</h3>
-          <p>
-            {isEnglish
-              ? "Open the Quran and choose a reading edition."
-              : "Buka mushaf dan pilih tampilannya."}
-          </p>
-          <button
-            className="btn dark sm"
-            type="button"
-            onClick={() => handleOpenReader(lastReadPage)}
-          >
-            {isEnglish ? "Choose mushaf" : "Pilih mushaf"}{" "}
-            <Icon name="arrow-right" size={14} />
-          </button>
-        </div>
-      </article>
-
-      <div className="book-placeholder mt12">
-        <Icon name="book" size={19} />
-        {isEnglish ? "More books coming later." : "Kitab lainnya menyusul."}
       </div>
     </section>
-  );
+    <button className="kmk-resume" onClick={()=>open(lastPage)}>
+      <span><strong>Lanjut sesuai jadwal</strong><small>Buka target hari yang dipilih.</small><span className="kmk-current-page">Hal. {lastPage} ›</span></span>
+      <ReferenceIcon name="arrow-right"/>
+    </button>
+    <section className="kmk-content-section kmk-choose">
+      <h2>Pilih kitab</h2>
+      <article className="kmk-chooser">
+        <span className="kmk-cover"><ReferenceIcon name="book" size={29}/></span>
+        <div><h3>Al-Qur'an</h3><p>Buka mushaf per halaman dengan terjemah, latin &amp; tafsir.</p>
+          <button className="kmk-primary" onClick={()=>open(lastPage)}>Pilih mushaf <ReferenceIcon name="arrow-right" size={16}/></button>
+        </div>
+      </article>
+      <div className="kmk-other"><ReferenceIcon name="book"/> Kitab lainnya menyusul.</div>
+    </section>
+    <section className="kmk-saved" ref={bookmarkRef}>
+      <h2>Daftar Penanda Booklist</h2>
+      {savedPages.length===0?<p className="kmk-empty">Belum ada penanda di booklist. Ketuk ikon penanda di dalam Mushaf untuk memilih booklist.</p>:
+        savedPages.map(n=>{
+          const v=getPageVerses(n)[0];
+          return <article className="kmk-saved-item" key={n}>
+            <div className="kmk-saved-head"><span className="kmk-chip">Pribadi</span><span className="kmk-chip soft">Hal. {n} · QS. {v?getChapterMeta(v.chapter)?.transliteration:"Al-Qur'an"}</span><button className="kmk-primary" onClick={()=>open(n)}>Buka Hal. {n} ›</button></div>
+            {v&&<><p className="kmk-arabic" lang="ar" dir="rtl">{v.textUthmani}</p><p className="kmk-translation">{v.translationId||"Terjemahan belum tersedia."}</p></>}
+          </article>;
+        })}
+    </section>
+    {navOpen&&<ReferenceNavigator onClose={()=>setNavOpen(false)} onGo={open}/>}
+    {listOpen&&<ReferenceBooklistSheet page={lastPage} onClose={()=>setListOpen(false)} onSaved={saved=>{
+       const next=new Set(bookmarks);if(saved)next.add(lastPage);else next.delete(lastPage);updateState({bookmarkedPages:[...next].sort((a,b)=>a-b)});
+    }}/>}
+  </section>;
 };
-
 export default QuranPage;

@@ -1,631 +1,168 @@
-import "./reader.css";
-import { createPortal } from "preact/compat";
-import React, { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { Icon } from "../../shared/components/ui/Icon";
-import { useKhatmine } from "../../shared/context/KhatmineContext";
-import { useScrollDirection } from "./useScrollDirection";
-import { AyahActionSheet } from "./AyahActionSheet";
-import {
-  getPageVerses,
-  getChapterMeta,
-  getJuzNumber,
-  toArabicNumerals,
-  TOTAL_PAGES,
-  CHAPTERS,
-  type AyahItem,
-} from "@khatmine/domain";
+import "./reference.css";
+import React,{useEffect,useRef,useState} from "react";
+import {createPortal} from "preact/compat";
+import {useNavigate} from "react-router-dom";
+import {CHAPTERS,getChapterMeta,getJuzNumber,getPageVerses,toArabicNumerals,TOTAL_PAGES,type AyahItem} from "@khatmine/domain";
+import {useKhatmine} from "../../shared/context/KhatmineContext";
+import {ReferenceIcon,PageBookIcon} from "./reference-ui";
+import {ReferenceNavigator,ReferenceBooklistSheet,ReferenceSheet} from "./ReferenceSheets";
+import {useReferenceBooklists} from "./reference-booklists";
 
-const renderPortal = (children: React.ReactNode) => {
-  if (typeof document !== "undefined" && document.body) {
-    return createPortal(children, document.body);
-  }
-  return children;
+type PaperTheme="warm"|"light"|"dark";
+const PAPER:Record<PaperTheme,{bg:string;fg:string;line:string}>={
+ warm:{bg:"#F7F1E3",fg:"#242E23",line:"rgba(138,122,86,.32)"},
+ light:{bg:"#FFFFFF",fg:"#1E3026",line:"rgba(110,128,94,.28)"},
+ dark:{bg:"#142018",fg:"#E9EFD9",line:"rgba(185,217,142,.2)"}
 };
+const BASMALAH="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+function readDisplay(){
+ try{const v=JSON.parse(localStorage.getItem("khatmine-ref-reader-display")||"{}");
+ return {paper:(["warm","light","dark"].includes(v.paper)?v.paper:"warm") as PaperTheme,size:Number.isInteger(v.size)?Math.max(22,Math.min(40,v.size)):28,
+   translation:v.translation===true,latin:v.latin===true,spread:v.spread===true};}
+ catch{return {paper:"warm" as PaperTheme,size:28,translation:false,latin:false,spread:false};}
+}
+interface VerseGroup {chapter:number;startAtOne:boolean;items:AyahItem[]}
+function groupVerses(v:AyahItem[]):VerseGroup[]{
+ const groups:VerseGroup[]=[];
+ for(const item of v){const last=groups[groups.length-1];if(!last||last.chapter!==item.chapter){groups.push({chapter:item.chapter,startAtOne:item.verse===1,items:[item]});}else last.items.push(item);}
+ return groups;
+}
+function MushafSheet({page,translation,latin,size,paper,selected,onSelect,asSecond=false}:{page:number;translation:boolean;latin:boolean;size:number;paper:PaperTheme;selected:string|null;onSelect:(verse:AyahItem,page:number)=>void;asSecond?:boolean}){
+ const verses=getPageVerses(page);
+ const first=verses[0],last=verses[verses.length-1],groups=groupVerses(verses);
+ const paperColor=PAPER[paper];
+ const label=first?getChapterMeta(first.chapter)?.name||"القرآن الكريم":"القرآن الكريم";
+ const ending=last&&last.chapter!==first?.chapter?getChapterMeta(last.chapter)?.name||label:null;
+ return <article className={"kmr-mushaf-sheet "+(page%2?"right-leaf":"left-leaf")+(asSecond?" secondary":"")} style={{background:paperColor.bg,color:paperColor.fg}}>
+   <div className="kmr-spine"/>
+   <div className="kmr-sheet-inner" style={{borderColor:paperColor.line}}>
+     <div className="kmr-page-running"><span>Juz {getJuzNumber(page)}</span><span lang="ar" dir="rtl" className="kmr-arabic">{label}{ending?" · "+ending:""}</span></div>
+     <div className="kmr-mushaf-body">
+       {verses.length===0?<div className="kmr-missing" role="status">Data halaman {page} belum tersedia. Tidak menampilkan teks pengganti agar tidak mengubah ayat.</div>:groups.map(group=>
+        <div className="kmr-verse-group" key={group.chapter}>
+         {group.startAtOne&&<div className="kmr-surah-opening">
+           <div className="kmr-cartouche" lang="ar" dir="rtl">{getChapterMeta(group.chapter)?.name||"سورة"}</div>
+           {group.chapter!==1&&group.chapter!==9&&<div className="kmr-bismillah" lang="ar" dir="rtl">{BASMALAH}</div>}
+         </div>}
+         {!translation&&!latin?
+           <div className="kmr-arabic-flow" lang="ar" dir="rtl" style={{fontSize:size}}>
+             {group.items.map(v=><React.Fragment key={v.chapter+":"+v.verse}>
+               <span className={"kmr-ayah "+(selected===v.chapter+":"+v.verse?"chosen":"")} role="button" tabIndex={0}
+                 aria-label={`Ayat ${v.chapter}:${v.verse}, buka detail`}
+                 onClick={()=>onSelect(v,page)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onSelect(v,page);}}}>
+                 {v.textUthmani}<span className="kmr-ayah-medallion">{toArabicNumerals(v.verse)}</span>
+               </span>{" "}
+             </React.Fragment>)}
+           </div>:
+           <div className="kmr-study-list">{group.items.map(v=><button className="kmr-study-item" key={v.chapter+":"+v.verse} onClick={()=>onSelect(v,page)}>
+             <span lang="ar" dir="rtl" className="kmr-arabic-flow" style={{fontSize:size}}>{v.textUthmani} <span className="kmr-ayah-medallion">{toArabicNumerals(v.verse)}</span></span>
+             {latin&&<span className="kmr-study-latin">{v.transliteration||"Transliterasi belum tersedia."}</span>}
+             {translation&&<span className="kmr-study-translation">{v.translationId||"Terjemahan belum tersedia."}</span>}
+           </button>)}</div>
+         }
+        </div>)}
+     </div>
+     <footer className="kmr-page-footer"><span>{page%2?"Halaman Kanan":"Halaman Kiri"}</span><strong>{toArabicNumerals(page)} · Hal. {page}</strong><span>{asSecond?"Mushaf Terbuka":"Geser kiri/kanan"}</span></footer>
+   </div>
+ </article>;
+}
 
-const PAPER_PRESETS = {
-  madinah: { bg: "#FBF8EE", text: "#1C2A1E", border: "#DFD7BB", name: "Madinah" },
-  sepia: { bg: "#F4ECD8", text: "#2A2218", border: "#D8C7A5", name: "Sepia" },
-  teduh: { bg: "#EBF2EA", text: "#1B2B20", border: "#C6D6C4", name: "Teduh" },
-  dark: { bg: "#0E1511", text: "#E2E9DC", border: "#263529", name: "Dark" },
-};
-
-type PaperPresetKey = keyof typeof PAPER_PRESETS;
-
-export const ReaderPage: React.FC = () => {
-  const navigate = useNavigate();
-  const { state, updateState, lang, showToast } = useKhatmine();
-  const isEnglish = lang === "en";
-
-  const currentPage = Math.max(1, Math.min(TOTAL_PAGES, (state as any).readerPage || 1));
-  const verses = getPageVerses(currentPage);
-  const currentJuz = getJuzNumber(currentPage);
-
-  const firstVerse = verses[0] || { chapter: 1, verse: 1 };
-  const currentChapter = getChapterMeta(firstVerse.chapter) || {
-    id: 1,
-    name: "الفاتحة",
-    transliteration: "Al-Fatihah",
-    translation: "Pembukaan",
-  };
-
-  const [selectedAyah, setSelectedAyah] = useState<AyahItem | null>(null);
-  const [actionAyah, setActionAyah] = useState<AyahItem | null>(null);
-  const [showPrefs, setShowPrefs] = useState(false);
-  const [showNav, setShowNav] = useState(false);
-  const [navTab, setNavTab] = useState<"page" | "surah" | "juz">("page");
-  const [surahSearch, setSurahSearch] = useState("");
-  const [jumpInput, setJumpInput] = useState(String(currentPage));
-
-  // Preferences
-  const [prefs] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("khatmine-reader-display") || "{}"); }
-    catch { return {}; }
-  });
-  const [showTranslation, setShowTranslation] = useState(prefs.showTranslation !== false);
-  const [showLatin, setShowLatin] = useState(prefs.showLatin === true);
-  const [fontScale, setFontScale] = useState<number>([95, 105, 120].includes(prefs.fontScale) ? prefs.fontScale : 100);
-  const [paperPreset, setPaperPreset] = useState<PaperPresetKey>(() => {
-    try {
-      const p = localStorage.getItem("khatmine-reader-paper");
-      return (p && p in PAPER_PRESETS) ? (p as PaperPresetKey) : "madinah";
-    } catch { return "madinah"; }
-  });
-
-  const touchStart = useRef<{x:number;y:number} | null>(null);
-  const scrollDir = useScrollDirection();
-  const isScrolledDown = scrollDir === "down";
-
-  // Target khatam boundary detection (Item 11)
-  const schedule = state.result?.schedule || [];
-  const todayTarget = schedule.find(d => currentPage >= d.ps && currentPage <= d.pe) || schedule[0];
-  const isTargetBoundary = Boolean(todayTarget && currentPage === todayTarget.pe);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("khatmine-reader-display", JSON.stringify({showTranslation, showLatin, fontScale}));
-      localStorage.setItem("khatmine-reader-paper", paperPreset);
-    } catch {}
-  }, [showTranslation, showLatin, fontScale, paperPreset]);
-
-  useEffect(() => {
-    const handle = (e: KeyboardEvent) => {
-      if (showPrefs || showNav || actionAyah || e.altKey || e.ctrlKey || e.metaKey ||
-          (e.target instanceof Element && e.target.closest("input,select,textarea,button,[contenteditable=true],[role=dialog]"))) return;
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        changePage(currentPage + (e.key === "ArrowRight" ? 1 : -1));
-      }
-    };
-    window.addEventListener("keydown", handle);
-    return () => window.removeEventListener("keydown", handle);
-  }, [currentPage, showPrefs, showNav, actionAyah]);
-
-  useEffect(() => {
-    setJumpInput(String(currentPage));
-    updateState({ lastReadPage: currentPage } as any);
-    if (verses.length > 0) {
-      setSelectedAyah(verses[0]);
-    }
-  }, [currentPage]);
-
-  const changePage = (newPage: number) => {
-    const clamped = Math.max(1, Math.min(TOTAL_PAGES, newPage));
-    updateState({ readerPage: clamped } as any);
-  };
-
-  const handleFinishPage = () => {
-    const nextBookmarks = Array.isArray((state as any).bookmarkedPages)
-      ? [...(state as any).bookmarkedPages]
-      : [];
-    if (!nextBookmarks.includes(currentPage)) {
-      nextBookmarks.push(currentPage);
-      nextBookmarks.sort((a, b) => a - b);
-    }
-    updateState({
-      bookmarkedPages: nextBookmarks,
-      readerPage: Math.min(TOTAL_PAGES, currentPage + 1),
-    } as any);
-    showToast(isEnglish ? `Page ${currentPage} completed` : `Halaman ${currentPage} selesai`);
-  };
-
-  const isAyahBookmarked = (a: AyahItem) => {
-    const bookmarks: string[] = (state as any).bookmarkedAyahs || [];
-    return bookmarks.includes(`${a.chapter}:${a.verse}`);
-  };
-
-  const toggleAyahBookmark = (a: AyahItem) => {
-    const key = `${a.chapter}:${a.verse}`;
-    const bookmarks: string[] = Array.isArray((state as any).bookmarkedAyahs)
-      ? [...(state as any).bookmarkedAyahs]
-      : [];
-    const next = bookmarks.includes(key) ? bookmarks.filter(k => k !== key) : [...bookmarks, key];
-    updateState({ bookmarkedAyahs: next } as any);
-  };
-
-  const isFirstVerseOfSurah = verses.some((v) => v.verse === 1);
-  const showBismillah = verses.some(
-    (v) => v.verse === 1 && v.chapter !== 1 && v.chapter !== 9
-  );
-
-  const filteredChapters = CHAPTERS.filter(c =>
-    c.transliteration.toLowerCase().includes(surahSearch.toLowerCase()) ||
-    c.name.includes(surahSearch) ||
-    String(c.id).includes(surahSearch)
-  );
-
-  const activePaper = PAPER_PRESETS[paperPreset];
-
-  return (
-    <section className="reader-stage page" aria-label={isEnglish ? "Read Quran" : "Baca Al-Qur'an"}>
-      <div className="reader-layout">
-        {/* 1. Header Mushaf (Item 5 scroll dynamics) */}
-        <header className={`reader-heading ${isScrolledDown ? "is-hidden" : ""}`}>
-          <div className="reader-heading-left">
-            <button
-              className="icon-btn"
-              type="button"
-              onClick={() => navigate("/quran")}
-              aria-label={isEnglish ? "Book collection" : "Katalog kitab"}
-            >
-              <Icon name="chev-left" size={20} />
-            </button>
-            <div>
-              <h1 className="reader-title">Al-Qur'an</h1>
-              <p>Juz {currentJuz}</p>
-            </div>
-          </div>
-          <div className="reader-head-actions">
-            <button
-              className="icon-btn btn-menu"
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent("khatmine:openSidebar"))}
-              aria-label={isEnglish ? "Open sidebar" : "Buka menu samping"}
-            >
-              <Icon name="menu" size={19} />
-            </button>
-            <button
-              className={`icon-btn btn-settings ${isScrolledDown ? "is-floating" : ""}`}
-              type="button"
-              onClick={() => setShowPrefs(true)}
-              aria-label={isEnglish ? "Reading settings" : "Pengaturan bacaan"}
-            >
-              <Icon name="settings" size={20} />
-            </button>
-          </div>
-        </header>
-
-        {/* 2. Main Mushaf Card */}
-        <div className="reader-main-card">
-          <div className="reader-page-meta">
-            <div className="reader-surah-meta">
-              <span className="surah-title">{currentChapter.transliteration}</span>
-              <span className="surah-edition">&middot; Hafs Madinah</span>
-            </div>
-            <button
-              className="reader-page-picker"
-              type="button"
-              onClick={() => setShowNav(true)}
-              aria-label={isEnglish ? "Jump to page" : "Pindah halaman"}
-            >
-              {currentPage} / {TOTAL_PAGES} <Icon name="chev-down" size={15} />
-            </button>
-          </div>
-
-          {/* Item 11: Khatam Target Boundary Highlight */}
-          {isTargetBoundary && (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                padding: "8px 14px",
-                marginBottom: "12px",
-                background: "var(--accent-soft)",
-                color: "var(--accent-text)",
-                borderRadius: "999px",
-                fontSize: "12px",
-                fontWeight: 700,
-              }}
-            >
-              <span>🎯 {isEnglish ? `Today\u2019s Target Limit (Page ${currentPage})` : `Batas Target Hari Ini (Hal. ${currentPage})`}</span>
-            </div>
-          )}
-
-          <article
-            className="reader-paper"
-            id="readerPaper"
-            dir="rtl"
-            style={{
-              backgroundColor: activePaper.bg,
-              color: activePaper.text,
-              borderColor: activePaper.border,
-            }}
-            onTouchStart={(e) => { const t=e.touches[0];touchStart.current=e.touches.length===1?{x:t.clientX,y:t.clientY}:null; }}
-            onTouchEnd={(e) => { const a=touchStart.current,t=e.changedTouches[0];touchStart.current=null;if(!a||!t)return;const dx=t.clientX-a.x,dy=t.clientY-a.y;if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy)*1.5)changePage(currentPage+(dx<0?1:-1)); }}
-          >
-            {isFirstVerseOfSurah && (
-              <h2>سُورَةُ {currentChapter.name}</h2>
-            )}
-            {showBismillah && (
-              <div className="bismillah">\u0628\u0650\u0633\u0652\u0645\u0650 \u0671\u0644\u0644\u0651\u064e\u0647\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0652\u0645\u064e\u0670\u0646\u0650 \u0671\u0644\u0631\u0651\u064e\u062d\u0650\u064a\u0645\u0650</div>
-            )}
-
-            <div
-              className="ayahs"
-              style={{
-                fontSize: `calc(clamp(28px, 6.2vw, 36px) * ${fontScale} / 100)`,
-                lineHeight: "2.45",
-                textAlign: "justify",
-                textJustify: "inter-word",
-                wordSpacing: "2px",
-              }}
-            >
-              {verses.map((ayah) => {
-                const isMarked = selectedAyah?.chapter === ayah.chapter && selectedAyah?.verse === ayah.verse;
-                return (
-                  <span
-                    key={`${ayah.chapter}:${ayah.verse}`}
-                    className={`ayah ${isMarked ? "marked" : ""}`}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => { setSelectedAyah(ayah); setActionAyah(ayah); }}
-                    onKeyDown={(e) => {if(e.key === "Enter" || e.key === " "){e.preventDefault();setSelectedAyah(ayah);setActionAyah(ayah);}}}
-                    aria-label={`Ayat ${ayah.verse}`}
-                  >
-                    {ayah.textUthmani}{" "}
-                    {/* Item 4: Single-Ring Ayah Badge */}
-                    <span className="ayah-number">
-                      {toArabicNumerals(ayah.verse)}
-                    </span>{" "}
-                  </span>
-                );
-              })}
-            </div>
-
-            <div className="reader-foot">
-              {currentChapter.name} &middot; Juz {currentJuz} &middot; Hal. {currentPage}
-            </div>
-          </article>
-
-          {/* Previous / Next Page Controls */}
-          <div className="reader-actions icon-only">
-            <button
-              className="btn"
-              type="button"
-              disabled={currentPage <= 1}
-              onClick={() => changePage(currentPage - 1)}
-              aria-label={isEnglish ? "Previous page" : "Halaman sebelumnya"}
-            >
-              <Icon name="chev-left" size={22} />
-            </button>
-            <span className="reader-direction-hint">
-              {isEnglish ? "Swipe between pages" : "Geser untuk berpindah halaman"}
-            </span>
-            <button
-              className="btn"
-              type="button"
-              disabled={currentPage >= TOTAL_PAGES}
-              onClick={() => changePage(currentPage + 1)}
-              aria-label={isEnglish ? "Next page" : "Halaman berikutnya"}
-            >
-              <Icon name="chev-right" size={22} />
-            </button>
-          </div>
-
-          {/* Item 11: Contextual Finish Button */}
-          <button
-            className="btn dark finish-page"
-            type="button"
-            onClick={handleFinishPage}
-            style={{ borderRadius: "999px" }}
-          >
-            <Icon name="check" size={18} />{" "}
-            {isTargetBoundary
-              ? (isEnglish ? "Finish Today\u2019s Target" : "Selesaikan Porsi Hari Ini")
-              : `${isEnglish ? "Finish this page" : "Selesai halaman ini"} ${currentPage}`}
-          </button>
-
-          <p className="reader-caption">
-            {isEnglish ? "Standard Madinah 604-page layout." : "Mushaf 604 halaman standar Madinah Rasm Utsmani."}
-          </p>
-        </div>
-
-        {/* Translation / Latin Section */}
-        {(showTranslation || showLatin) && selectedAyah ? (
-          <div className="reader-translation" id="verseDetails">
-            <div className="between">
-              <b>
-                {isEnglish ? "Verse meaning" : "Arti ayat"} {selectedAyah.verse}
-              </b>
-              <span className="pill">
-                Surah {selectedAyah.chapter}:{selectedAyah.verse}
-              </span>
-            </div>
-            {showTranslation && selectedAyah.translationId && (
-              <p style={{ marginTop: 12 }}>{selectedAyah.translationId}</p>
-            )}
-            {showLatin && selectedAyah.transliteration && (
-              <p className="latin" style={{ fontStyle: "italic", marginTop: 8 }}>
-                {selectedAyah.transliteration}
-              </p>
-            )}
-          </div>
-        ) : (
-          <div className="reader-translation reader-translation-empty" id="verseDetails">
-            <span>
-              {isEnglish
-                ? "Translation & Transliteration can be enabled from reading settings in the top right."
-                : "Terjemahan & Latin bisa diaktifkan dari pengaturan bacaan di kanan atas."}
-            </span>
-          </div>
-        )}
+export const ReaderPage:React.FC=()=>{
+ const navigate=useNavigate(),{state,updateState,showToast}=useKhatmine();
+ const currentPage=Math.max(1,Math.min(TOTAL_PAGES,Number(state.readerPage)||1));
+ const [display,setDisplay]=useState(readDisplay);
+ const [showNav,setShowNav]=useState(false),[showSettings,setShowSettings]=useState(false);
+ const [showBooklist,setShowBooklist]=useState(false),[booklistVerse,setBooklistVerse]=useState<AyahItem|null>(null),[showAyah,setShowAyah]=useState(false),[showTafsir,setShowTafsir]=useState(false);
+ const [selected,setSelected]=useState<AyahItem|null>(null),[selectedPage,setSelectedPage]=useState(currentPage);
+ const [arrowSide,setArrowSide]=useState<"left"|"right">("left");
+ const touchStart=useRef<{x:number;y:number}|null>(null);
+ const [desktop,setDesktop]=useState(()=>typeof window!=="undefined"&&window.innerWidth>=1024);
+ const {uniqueKeys}=useReferenceBooklists();
+ const verses=getPageVerses(currentPage);
+ const first=verses[0];
+ const firstChapter=getChapterMeta(first?.chapter||1);
+ const secondPage=display.spread&&desktop&&currentPage<604?currentPage+1:null;
+ const bookmarked=state.bookmarkedPages?.includes(currentPage)||uniqueKeys.has("page-"+currentPage);
+ const go=(page:number)=>updateState({readerPage:Math.max(1,Math.min(TOTAL_PAGES,page))});
+ const flip=(delta:number,side:"left"|"right")=>{setArrowSide(side==="left"?"right":"left");go(currentPage+delta);};
+ const select=(ayah:AyahItem,page:number)=>{setSelected(ayah);setSelectedPage(page);setShowAyah(true);};
+ const complete=(ayah:AyahItem|null)=>{if(ayah){setSelected(ayah);setSelectedPage(currentPage);}showToast("Posisi membaca tersimpan");setShowAyah(false);};
+ useEffect(()=>{
+   try{localStorage.setItem("khatmine-ref-reader-display",JSON.stringify(display));}catch{}
+ },[display]);
+ useEffect(()=>{const f=()=>setDesktop(window.innerWidth>=1024);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
+ useEffect(()=>{
+   const key=(e:KeyboardEvent)=>{if(showNav||showSettings||showBooklist||showAyah||showTafsir||e.ctrlKey||e.altKey||e.metaKey||(e.target instanceof Element&&e.target.closest("input,button,textarea,[role=dialog]")))return;
+     if(e.key==="ArrowLeft"){e.preventDefault();flip(-1,"right");}if(e.key==="ArrowRight"){e.preventDefault();flip(1,"left");}};
+   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
+ },[currentPage,showNav,showSettings,showBooklist,showAyah,showTafsir]);
+ const updateDisplay=(patch:Partial<typeof display>)=>setDisplay(d=>({...d,...patch}));
+ const onSwipeEnd=(x:number,y:number)=>{
+   const s=touchStart.current;touchStart.current=null;
+   if(!s)return;const dx=x-s.x,dy=y-s.y;
+   if(Math.abs(dx)>=54&&Math.abs(dx)>Math.abs(dy)*1.3)flip(dx>0?1:-1,dx>0?"left":"right");
+ };
+ const overlay=(content:React.ReactNode)=>createPortal(content,document.body);
+ return <section className={"kmr page "+(display.paper==="dark"?"kmr-paper-dark":"")} aria-label="Mushaf Al-Qur'an">
+   <header className="kmr-topbar">
+     <div className="kmr-topbar-row">
+       <button className="kmr-back" onClick={()=>navigate("/quran")} aria-label="Kembali ke Kitab"><ReferenceIcon name="arrow-left"/><span>Kitab</span></button>
+       <button className="kmr-title-pill" onClick={()=>setShowNav(true)} aria-label="Pilih Surah, Halaman atau Juz">
+         <span><b>{firstChapter?.transliteration||"Al-Qur'an"}{secondPage?" ("+currentPage+"–"+secondPage+")":""}</b><small>Juz {getJuzNumber(currentPage)} · Hal. {currentPage} / 604</small></span>
+         <ReferenceIcon name="chevron-down" size={17}/>
+       </button>
+       <div className="kmr-top-actions">
+         <button className="kmr-icon-btn" aria-label="Simpan ke Booklist" onClick={()=>{setBooklistVerse(null);setShowBooklist(true);}}><ReferenceIcon name="bookmark" filled={Boolean(bookmarked)}/></button>
+         <button className="kmr-icon-btn" aria-label="Pengaturan Mushaf, Tema dan Tampilan" onClick={()=>setShowSettings(true)}>Aa</button>
+       </div>
+     </div><div className="kmr-progress-track"><span style={{width:(currentPage/TOTAL_PAGES*100)+"%"}}/></div>
+   </header>
+   <div className="kmr-stage" onTouchStart={e=>{if(e.touches.length!==1)return;touchStart.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}}
+     onTouchEnd={e=>{const t=e.changedTouches[0];if(t)onSwipeEnd(t.clientX,t.clientY);}}>
+      <div className={"kmr-spread "+(secondPage?"is-double":"")}>
+        <MushafSheet page={currentPage} translation={display.translation} latin={display.latin} size={display.size} paper={display.paper} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select}/>
+        {secondPage&&<MushafSheet page={secondPage} translation={display.translation} latin={display.latin} size={display.size} paper={display.paper} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select} asSecond/>}
       </div>
-
-      {/* Item 10: Ayah Action Sheet */}
-      {actionAyah && (
-        <AyahActionSheet
-          ayah={actionAyah}
-          surahName={currentChapter.transliteration}
-          isBookmarked={isAyahBookmarked(actionAyah)}
-          isEnglish={isEnglish}
-          onClose={() => setActionAyah(null)}
-          onToggleBookmark={() => toggleAyahBookmark(actionAyah)}
-          onShowToast={showToast}
-        />
-      )}
-
-      {/* Settings Modal: Font size, translation, latin, 4 paper presets */}
-      {showPrefs && renderPortal(
-        <div className="backdrop" onClick={() => setShowPrefs(false)}>
-          <div
-            className="sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label={isEnglish ? "Reading settings" : "Pengaturan bacaan"}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="sheet-head">
-              <h2>{isEnglish ? "Quran display" : "Tampilan Al-Qur'an"}</h2>
-              <button
-                className="icon-btn"
-                type="button"
-                onClick={() => setShowPrefs(false)}
-                aria-label={isEnglish ? "Close" : "Tutup"}
-              >
-                <Icon name="x" size={18} />
-              </button>
-            </div>
-
-            {/* Item 10: 4 Paper Color Presets */}
-            <div className="setting-row">
-              <div>
-                <b>{isEnglish ? "Mushaf Paper" : "Kertas Mushaf"}</b>
-                <p>{isEnglish ? "Choose background tone" : "Pilihan warna kertas tilawah"}</p>
-              </div>
-              <div className="segmented" style={{ borderRadius: "999px", padding: "3px" }}>
-                {(Object.keys(PAPER_PRESETS) as PaperPresetKey[]).map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={paperPreset === key}
-                    onClick={() => setPaperPreset(key)}
-                    style={{
-                      borderRadius: "999px",
-                      padding: "6px 10px",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      background: paperPreset === key ? "var(--bg-panel)" : "transparent",
-                    }}
-                  >
-                    {PAPER_PRESETS[key].name}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="setting-row">
-              <div>
-                <b>{isEnglish ? "Show translation" : "Tampilkan terjemahan"}</b>
-                <p>{isEnglish ? "Displayed separately below page" : "Muncul terpisah di bawah halaman"}</p>
-              </div>
-              <input
-                className="switch"
-                type="checkbox"
-                checked={showTranslation}
-                onChange={(e) => setShowTranslation(e.currentTarget.checked)}
-              />
-            </div>
-
-            <div className="setting-row">
-              <div>
-                <b>{isEnglish ? "Show transliteration" : "Tampilkan Latin"}</b>
-                <p>{isEnglish ? "Off by default" : "Default mati"}</p>
-              </div>
-              <input
-                className="switch"
-                type="checkbox"
-                checked={showLatin}
-                onChange={(e) => setShowLatin(e.currentTarget.checked)}
-              />
-            </div>
-
-            <div className="setting-row">
-              <div>
-                <b>{isEnglish ? "Arabic text size" : "Ukuran teks Arab"}</b>
-              </div>
-              <div className="segmented" style={{ borderRadius: "999px", padding: "3px" }}>
-                {[95, 105, 120].map((sz, i) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    aria-pressed={fontScale === sz}
-                    onClick={() => setFontScale(sz)}
-                    style={{ borderRadius: "999px" }}
-                  >
-                    {["A\u2212", "A", "A+"][i]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <button
-              className="btn dark full mt20"
-              type="button"
-              onClick={() => setShowPrefs(false)}
-              style={{ borderRadius: "999px" }}
-            >
-              {isEnglish ? "Done" : "Selesai"}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* 3-Segment Navigation Modal: Page / Surah / Juz */}
-      {showNav && renderPortal(
-        <div className="backdrop" onClick={() => setShowNav(false)}>
-          <div
-            className="sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label={isEnglish ? "Quran Index" : "Indeks Al-Qur'an"}
-            onClick={(e) => e.stopPropagation()}
-            style={{ maxHeight: "85vh" }}
-          >
-            <div className="sheet-head">
-              <h2>{isEnglish ? "Jump to Content" : "Pindah Bacaan"}</h2>
-              <button
-                className="icon-btn"
-                type="button"
-                onClick={() => setShowNav(false)}
-                aria-label={isEnglish ? "Close" : "Tutup"}
-              >
-                <Icon name="x" size={18} />
-              </button>
-            </div>
-
-            {/* 3-Segment Selector */}
-            <div className="segmented" style={{ marginBottom: "16px", borderRadius: "999px", padding: "4px" }}>
-              <button
-                type="button"
-                aria-pressed={navTab === "page"}
-                onClick={() => setNavTab("page")}
-                style={{ borderRadius: "999px" }}
-              >
-                {isEnglish ? "Page" : "Halaman"}
-              </button>
-              <button
-                type="button"
-                aria-pressed={navTab === "surah"}
-                onClick={() => setNavTab("surah")}
-                style={{ borderRadius: "999px" }}
-              >
-                {isEnglish ? "Surah" : "Surah"}
-              </button>
-              <button
-                type="button"
-                aria-pressed={navTab === "juz"}
-                onClick={() => setNavTab("juz")}
-                style={{ borderRadius: "999px" }}
-              >
-                Juz
-              </button>
-            </div>
-
-            {navTab === "page" && (
-              <div>
-                <label className="field" htmlFor="readerJump">
-                  {isEnglish ? "Page number (1\u2013604)" : "Nomor halaman (1\u2013604)"}
-                  <input
-                    id="readerJump"
-                    className="input"
-                    type="number"
-                    inputMode="numeric"
-                    min="1"
-                    max="604"
-                    value={jumpInput}
-                    onChange={(e) => setJumpInput(e.currentTarget.value)}
-                    style={{ borderRadius: "12px" }}
-                  />
-                </label>
-                <button
-                  className="btn dark full mt12"
-                  type="button"
-                  style={{ borderRadius: "999px" }}
-                  onClick={() => {
-                    const p = parseInt(jumpInput, 10);
-                    if (p >= 1 && p <= 604) {
-                      changePage(p);
-                      setShowNav(false);
-                    }
-                  }}
-                >
-                  {isEnglish ? "Open page" : "Buka halaman"}
-                </button>
-              </div>
-            )}
-
-            {navTab === "surah" && (
-              <div>
-                <input
-                  type="search"
-                  className="input"
-                  placeholder={isEnglish ? "Search surah..." : "Cari surah..."}
-                  value={surahSearch}
-                  onChange={(e) => setSurahSearch(e.currentTarget.value)}
-                  style={{ marginBottom: "10px", borderRadius: "12px" }}
-                />
-                <div style={{ maxHeight: "350px", overflowY: "auto", display: "grid", gap: "6px" }}>
-                  {filteredChapters.map((ch) => (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      className="result-item"
-                      onClick={() => {
-                        changePage(ch.startPage || 1);
-                        setShowNav(false);
-                      }}
-                      style={{ borderRadius: "12px" }}
-                    >
-                      <div>
-                        <b>{ch.id}. {ch.transliteration}</b>
-                        <small>{ch.translation} &middot; {ch.totalVerses} ayat</small>
-                      </div>
-                      <span style={{ fontFamily: "serif", fontSize: "16px" }}>{ch.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {navTab === "juz" && (
-              <div style={{ maxHeight: "400px", overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "8px" }}>
-                {Array.from({ length: 30 }, (_, i) => i + 1).map((juzNo) => {
-                  const juzStart = [1, 22, 42, 62, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582][juzNo - 1] || 1;
-                  return (
-                    <button
-                      key={juzNo}
-                      type="button"
-                      className="result-item"
-                      onClick={() => {
-                        changePage(juzStart);
-                        setShowNav(false);
-                      }}
-                      style={{ borderRadius: "12px" }}
-                    >
-                      <b>Juz {juzNo}</b>
-                      <small>Hal. {juzStart}</small>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </section>
-  );
+   </div>
+   <div className="kmr-bottom-bar">
+      <div className="kmr-bottom-inner">
+       <div className="kmr-study-controls">
+         <button aria-pressed={display.translation} onClick={()=>updateDisplay({translation:!display.translation})}>Terjemah</button>
+         <button aria-pressed={display.latin} onClick={()=>updateDisplay({latin:!display.latin})}>Latin</button>
+         <button onClick={()=>setShowTafsir(true)}>Tafsir Lengkap</button>
+         <button disabled title="Audio belum dihubungkan ke sumber berlisensi" aria-label="Audio belum tersedia"><ReferenceIcon name="play" size={16}/> Audio</button>
+       </div>
+       <div className="kmr-page-controls">
+         <button className={"kmr-arrow "+(arrowSide==="left"?"active":"")} onClick={()=>flip(1,"left")} disabled={currentPage>=604} aria-label="Halaman berikutnya"><ReferenceIcon name="arrow-left"/></button>
+         <button className="kmr-page-selector" onClick={()=>setShowNav(true)} aria-label="Pilih posisi halaman"><PageBookIcon page={currentPage}/><b>{secondPage?currentPage+"–"+secondPage:currentPage} / 604</b></button>
+         <button className={"kmr-arrow "+(arrowSide==="right"?"active":"")} onClick={()=>flip(-1,"right")} disabled={currentPage<=1} aria-label="Halaman sebelumnya"><ReferenceIcon name="arrow-right"/></button>
+       </div>
+      </div>
+   </div>
+   {showNav&&overlay(<ReferenceNavigator onClose={()=>setShowNav(false)} onGo={go}/>)}
+   {showBooklist&&overlay(<ReferenceBooklistSheet page={booklistVerse?selectedPage:currentPage} verse={booklistVerse} onClose={()=>setShowBooklist(false)} onSaved={saved=>{
+     if(!booklistVerse){const b=new Set(state.bookmarkedPages||[]);if(saved)b.add(currentPage);else b.delete(currentPage);updateState({bookmarkedPages:[...b].sort((a,z)=>a-z)});}
+   }}/>)}
+   {showSettings&&overlay(<ReferenceSheet title="Pengaturan Mushaf" onClose={()=>setShowSettings(false)} className="kmr-settings">
+      <div className="kmr-settings-section"><label>Tema Kertas Bacaan</label><div className="kmr-themes">
+       {(["warm","light","dark"] as const).map(k=><button key={k} aria-pressed={display.paper===k} className={"theme-"+k} onClick={()=>updateDisplay({paper:k})}>{k==="warm"?"Krem Mushaf":k==="light"?"Terang":"Gelap"}</button>)}
+      </div></div>
+      <div className="kmr-settings-section"><div className="kmr-settings-label"><label>Ukuran Khat Arab</label><b>{display.size}px</b></div>
+       <div className="kmr-size-row"><button aria-label="Perkecil Khat" onClick={()=>updateDisplay({size:Math.max(22,display.size-2)})}>A-</button><span lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ</span><button aria-label="Perbesar Khat" onClick={()=>updateDisplay({size:Math.min(40,display.size+2)})}>A+</button></div>
+      </div>
+      <div className="kmr-settings-section kmr-desktop-setting"><div><b>Tampilan 2 Halaman Terbuka</b><small>Menampilkan 2 halaman mushaf berdampingan</small></div><button aria-pressed={display.spread} onClick={()=>updateDisplay({spread:!display.spread})}>{display.spread?"2 Halaman":"1 Halaman"}</button></div>
+   </ReferenceSheet>)}
+   {showAyah&&selected&&overlay(<ReferenceSheet title={`QS. ${getChapterMeta(selected.chapter)?.transliteration||selected.chapter} : ${selected.verse} · Hal. ${selectedPage}`} onClose={()=>setShowAyah(false)}>
+     <div className="kmr-ayah-details"><div className="kmr-ayah-box" lang="ar" dir="rtl">{selected.textUthmani}</div>
+      <label>Transliterasi Latin</label><p className="kmr-detail-latin">{selected.transliteration||"Transliterasi belum tersedia di sumber saat ini."}</p>
+      <label>Terjemahan</label><p>{selected.translationId||"Terjemahan belum tersedia di sumber saat ini."}</p>
+      <label>Tafsir Lengkap</label><p>Belum tersedia. Sumber tafsir belum diintegrasikan dan diverifikasi lisensinya.</p>
+     </div>
+     <div className="kmr-two-actions"><button className="kmr-btn primary" onClick={()=>complete(selected)}>Tandai Terakhir Baca</button><button className="kmr-btn" onClick={()=>{setBooklistVerse(selected);setShowAyah(false);setShowBooklist(true);}}>Simpan ke Booklist</button></div>
+   </ReferenceSheet>)}
+   {showTafsir&&overlay(<ReferenceSheet title="Tafsir Lengkap" onClose={()=>setShowTafsir(false)}>
+      <div className="kmr-ayah-details"><p>Belum tersedia. Konten tafsir tidak akan diisi dengan teks tiruan atau sumber yang belum diverifikasi hak penggunaannya.</p></div>
+   </ReferenceSheet>)}
+ </section>;
 };
-
 export default ReaderPage;

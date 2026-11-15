@@ -1,0 +1,6 @@
+# Khatmine application: NO PYTHON PACKAGE DEPENDENCIES.
+# The production repository is Bun/TypeScript/Preact/Astro/Capacitor.
+# Install app dependencies with: bun install
+# The optional official Anthropic Claude Code security-guidance plugin needs
+# Python >= 3.8 on PATH, but does not require a project pip requirements file.
+# Do not add npm packages or Cloudflare/Firebase credentials here.
