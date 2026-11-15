@@ -20,7 +20,7 @@
 | Booklist management | `ReferenceBooklistSheet` |
 | Mushaf paper themes and font scale | `ReaderPage` settings |
 
-Geometry, icon shape, content order and spacing are based on the HTML. Only color is mapped to Khatmine tokens. This **has not yet been certified screenshot-for-screenshot**.
+Geometry, icons, content order, typography and spacing are based on the HTML. Only color is mapped to Khatmine tokens. The existing GSAP dependency handles scoped 3D page-turn motion. This **has not yet been certified screenshot-for-screenshot**.
 
 ## Deliberate non-parity concerning source content
 

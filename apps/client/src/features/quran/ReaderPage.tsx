@@ -1,5 +1,6 @@
 import "./reference.css";
 import React,{useEffect,useRef,useState} from "react";
+import {gsap} from "gsap";
 import {createPortal} from "preact/compat";
 import {useNavigate} from "react-router-dom";
 import {CHAPTERS,getChapterMeta,getJuzNumber,getPageVerses,toArabicNumerals,TOTAL_PAGES,type AyahItem} from "@khatmine/domain";
@@ -76,6 +77,8 @@ export const ReaderPage:React.FC=()=>{
  const [selected,setSelected]=useState<AyahItem|null>(null),[selectedPage,setSelectedPage]=useState(currentPage);
  const [arrowSide,setArrowSide]=useState<"left"|"right">("left");
  const touchStart=useRef<{x:number;y:number}|null>(null);
+ const spreadRef=useRef<HTMLDivElement>(null);
+ const turningRef=useRef(false);
  const [desktop,setDesktop]=useState(()=>typeof window!=="undefined"&&window.innerWidth>=1024);
  const {uniqueKeys}=useReferenceBooklists();
  const verses=getPageVerses(currentPage);
@@ -84,16 +87,35 @@ export const ReaderPage:React.FC=()=>{
  const secondPage=display.spread&&desktop&&currentPage<604?currentPage+1:null;
  const bookmarked=state.bookmarkedPages?.includes(currentPage)||uniqueKeys.has("page-"+currentPage);
  const go=(page:number)=>updateState({readerPage:Math.max(1,Math.min(TOTAL_PAGES,page))});
- const flip=(delta:number,side:"left"|"right")=>{setArrowSide(side==="left"?"right":"left");go(currentPage+delta);};
+ const flip=(delta:number,side:"left"|"right")=>{
+   const next=currentPage+delta;
+   if(turningRef.current||next<1||next>TOTAL_PAGES)return;
+   setArrowSide(side==="left"?"right":"left");
+   const sheet=spreadRef.current?.querySelector(".kmr-mushaf-sheet") as HTMLElement|null;
+   if(!sheet||window.matchMedia("(prefers-reduced-motion: reduce)").matches){go(next);return;}
+   turningRef.current=true;
+   const angle=delta>0?-78:78;
+   const origin=delta>0?"left center":"right center";
+   gsap.to(sheet,{duration:.22,rotationY:angle,opacity:.35,transformOrigin:origin,ease:"power2.in",onComplete:()=>{
+     go(next);
+     requestAnimationFrame(()=>{
+       gsap.fromTo(sheet,{rotationY:-angle*.65,opacity:.4},{duration:.28,rotationY:0,opacity:1,ease:"power2.out",onComplete:()=>{
+         gsap.set(sheet,{clearProps:"transform,opacity,transformOrigin"});
+         turningRef.current=false;
+       }});
+     });
+   }});
+ };
  const select=(ayah:AyahItem,page:number)=>{setSelected(ayah);setSelectedPage(page);setShowAyah(true);};
  const complete=(ayah:AyahItem|null)=>{if(ayah){setSelected(ayah);setSelectedPage(currentPage);}showToast("Posisi membaca tersimpan");setShowAyah(false);};
  useEffect(()=>{
    try{localStorage.setItem("khatmine-ref-reader-display",JSON.stringify(display));}catch{}
  },[display]);
  useEffect(()=>{const f=()=>setDesktop(window.innerWidth>=1024);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
+ useEffect(()=>()=>{const sheets=spreadRef.current?.querySelectorAll(".kmr-mushaf-sheet");if(sheets)gsap.killTweensOf(sheets);},[]);
  useEffect(()=>{
    const key=(e:KeyboardEvent)=>{if(showNav||showSettings||showBooklist||showAyah||showTafsir||e.ctrlKey||e.altKey||e.metaKey||(e.target instanceof Element&&e.target.closest("input,button,textarea,[role=dialog]")))return;
-     if(e.key==="ArrowLeft"){e.preventDefault();flip(-1,"right");}if(e.key==="ArrowRight"){e.preventDefault();flip(1,"left");}};
+     if(e.key==="ArrowLeft"){e.preventDefault();flip(1,"left");}if(e.key==="ArrowRight"){e.preventDefault();flip(-1,"right");}};
    window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
  },[currentPage,showNav,showSettings,showBooklist,showAyah,showTafsir]);
  const updateDisplay=(patch:Partial<typeof display>)=>setDisplay(d=>({...d,...patch}));
@@ -117,7 +139,7 @@ export const ReaderPage:React.FC=()=>{
        </div>
      </div><div className="kmr-progress-track"><span style={{width:(currentPage/TOTAL_PAGES*100)+"%"}}/></div>
    </header>
-   <div className="kmr-stage" onTouchStart={e=>{if(e.touches.length!==1)return;touchStart.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}}
+   <div className="kmr-stage" ref={spreadRef} onTouchStart={e=>{if(e.touches.length!==1)return;touchStart.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}}
      onTouchEnd={e=>{const t=e.changedTouches[0];if(t)onSwipeEnd(t.clientX,t.clientY);}}>
       <div className={"kmr-spread "+(secondPage?"is-double":"")}>
         <MushafSheet page={currentPage} translation={display.translation} latin={display.latin} size={display.size} paper={display.paper} selected={selected?selected.chapter+":"+selected.verse:null} onSelect={select}/>

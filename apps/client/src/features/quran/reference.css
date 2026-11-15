@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap");
 /* Kitab + Mushaf reference port. All selectors are scoped to Kitab/Reader only.
    Geometry follows khatmine_mushaf_per_halaman_adaptive_reader (2).html.
    Color references Khatmine design tokens. No changes to global nav or other routes. */
