@@ -122,6 +122,20 @@
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
 
+## [0.0.7-alpha] - 2026-11-15
+
+**Tipe:** Perbaikan
+
+**Sumber:** Revisi iPhone Safari pada tab Mushaf, 15 November 2026
+
+**Perubahan:**
+- Applied reader-mode body class before paint to prevent initial application-shell flash when entering or leaving the immersive Mushaf.
+- Sync Safari `theme-color` to the active Light/Dark Mushaf canvas while reading, restoring the previous browser color after exit.
+- Ensure bottom sheets, buttons, text and modal surfaces inherit the current Mushaf appearance even when the global app appearance previously differed.
+- Maintained the same SVG verse markers, route split, no-emoji requirement, and floating dock geometry introduced in `0.0.6-alpha`.
+
+**Verifikasi:** GitHub Actions and physical iPhone Safari results are recorded separately; do not treat this alpha snapshot as production deployment.
+
 ## [0.0.6-alpha] - 2026-11-15
 
 Versioned development snapshot. Still alpha, not a production release or public acceptance. Baseline follows the previously documented `0.0.5` application history; the former root `3.0.0` package field was an architecture milestone label, not a coherent product release version.

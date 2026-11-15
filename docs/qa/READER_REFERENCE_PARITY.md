@@ -68,3 +68,10 @@ Source: /mnt/data/khatmine_mushaf_per_halaman_adaptive_reader (2).html and the i
 - [ ] SVG verse medallions frame Arabic numerals for 1, 22, 23 and three-digit verses with correct RTL behavior.
 - [ ] No Unicode emoji icons in the shipped reader controls; all icons are SVG and have descriptive labels.
 - [ ] Readers on iPhone Safari, Android Chrome, tablet and desktop show no clipping, overlapping icons or unreadable text.
+
+## 0.0.7-alpha color integration additions
+
+- [ ] Entering /quran avoids one-frame app-shell flash and keeps both floating bars attached to the viewport.
+- [ ] Safari address/navigation chrome uses light or dark `theme-color` while in Mushaf and restores previous value on exit.
+- [ ] Reader settings, Surah/Juz navigator, verse sheet and Booklist sheet all inherit the active Light/Dark paper palette.
+- [ ] Return to /kitab restores normal app appearance and four-tab dock without stale Mushaf CSS variables.

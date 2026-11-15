@@ -1,5 +1,5 @@
 import "./reference.css";
-import React,{useEffect,useRef,useState} from "react";
+import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {gsap} from "gsap";
 import {createPortal} from "preact/compat";
 import {useNavigate} from "react-router-dom";
@@ -131,13 +131,17 @@ export const MushafPage:React.FC=()=>{
    refresh();
    return ()=>observer.disconnect();
  },[]);
- useEffect(()=>{
+ useLayoutEffect(()=>{
    const root=document.documentElement;
+   const meta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+   const originalMeta=meta?.content;
    root.classList.add("mushaf-root");
    root.dataset.mushafTheme=paperTheme;
+   if(meta)meta.content=paperTheme==="dark"?"#101B14":"#F5F7F3";
    return ()=>{
      root.classList.remove("mushaf-root");
      delete root.dataset.mushafTheme;
+     if(meta&&originalMeta!==undefined)meta.content=originalMeta;
    };
  },[paperTheme]);
  useEffect(()=>{const f=()=>setDesktop(window.innerWidth>=1024);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);

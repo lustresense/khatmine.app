@@ -1,5 +1,5 @@
 import "../shared/styles/tokens.css";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AccountPage } from "../features/account";
 import { DashboardPage } from "../features/dashboard";
@@ -20,7 +20,7 @@ function AppShell() {
   const isReader = pathname === "/quran" || pathname.startsWith("/reader");
   const isProfile = pathname === "/account";
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle("reader-mode", isReader);
     document.body.classList.toggle("profile-mode", isProfile);
     return () => {

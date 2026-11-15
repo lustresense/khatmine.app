@@ -1,6 +1,6 @@
 # Khatmine
 
-Current development version `0.0.6-alpha` (not a production release). See [VERSION](VERSION), [Version policy](docs/architecture/VERSIONING.md), and [CHANGELOG](CHANGELOG.md). 
+Current development version `0.0.7-alpha` (not a production release). See [VERSION](VERSION), [Version policy](docs/architecture/VERSIONING.md), and [CHANGELOG](CHANGELOG.md). 
 
 > Agent instructions: [AGENTS.md](AGENTS.md). Security review tooling: [tools/plugins/security-guidance](tools/plugins/security-guidance/README.md). Current technical stack and package ownership: [docs/architecture/STACK_AND_BOUNDARIES.md](docs/architecture/STACK_AND_BOUNDARIES.md).
 

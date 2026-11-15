@@ -227,6 +227,12 @@ html.mushaf-root .kmr-study-controls button[aria-pressed="true"]{
  color:var(--kmr-color);
 }
 html.mushaf-root .kmr-sheet{
+ --bg-app:var(--kmr-canvas);--bg-panel:var(--kmr-preview-bg);
+ --text:var(--kmr-color);--text-2:color-mix(in srgb,var(--kmr-color) 75%,transparent);
+ --text-3:color-mix(in srgb,var(--kmr-color) 60%,transparent);
+ --border:var(--kmr-rule);--border-strong:var(--kmr-frame);
+ --accent:var(--kmr-medallion);--accent-soft:color-mix(in srgb,var(--kmr-medallion) 15%,transparent);
+ --accent-text:var(--kmr-color);--panel-dark:var(--kmr-color);--pd-text:var(--kmr-canvas);
  background:var(--kmr-canvas);color:var(--kmr-color);
 }
 html.mushaf-root .kmr-ayah-box{
