@@ -136,7 +136,7 @@
 - Extended `scripts/check-mushaf-ui.ts` to protect Back routing, directional slide transitions, and root background behavior. No data, authentication, or server API changes; no new dependencies.
 
 ### Verification
-- CI gate results are recorded in GitHub Actions for this commit, separately from physical Safari QA.
+- Automated CI **passed** on commit `0118d03`, [GitHub Actions run 43701202936](https://github.com/lustresense/khatmine.app/actions/runs/43701202936). Verified Bun dependency installation, `version:check`, `check:mushaf-ui`, TypeScript typecheck, domain/API tests, data boundary check, Astro site build and Preact client build.
 - Physical iPhone pull-to-refresh, overscroll color, slide feel, and navigation remain **unverified on device** until the running release is checked. Safari's browser-owned pull-to-refresh cannot be guaranteed to disappear via CSS.
 
 ## [0.0.7-alpha] - 2026-11-15

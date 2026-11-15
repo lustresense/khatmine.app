@@ -83,8 +83,10 @@ Source: user-supplied iPhone Safari screenshot `IMG_7115.png`, November 15, 2026
 
 ### Static and automated gates
 
-- [ ] `bun run check:mushaf-ui` confirms Back destination `/kitab`, up/down slide transforms and non-Mushaf root canvas.
-- [ ] `bun run version:check`, `bun run typecheck`, `bun run test:domain`, `bun run test:api`, `bun run check:data-boundary`, `bun run build:site`, `bun run build:client` pass on the final commit.
+- [x] `bun run check:mushaf-ui` confirms Back destination `/kitab`, up/down slide transforms and non-Mushaf root canvas.
+- [x] `bun run version:check`, `bun run typecheck`, `bun run test:domain`, `bun run test:api`, `bun run check:data-boundary`, `bun run build:site`, `bun run build:client` pass on the final commit.
+
+Automated evidence: [GitHub Actions run 43701202936](https://github.com/lustresense/khatmine.app/actions/runs/43701202936), code commit `0118d03`. Both checkboxes above refer to executed CI gates, not physical browser verification.
 
 ### Manual browser/device gates
 
