@@ -29,6 +29,23 @@ function AppShell() {
     };
   }, [isReader, isProfile]);
 
+  // Browser chrome matches the non-Mushaf page background in light/dark mode.
+  // MushafPage remains the owner of theme-color on /quran.
+  useLayoutEffect(() => {
+    if (isReader) return;
+    const root = document.documentElement;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) return;
+    const syncThemeColor = () => {
+      const canvas = getComputedStyle(root).getPropertyValue("--bg-app").trim();
+      if (canvas) meta.content = canvas;
+    };
+    syncThemeColor();
+    const observer = new MutationObserver(syncThemeColor);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, [isReader]);
+
   useEffect(() => {
     const handleOpen = () => setSettingsOpen(true);
     window.addEventListener("khatmine:openSettingsDrawer", handleOpen);

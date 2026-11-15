@@ -197,7 +197,7 @@ export const MushafPage:React.FC=()=>{
  return <section className={"kmr kmr-paper-"+paperTheme} data-paper={paperTheme} aria-label="Mushaf Al-Qur'an">
    <header className={"kmr-topbar"+(chromeVisible?"":" is-hidden")}>
      <div className="kmr-topbar-row">
-       <button className="kmr-back" onClick={()=>navigate("/quran")} aria-label="Kembali ke Kitab"><ReferenceIcon name="arrow-left"/><span>Kitab</span></button>
+       <button type="button" className="kmr-back" onClick={()=>navigate("/kitab")} aria-label="Kembali ke Kitab"><ReferenceIcon name="arrow-left"/><span>Kitab</span></button>
        <button className="kmr-title-pill" onClick={()=>setShowNav(true)} aria-label="Pilih Surah, Halaman atau Juz">
          <span><b>{firstChapter?.transliteration||"Al-Qur'an"}{secondPage?" ("+currentPage+"–"+secondPage+")":""}</b><small>Juz {getJuzNumber(currentPage)} · Hal. {currentPage} / 604</small></span>
          <ReferenceIcon name="chevron-down" size={17}/>

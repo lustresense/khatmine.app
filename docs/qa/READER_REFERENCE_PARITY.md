@@ -75,3 +75,24 @@ Source: /mnt/data/khatmine_mushaf_per_halaman_adaptive_reader (2).html and the i
 - [ ] Safari address/navigation chrome uses light or dark `theme-color` while in Mushaf and restores previous value on exit.
 - [ ] Reader settings, Surah/Juz navigator, verse sheet and Booklist sheet all inherit the active Light/Dark paper palette.
 - [ ] Return to /kitab restores normal app appearance and four-tab dock without stale Mushaf CSS variables.
+
+
+## 0.0.8-alpha Back, floating slide and general Safari overscroll
+
+Source: user-supplied iPhone Safari screenshot `IMG_7115.png`, November 15, 2026. Scope: Mushaf navigation / scroll controls and root background for other routes. The previous accepted layout is unchanged.
+
+### Static and automated gates
+
+- [ ] `bun run check:mushaf-ui` confirms Back destination `/kitab`, up/down slide transforms and non-Mushaf root canvas.
+- [ ] `bun run version:check`, `bun run typecheck`, `bun run test:domain`, `bun run test:api`, `bun run check:data-boundary`, `bun run build:site`, `bun run build:client` pass on the final commit.
+
+### Manual browser/device gates
+
+- [ ] On physical iPhone Safari, tap Mushaf Back and verify `/kitab` appears with the 4-tab dock.
+- [ ] On Mushaf, scroll down and verify header exits *upwards* and dock exits *downwards* with visible motion. Scroll upward to verify the reverse; controls must not intercept touches while hidden.
+- [ ] On Beranda, Jadwal, Kitab, Salat and Profil, confirm the top and bottom overscroll region follows the active Light/Dark page canvas without a contrasting white slab.
+- [ ] Native Safari pull-to-refresh spinner may remain browser-controlled; ensure application content doesn't reveal a white root canvas when rubber-banding.
+- [ ] In Light/Dark and language ID/EN, check 320/360/390/430/768/1024/1280px, modal scroll, standard vertical scroll, keyboard focus and reduced-motion behavior.
+- [ ] Confirm no regression to user data, bookmarks, offline progress or the Kitab design.
+
+Security review follows `AGENTS.md` and `docs/security/SECURITY_REVIEW_WORKFLOW.md`. No real-user identity or authorization claim is inferred from UI smoke tests.

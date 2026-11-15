@@ -686,3 +686,21 @@ body.profile-mode .toast {bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   gap: 3px;
   white-space: nowrap;
 }
+
+
+/* Global iOS/Android scroll boundary: preserve scrolling, paint Safari's root
+   overscroll region in the active theme rather than the default white. */
+html{
+  min-height:100%;
+  background-color:var(--bg-app);
+  overscroll-behavior-y:none;
+}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  overscroll-behavior-y:none;
+}
+/* Keep the approved mesh artwork without iOS fixed-background paint gaps. */
+@supports (-webkit-touch-callout:none){
+  body:not(.reader-mode){background-attachment:scroll}
+}

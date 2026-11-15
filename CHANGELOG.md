@@ -122,6 +122,23 @@
 - Repo restructured to branch `can` from `lustresense/khatmine.app`
 - Tunnel config consolidated to WSL host (config-moments.yml)
 
+## [0.0.8-alpha] - 2026-11-15
+
+**Tipe:** Perbaikan
+**Sumber:** Owner report, iPhone Safari screenshot `IMG_7115.png`
+**Status:** Implemented in branch `can`. Not deployed or visually certified on a physical iPhone.
+
+### Implemented
+- Fixed the Mushaf upper-left Back button: `/quran` now navigates to `/kitab`, rather than navigating back to the current page.
+- Animated the *existing* floating header upward and reading dock downward when hidden; reverse slides restore them during upward scroll. Deferred `visibility:hidden` until transitions complete to avoid an instant disappearance, while blocking pointer events immediately.
+- Matched the root HTML canvas to Khatmine's active Light/Dark `--bg-app` for **all routes**, applied root/body overscroll boundaries, and avoided fixed background painting gaps on touch-based Safari without blocking ordinary document scrolling.
+- Synchronized non-Mushaf browser `theme-color` with the active theme. Mushaf retains its own browser theme-color logic.
+- Extended `scripts/check-mushaf-ui.ts` to protect Back routing, directional slide transitions, and root background behavior. No data, authentication, or server API changes; no new dependencies.
+
+### Verification
+- CI gate results are recorded in GitHub Actions for this commit, separately from physical Safari QA.
+- Physical iPhone pull-to-refresh, overscroll color, slide feel, and navigation remain **unverified on device** until the running release is checked. Safari's browser-owned pull-to-refresh cannot be guaranteed to disappear via CSS.
+
 ## [0.0.7-alpha] - 2026-11-15
 
 **Tipe:** Perbaikan

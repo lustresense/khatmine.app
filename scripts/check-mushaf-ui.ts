@@ -3,12 +3,13 @@ import { readFile,readdir } from "node:fs/promises";
 import {resolve,join} from "node:path";
 const root=resolve(import.meta.dir,"..");
 const content=(path:string)=>readFile(resolve(root,path),"utf8");
-const [shell,bar,reader,css,icons]=await Promise.all([
+const [shell,bar,reader,css,icons,globalStyles]=await Promise.all([
  content("apps/client/src/app/AstroApp.tsx"),
  content("apps/client/src/shared/components/ui/BottomTabBar.tsx"),
  content("apps/client/src/features/quran/MushafPage.tsx"),
  content("apps/client/src/features/quran/reference.css"),
- content("apps/client/src/features/quran/reference-ui.tsx")
+ content("apps/client/src/features/quran/reference-ui.tsx"),
+ content("apps/client/src/shared/styles/tokens.css")
 ]);
 const checks:Record<string,boolean>={
  bookshelfRoute:shell.includes('path="/kitab" element={<KitabPage'),
@@ -22,7 +23,11 @@ const checks:Record<string,boolean>={
  viewportCanvas:css.includes('html.mushaf-root[data-mushaf-theme="light"]')&&css.includes('html.mushaf-root[data-mushaf-theme="dark"]'),
  justTwoThemes:!reader.includes('"warm"')&&!css.includes(".theme-warm"),
  svgVerseNumbers:icons.includes("export function AyahMedallion")&&reader.includes("<AyahMedallion"),
- scrollHide:reader.includes("setChromeVisible(false)")&&reader.includes("setChromeVisible(true)")
+ scrollHide:reader.includes("setChromeVisible(false)")&&reader.includes("setChromeVisible(true)"),
+ backToKitab:reader.includes('className="kmr-back" onClick={()=>navigate("/kitab")}')&&!reader.includes('className="kmr-back" onClick={()=>navigate("/quran")}'),
+ slidingTop:css.includes("calc(-100% - 36px)")&&css.includes("visibility 0s linear .34s"),
+ slidingBottom:css.includes("calc(100% + 44px + env(safe-area-inset-bottom,0px))"),
+ rootedOverscroll:globalStyles.includes("overscroll-behavior-y:none")&&globalStyles.includes("background-color:var(--bg-app)")
 };
 const emojiPattern=/[\p{Extended_Pictographic}]/u;
 const emojiSources:string[]=[];
