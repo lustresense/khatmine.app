@@ -5,10 +5,20 @@
 ### Status
 - **Full-app correction IN_PROGRESS** — this is not a public release acceptance. The 0.0.5 entry below documents claimed features that have known defects currently being corrected. No version bump; no release.
 
+### Architecture V3 Decision (Approved 2026-11-15)
+- **Decision recorded; code migration pending.** Approved the two-public-host monorepo design: `domain.com` hosts the marketing website and `app.domain.com` hosts the product app. These are illustrative hostname placeholders, **not configured DNS or a deployed release**.
+- **Deployable boundaries (target):** `apps/site` for the public Astro website; `apps/client` for the existing Preact + Vite + Capacitor application (web, Android, iOS); `apps/api` for the Bun HTTP API backed by PostgreSQL. All three belong under `apps/`; no separate landing-page repository is required.
+- **Routing (target):** Keep the marketing website independent of user auth and application state. Its primary CTA navigates to `https://app.domain.com/`. App clients use same-origin `/api/*` proxied to a private Bun origin; do not share auth cookies across subdomains by default.
+- **Shared code (target):** Preserve `packages/domain`, `packages/contracts`, and `packages/platform`; introduce `packages/design` only for reusable presentation assets and tokens. Extract public landing components out of `apps/client/src/features/landing` incrementally, with visual and functional parity tests.
+- **Repository organization (target):** Consolidate external Git-linked sources under `data/github/` and quarantined Mushaf Makkah/Azkar research under `data/scraping/`, with provenance, license and release manifests. Use `automation/`, `proto-html/`, `deploy/`, `docs/`, and `legacy/` for their distinct responsibilities; preserve the old React/Vite + Google Apps Script app until its dependencies are audited.
+- **Security (approved design, not yet enabled):** Adopt Anthropic's official Claude Code `security-guidance` for development reviews with a project-specific `.claude/claude-security-guidance.md` policy, **plus** independent CI, secret/dependency scans, auth and IDOR tests, API validation, CSP/Permissions-Policy review, DB/TLS checks, and deployment security gates. This plugin is not a runtime firewall or proof of application security.
+- **Migration constraints:** No rewrite of the active product stack, no automatic promotion of scraped assets, no deletion of gitlinks or legacy code before verification, and no Crux/Rust migration at this stage.
+- **Implementation status at approval:** `apps/site`, new hostname routing, folder moves, CI security workflows, Claude Code plugin installation, and production cutover have **not** been implemented or verified by this decision. The existing `can` runtime and release gates remain unchanged. No version bump or deployment.
+
 ### Remaining Release Gates
 - Real Google OAuth, account sync, production database/TLS, physical Safari and Capacitor are not verified; DELETE profile returns 405.
 - Full prototype parity and independent security review remain open; no absolute security or zero-bug claim.
-- Dalang acceptance remains blocked by commit requirement and VM/WSL execution mismatch; no commit or deploy performed.
+- Dalang application acceptance remains blocked by the unresolved VM/WSL execution mismatch and its release-specific commit requirements. Recording an architecture decision is not app acceptance or deployment.
 
 ### Documentation & Bun Tooling Modernization (2026-11-12)
 - **Monorepo Architecture & README**: Completely rewrote root `README.md` to document the unified Preact + Capacitor + Bun monorepo architecture, script workflows, and systemd service deployment.
