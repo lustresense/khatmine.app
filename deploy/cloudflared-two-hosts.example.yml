@@ -1,0 +1,10 @@
+# EXAMPLE ONLY; do not use until the real hostname and tunnel credentials are configured.
+# This document deliberately does NOT include a tunnel UUID or credentials-file path.
+ingress:
+  - hostname: domain.com
+    service: http://127.0.0.1:4322
+  - hostname: www.domain.com
+    service: http://127.0.0.1:4322
+  - hostname: app.domain.com
+    service: http://127.0.0.1:4321
+  - service: http_status:404

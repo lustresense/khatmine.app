@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "notice": "Inventory is provisional. No scraping assets have release approval.",
+  "sources": [
+    {"id":"quran-json","currentPath":"khatmine-data/quran-json","targetPath":"data/github/quran-json","kind":"gitlink","status":"existing-path-maintained","releaseApproved":false,"verification":"upstream-license-and-remote-pending"},
+    {"id":"adhan-js","currentPath":"khatmine-data/adhan-js","targetPath":"data/github/adhan-js","kind":"gitlink","status":"existing-path-maintained","releaseApproved":false,"verification":"upstream-license-and-remote-pending"},
+    {"id":"mushafmakkah-research","currentPath":"khatmine-datascrapping/mushaf","targetPath":"data/scraping/mushafmakkah","kind":"scraped-research","status":"quarantined-in-place","releaseApproved":false,"verification":"rights-pending"},
+    {"id":"azkar-research","currentPath":"khatmine-datascrapping/azkar","targetPath":"data/scraping/azkar","kind":"scraped-research","status":"quarantined-in-place","releaseApproved":false,"verification":"rights-pending"}
+  ]
+}

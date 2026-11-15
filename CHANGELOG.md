@@ -5,6 +5,24 @@
 ### Status
 - **Full-app correction IN_PROGRESS** — this is not a public release acceptance. The 0.0.5 entry below documents claimed features that have known defects currently being corrected. No version bump; no release.
 
+### Architecture V3 Implementation (2026-11-15, in branch `can`)
+
+#### Added
+- Added independent `apps/site` public Astro static website with dedicated layout, responsive landing, SEO metadata, CTA to separately configurable `PUBLIC_APP_URL`, and build/preview commands.
+- Added Bun `scripts/serve-site.ts` serving site output on loopback port 4322, distinct from the existing app on port 4321 and private API on port 4000.
+- Added staged `deploy/cloudflared-two-hosts.example.yml`, deployment and rollback runbook, explicit architecture documentation, data provenance/readiness manifest, and restricted scraping usage policy.
+- Added project-specific `.claude/claude-security-guidance.md`, installation caveats, and CI workflow plus automated application-source research-data boundary check.
+
+#### Changed
+- Updated root `package.json` scripts for separate site and app development/builds, preserving existing app/API commands.
+- Updated root `README.md` with actual code boundaries, operational commands, and clearly marked rollout status.
+
+#### Migration status / not yet done
+- No DNS or Cloudflare production cutover, no site design parity certification, no plugin installation, and no security audit completion.
+- Existing `apps/client`, `apps/api`, root Cloudflare config, Quran loader, `khatmine/`, `khatmine-data/`, `khatmine-datascrapping/`, `khatmine-automation/` and `proto/` remain intact. Large asset and gitlink moves require a separate verified migration.
+- New site dependencies and CI/build/test results must be verified in a clean installation before release. Root `bun.lock` must be regenerated and reviewed after adding Astro.
+- No release/version bump; production behavior is intentionally unchanged.
+
 ### Architecture V3 Decision (Approved 2026-11-15)
 - **Decision recorded; code migration pending.** Approved the two-public-host monorepo design: `domain.com` hosts the marketing website and `app.domain.com` hosts the product app. These are illustrative hostname placeholders, **not configured DNS or a deployed release**.
 - **Deployable boundaries (target):** `apps/site` for the public Astro website; `apps/client` for the existing Preact + Vite + Capacitor application (web, Android, iOS); `apps/api` for the Bun HTTP API backed by PostgreSQL. All three belong under `apps/`; no separate landing-page repository is required.
