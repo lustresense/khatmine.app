@@ -20,6 +20,7 @@
 #### Migration status / not yet done
 - No DNS or Cloudflare production cutover, no site design parity certification, no plugin installation, and no security audit completion.
 - Existing `apps/client`, `apps/api`, root Cloudflare config, Quran loader, `khatmine/`, `khatmine-data/`, `khatmine-datascrapping/`, `khatmine-automation/` and `proto/` remain intact. Large asset and gitlink moves require a separate verified migration.
+- Restored `.gitmodules` for the two original gitlinks after checking their tracked commit SHAs exist in the respective upstream repositories; configured CI checkout to fetch them. Actual clean checkout and build remain unverified.
 - New site dependencies and CI/build/test results must be verified in a clean installation before release. Root `bun.lock` must be regenerated and reviewed after adding Astro.
 - No release/version bump; production behavior is intentionally unchanged.
 

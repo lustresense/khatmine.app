@@ -47,3 +47,7 @@ The above app split, site scaffold, root scripts, and security policy are actual
 6. Only after functional equivalence is verified, archive or move legacy code and research data in small reviewable commits.
 
 Security guidance: `.claude/claude-security-guidance.md`, `docs/security/README.md`.
+
+### Submodule repair (2026-11-15)
+
+Restored root `.gitmodules` to map existing `khatmine-data/quran-json` to `https://github.com/risan/quran-json.git` at `6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123`, and `khatmine-data/adhan-js` to `https://github.com/batoulapps/adhan-js.git` at `e779a32a9bb9c7849c7612b0bdbdf8cbad60b080`. Upstream commit SHA lookup succeeded. CI checkout now requests submodules, but clean checkout and full build still need a workflow run to verify.
