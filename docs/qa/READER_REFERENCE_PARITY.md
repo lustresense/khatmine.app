@@ -55,4 +55,4 @@ The above checks passed on the base TSX port commit; the follow-up saved-ayah pa
 - [ ] Visible keyboard focus and reduced-motion preference remain supported.
 - [ ] Repeat in light/dark and warm/light/dark paper styles with navigator, bookmark, tafsir and settings sheets.
 
-Source reviewed: https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop-layoutmobile and its required `antislop.md` core. These checks are not considered visually passed until screenshot and interaction evidence exists.
+Source reviewed: https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop-layoutmobile and its required `antislop.md` core. Automated verification on commit `cfb5709` [Actions run 43693933289](https://github.com/lustresense/khatmine.app/actions/runs/43693933289) passed typecheck, tests, and builds. These controls remain visually unverified until screenshot and interaction evidence exists.

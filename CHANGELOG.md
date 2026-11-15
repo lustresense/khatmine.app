@@ -12,7 +12,8 @@
 - Applied relevant [antislop-layoutmobile](https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop-layoutmobile) rules. The upstream skill was reviewed, not vendored or installed. No Quran content, theme preference, API, authentication or backend changes.
 
 #### Verification
-- Source changes are committed to `can`. CI build/typecheck results and actual device screenshots must be recorded separately; none are asserted by this entry.
+- [GitHub Actions run 43693933289](https://github.com/lustresense/khatmine.app/actions/runs/43693933289) passed dependency install, TypeScript typecheck, domain/API tests, data-boundary check, Astro site build, and Preact client build for commit `cfb5709`.
+- Physical-device, screenshot-based overlap, and interactive scroll-direction tests have **not** been run as part of this CI result and remain QA gates before release.
 
 
 ### Status
