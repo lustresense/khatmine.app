@@ -97,3 +97,5 @@ The previous root README architecture (one client only) is superseded by this bo
 - `/reader`: legacy URL redirect to `/quran`.
 
 Light and Dark appearance are shared with Khatmine's existing automatic Dhuha/Maghrib preference; no additional cream paper option exists. The reference UI's Arabic verse medallions are SVG (no emoji icons). See `docs/qa/READER_REFERENCE_PARITY.md`.
+
+<!-- github-mcp test: author check -->
