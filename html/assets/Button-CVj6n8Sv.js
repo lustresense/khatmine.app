@@ -1,0 +1,1 @@
+import{u}from"./MpaShell-DE-thVZw.js";const c=({variant:o="default",size:t="default",block:n=!1,className:l="",children:s,...e})=>{const a=["btn",o==="ink"?"ink":"",t==="sm"?"sm":t==="lg"?"lg":"",n?"block":"",l].filter(Boolean).join(" ");return u("button",{type:"button",className:a,...e,children:s})};export{c as B};
