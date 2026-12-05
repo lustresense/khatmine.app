@@ -1,1 +1,0 @@
-import{u as s}from"./MpaShell-DE-thVZw.js";const l=({size:e="default",badgeCount:t,className:n="",children:o,...r})=>{const a=["ibtn",e==="sm"?"sm":"",n].filter(Boolean).join(" ");return s("button",{type:"button",className:a,...r,children:[o,typeof t=="number"&&t>0&&s("span",{className:"badge",children:t})]})};export{l as I};

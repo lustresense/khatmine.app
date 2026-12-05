@@ -1,23 +1,27 @@
-import { mkdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { build } from "vite";
+import preact from "@preact/preset-vite";
 
 const ROOT = resolve(import.meta.dir, "..");
 const CLIENT_SRC = resolve(ROOT, "apps/client/src");
 const CLIENT_PUBLIC = resolve(ROOT, "apps/client/public");
 const DOMAIN_ENTRY = resolve(ROOT, "packages/domain/src/index.ts");
+const CHAPTERS_JSON = resolve(ROOT, "data/github/quran-json/data/tanzil/chapters.json");
+const QURAN_JSON = resolve(ROOT, "data/github/quran-json/data/kemenag/quran.json");
 const OUT_DIR = resolve(ROOT, "html");
 const STAGING = "/tmp/khatmine-mpa-staging";
 
 const PAGES = [
-  { name: "dashboard", title: "Khatmine - Beranda", importPath: `${CLIENT_SRC}/features/dashboard`, symbol: "DashboardPage" },
-  { name: "schedule", title: "Khatmine - Jadwal", importPath: `${CLIENT_SRC}/features/schedule`, symbol: "SchedulePage" },
-  { name: "kitab", title: "Khatmine - Kitab", importPath: `${CLIENT_SRC}/features/quran`, symbol: "KitabPage" },
-  { name: "quran", title: "Khatmine - Mushaf", importPath: `${CLIENT_SRC}/features/quran`, symbol: "MushafPage" },
-  { name: "prayer", title: "Khatmine - Salat", importPath: `${CLIENT_SRC}/features/prayer`, symbol: "PrayerPage" },
-  { name: "account", title: "Khatmine - Akun", importPath: `${CLIENT_SRC}/features/account`, symbol: "AccountPage" },
-  { name: "posisi", title: "Khatmine - Posisi", importPath: `${CLIENT_SRC}/features/onboarding`, symbol: "PosisiStep" },
-  { name: "target", title: "Khatmine - Target", importPath: `${CLIENT_SRC}/features/onboarding`, symbol: "TargetStep" },
-  { name: "jadwal", title: "Khatmine - Jadwal Target", importPath: `${CLIENT_SRC}/features/onboarding`, symbol: "JadwalStep" },
+  { name: "dashboard", title: "Khatmine", importPath: `${CLIENT_SRC}/features/dashboard`, symbol: "DashboardPage", needsQuranData: false },
+  { name: "schedule", title: "Khatmine - Jadwal", importPath: `${CLIENT_SRC}/features/schedule`, symbol: "SchedulePage", needsQuranData: false },
+  { name: "kitab", title: "Khatmine - Kitab", importPath: `${CLIENT_SRC}/features/quran`, symbol: "KitabPage", needsQuranData: true },
+  { name: "quran", title: "Khatmine - Mushaf", importPath: `${CLIENT_SRC}/features/quran`, symbol: "MushafPage", needsQuranData: true },
+  { name: "prayer", title: "Khatmine - Salat", importPath: `${CLIENT_SRC}/features/prayer`, symbol: "PrayerPage", needsQuranData: false },
+  { name: "account", title: "Khatmine - Akun", importPath: `${CLIENT_SRC}/features/account`, symbol: "AccountPage", needsQuranData: false },
+  { name: "posisi", title: "Khatmine - Posisi", importPath: `${CLIENT_SRC}/features/onboarding`, symbol: "PosisiStep", needsQuranData: false },
+  { name: "target", title: "Khatmine - Target", importPath: `${CLIENT_SRC}/features/onboarding`, symbol: "TargetStep", needsQuranData: false },
+  { name: "jadwal", title: "Khatmine - Jadwal Target", importPath: `${CLIENT_SRC}/features/onboarding`, symbol: "JadwalStep", needsQuranData: false },
 ];
 
 rmSync(STAGING, { recursive: true, force: true });
@@ -191,18 +195,49 @@ export function MpaShell({ children }: { children: React.ReactNode }) {
   "utf8",
 );
 
-const inputs: Record<string, string> = {};
+rmSync(OUT_DIR, { recursive: true, force: true });
+mkdirSync(`${OUT_DIR}/assets`, { recursive: true });
+cpSync(`${CLIENT_PUBLIC}/fonts`, `${OUT_DIR}/fonts`, { recursive: true });
+
+// Emit shared classic script for Quran data (loaded only by kitab.html & quran.html)
+const chaptersRaw = readFileSync(CHAPTERS_JSON, "utf8").trim();
+const quranRaw = readFileSync(QURAN_JSON, "utf8").trim();
+writeFileSync(
+  `${OUT_DIR}/assets/quran-data.js`,
+  `window.__KHATMINE_CHAPTERS__=${chaptersRaw};window.__KHATMINE_QURAN__=${quranRaw};\n`,
+  "utf8",
+);
+
+const mpaPlugin = {
+  name: "khatmine-mpa-classic",
+  enforce: "pre" as const,
+  resolveId(source: string) {
+    if (source.endsWith("tanzil/chapters.json")) return "\0khatmine-chapters.js";
+    if (source.endsWith("kemenag/quran.json")) return "\0khatmine-quran.js";
+    return null;
+  },
+  load(id: string) {
+    if (id === "\0khatmine-chapters.js") {
+      return "export default (typeof window !== \"undefined\" ? window.__KHATMINE_CHAPTERS__ : {});";
+    }
+    if (id === "\0khatmine-quran.js") {
+      return "export default (typeof window !== \"undefined\" ? window.__KHATMINE_QURAN__ : {});";
+    }
+    return null;
+  },
+  transform(code: string, id: string) {
+    if (id.endsWith("tokens.css")) {
+      return {
+        code: code.replace(/url\((["\x27]?)\/fonts\//g, "url($1../fonts/"),
+        map: null,
+      };
+    }
+    return null;
+  },
+};
+
 for (const page of PAGES) {
-  const htmlPath = `${STAGING}/${page.name}.html`;
   const entryPath = `${STAGING}/entry-${page.name}.tsx`;
-  inputs[page.name] = htmlPath;
-
-  writeFileSync(
-    htmlPath,
-    `<!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#f8f6f0"/><title>${page.title}</title></head><body><div id="root"></div><script type="module" src="./entry-${page.name}.tsx"></script></body></html>\n`,
-    "utf8",
-  );
-
   writeFileSync(
     entryPath,
     `import { render } from "preact";
@@ -220,61 +255,61 @@ render(
 `,
     "utf8",
   );
-}
 
-writeFileSync(
-  `${STAGING}/vite.config.mpa.mjs`,
-  `import { defineConfig } from "${ROOT}/node_modules/vite/dist/node/index.js";
-import preact from "${ROOT}/node_modules/@preact/preset-vite/dist/esm/index.mjs";
-
-const relativeFontsPlugin = {
-  name: "khatmine-relative-fonts",
-  transform(code, id) {
-    if (id.endsWith("tokens.css")) {
-      return {
-        code: code.replaceAll("url(\x27/fonts/", "url(\x27../fonts/").replaceAll(\x27url("/fonts/\x27, \x27url("../fonts/\x27),
-        map: null,
-      };
-    }
-    return null;
-  },
-};
-
-export default defineConfig({
-  root: "${STAGING}",
-  publicDir: "${CLIENT_PUBLIC}",
-  base: "./",
-  plugins: [preact(), relativeFontsPlugin],
-  resolve: {
-    alias: [
-      { find: /^react$/, replacement: "${ROOT}/node_modules/preact/compat/dist/compat.mjs" },
-      { find: /^react-dom$/, replacement: "${ROOT}/node_modules/preact/compat/dist/compat.mjs" },
-      { find: /^react-dom\\/client$/, replacement: "${ROOT}/node_modules/preact/compat/dist/compat.mjs" },
-      { find: /^react\\/jsx-runtime$/, replacement: "${ROOT}/node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs" },
-      { find: /^react-router-dom$/, replacement: "${STAGING}/mpa-router.tsx" },
-      { find: "@", replacement: "${CLIENT_SRC}" },
-      { find: "@khatmine/domain", replacement: "${DOMAIN_ENTRY}" },
-    ],
-  },
-  build: {
-    outDir: "${OUT_DIR}",
-    emptyOutDir: true,
-    rollupOptions: {
-      input: ${JSON.stringify(inputs, null, 2)},
+  const pageOut = `${STAGING}/out-${page.name}`;
+  await build({
+    configFile: false,
+    logLevel: "warn",
+    root: STAGING,
+    publicDir: false,
+    base: "./",
+    plugins: [preact(), mpaPlugin],
+    resolve: {
+      alias: [
+        { find: /^react$/, replacement: `${ROOT}/node_modules/preact/compat/dist/compat.mjs` },
+        { find: /^react-dom$/, replacement: `${ROOT}/node_modules/preact/compat/dist/compat.mjs` },
+        { find: /^react-dom\/client$/, replacement: `${ROOT}/node_modules/preact/compat/dist/compat.mjs` },
+        { find: /^react\/jsx-runtime$/, replacement: `${ROOT}/node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs` },
+        { find: /^react-router-dom$/, replacement: `${STAGING}/mpa-router.tsx` },
+        { find: "@", replacement: CLIENT_SRC },
+        { find: "@khatmine/domain", replacement: DOMAIN_ENTRY },
+      ],
     },
-  },
-});
-`,
-  "utf8",
-);
+    build: {
+      outDir: pageOut,
+      emptyOutDir: true,
+      cssCodeSplit: false,
+      assetsInlineLimit: 0,
+      lib: {
+        entry: entryPath,
+        name: `KhatminePage_${page.name}`,
+        formats: ["iife"],
+        fileName: () => `${page.name}.js`,
+        cssFileName: page.name,
+      },
+      rollupOptions: {
+        output: {
+          inlineDynamicImports: true,
+          assetFileNames: `${page.name}[extname]`,
+        },
+      },
+    },
+  });
 
-const proc = Bun.spawnSync(["npx", "vite", "build", "--config", `${STAGING}/vite.config.mpa.mjs`], {
-  cwd: ROOT,
-  stdout: "inherit",
-  stderr: "inherit",
-});
-if (proc.exitCode !== 0) {
-  process.exit(proc.exitCode);
+  cpSync(`${pageOut}/${page.name}.js`, `${OUT_DIR}/assets/${page.name}.js`);
+  const cssFile = `${pageOut}/${page.name}.css`;
+  let cssTag = "";
+  try {
+    cpSync(cssFile, `${OUT_DIR}/assets/${page.name}.css`);
+    cssTag = `<link rel="stylesheet" href="./assets/${page.name}.css"/>`;
+  } catch {}
+
+  const quranTag = `<script defer src="./assets/quran-data.js"></script>`;
+  writeFileSync(
+    `${OUT_DIR}/${page.name}.html`,
+    `<!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#f8f6f0"/><title>${page.title}</title>${cssTag}${quranTag}<script defer src="./assets/${page.name}.js"></script></head><body><div id="root"></div></body></html>\n`,
+    "utf8",
+  );
 }
 
 writeFileSync(
@@ -290,4 +325,4 @@ writeFileSync(
 );
 
 rmSync(STAGING, { recursive: true, force: true });
-console.log("Built multi-page HTML folder at", OUT_DIR);
+console.log("Built file://-ready classic IIFE multi-page HTML folder at", OUT_DIR);
