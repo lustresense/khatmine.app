@@ -1,0 +1,42 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Khatmine - Khatam Planner',
+  description = 'Khatmine - Khatam Planner. Jadwalkan khatam kamu, mulai dari titik mana pun kamu berdiri sekarang.',
+} = Astro.props;
+import '../shared/styles/tokens.css';
+---
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <script is:inline>
+      (() => {
+        let theme = null;
+        let language = 'id';
+        try {
+          theme = localStorage.getItem('khatmine-theme') || localStorage.getItem('khatmine_theme');
+          language = localStorage.getItem('khatmine-lang') || localStorage.getItem('khatmine_lang') || 'id';
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.add('js');
+        document.documentElement.lang = language === 'en' ? 'en' : 'id';
+      })();
+    </script>
+  </head>
+  <body><slot /></body>
+</html>

@@ -1,40 +1,101 @@
-# khatmine.app
+# Khatmine
 
-Repository ini berisi dua bagian utama:
+Current development version `0.0.8-alpha` (not a production release). See [VERSION](VERSION), [Version policy](docs/architecture/VERSIONING.md), and [CHANGELOG](CHANGELOG.md). 
 
-- [khatmine/](khatmine/) = aplikasi utama Khatmine, sebuah web app untuk menyusun jadwal khatam Al-Qur'an.
-- [khatmine-automation/](khatmine-automation/) = tool/template automation untuk rendering konten visual berbasis HTML dan Puppeteer.
+> Agent instructions: [AGENTS.md](AGENTS.md). Security review tooling: [tools/plugins/security-guidance](tools/plugins/security-guidance/README.md). Current technical stack and package ownership: [docs/architecture/STACK_AND_BOUNDARIES.md](docs/architecture/STACK_AND_BOUNDARIES.md).
 
-README ini hanya memberi gambaran besar. Masing-masing folder punya README sendiri yang menjelaskan isi, alur kerja, dan detail teknis yang lebih lengkap.
 
-## Struktur Tingkat Atas
+Khatmine is a Quran reading and daily khatam planning product built as a Bun workspace monorepo. Architecture V3 separates the public website, the interactive product, and the API as independently deployable applications.
+
+**Status:** Architecture V3 source split bootstrapped on branch `can`. **DNS and production traffic have not been switched.** This is not a full app release or evidence that all audit gates passed.
+
+## Runtime structure
 
 ```text
-.
-|-- khatmine/                # Aplikasi utama
-`-- khatmine-automation/     # Renderer dan template automation
+apps/
+  site/           Astro static marketing site, root domain
+  client/         Preact + Vite + Capacitor, app subdomain and native shell
+  api/            Bun HTTP API, private PostgreSQL backend
+packages/
+  domain/         Khatam, Quran and prayer logic
+  contracts/      Shared API and sync definitions
+  platform/       Native/web capability interfaces
+data/
+  github/         Intended gitlink source hierarchy and metadata
+  scraping/       Research quarantine with no release authorization
+deploy/           Current deployment plus staged two-host templates
+docs/             Architecture, security and operations decisions
 ```
 
-## Ringkasan Tiap Folder
+The existing `khatmine/` React/Vite/Apps Script application, `khatmine-data/` gitlinks, `khatmine-datascrapping/` research, `khatmine-automation/` renderer, and `proto/` HTML references remain in their original locations. None were deleted or bulk moved.
 
-### khatmine/
+## Domain ownership
 
-Aplikasi utama berbasis React + Vite untuk planner khatam. Di dalamnya ada komponen UI, context auth, data profil baca, utilitas kalender Hijriah, service API, dan konfigurasi deploy.
+| Public hostname | Workspace | Purpose |
+| --- | --- | --- |
+| `domain.com` | `apps/site` | Fast public marketing pages, indexing and SEO |
+| `app.domain.com` | `apps/client` | Authenticated/guest product, Quran reader, progress, Salat |
+| Private loopback | `apps/api` | `/api/*` via app's same-origin web proxy |
 
-Lihat detail di [khatmine/README.md](khatmine/README.md).
+Hostname strings are **examples**, not configured live domains.
 
-### khatmine-automation/
+## Quickstart
 
-Tool pendukung untuk membuat rendering template gambar/quote secara otomatis menggunakan HTML/CSS dan Puppeteer. Folder ini juga memuat versi template berbeda, script render, dan output hasil generasi.
+Prerequisite: Bun 1.4+ and Node 20+.
 
-Lihat detail di [khatmine-automation/README.md](khatmine-automation/README.md).
+```sh
+bun install
+bun run dev:site        # Astro on :4322
+bun run dev:client      # Vite on :4321, in separate terminal
+bun run dev:api         # Bun API on :4000, in separate terminal
+```
 
-## Dokumen Rinci
+Build for separate deployment:
 
-- [khatmine/DEPLOY-CHECKLIST.md](khatmine/DEPLOY-CHECKLIST.md)
-- [khatmine-automation/README-v2.md](khatmine-automation/README-v2.md)
-- [khatmine-automation/SETUP.md](khatmine-automation/SETUP.md)
+```sh
+bun run build:site
+bun run build:client
+bun run start:site      # serves apps/site/dist on 127.0.0.1:4322
+bun run start           # serves apps/client/dist on :4321; API proxy to :4000
+```
 
-## Catatan
+Run existing verification suites:
 
-Target repo publik yang dimaksud adalah `khatmine.app`. Setelah README ini beres dan sudah dicek, baru lanjut ke proses push.
+```sh
+bun run typecheck
+bun run test:domain
+bun run test:api
+bun run check:data-boundary
+bun run cap:sync
+```
+
+`PUBLIC_SITE_URL` and `PUBLIC_APP_URL` configure the Astro site. Use actual HTTPS hostnames before production. Firebase and API server variables are managed separately. Do not put secrets in `PUBLIC_*` or `VITE_*` variables.
+
+## Documentation and security
+
+- [Canonical agent contract](AGENTS.md)
+- [Developer tools registry](tools/README.md)
+- [Feature and routing map](docs/architecture/CLIENT_FEATURE_MAP.md)
+- [Kitab and Mushaf HTML parity checklist](docs/qa/READER_REFERENCE_PARITY.md)
+- [Security validation checklist](docs/security/SECURITY_REVIEW_WORKFLOW.md)
+
+- [Architecture boundary and rollout status](docs/architecture/README.md)
+- [Two-host deployment and rollback](docs/operations/DEPLOY_TWO_HOSTS.md)
+- [Security process and plugin caveats](docs/security/README.md)
+- [Data provenance, license, and quarantine](data/README.md)
+- [Public site owner instructions](apps/site/README.md)
+- [Full change history](CHANGELOG.md)
+
+Claude Code [security-guidance](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) uses rules from `.claude/claude-security-guidance.md` after independent plugin installation. This is not a substitute for CI or security testing.
+
+The previous root README architecture (one client only) is superseded by this bootstrapped two-frontend design. Existing app APIs and production routing have not been silently changed.
+
+## Current Kitab/Mushaf routes
+
+- `/kitab`: Kitab library and booklists, with the application navbar.
+- `/quran`: immersive Mushaf, independent floating header and reader controls; application navbar intentionally absent.
+- `/reader`: legacy URL redirect to `/quran`.
+
+Light and Dark appearance are shared with Khatmine's existing automatic Dhuha/Maghrib preference; no additional cream paper option exists. The reference UI's Arabic verse medallions are SVG (no emoji icons). See `docs/qa/READER_REFERENCE_PARITY.md`.
+
+<!-- github-mcp test: author check -->

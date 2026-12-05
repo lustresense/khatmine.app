@@ -1,0 +1,13 @@
+{
+  "name": "@khatmine/platform",
+  "version": "0.0.8-alpha",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@khatmine/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "khatmine",
+  "version": "0.0.8-alpha",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "bun run scripts/serve-web.ts",
+    "start:site": "bun run scripts/serve-site.ts",
+    "dev:site": "bun --filter @khatmine/site dev",
+    "dev:client": "npm --prefix apps/client run dev",
+    "dev:api": "bun --filter @khatmine/api dev",
+    "build:site": "bun --filter @khatmine/site build",
+    "build:client": "npm --prefix apps/client run build",
+    "build:all": "bun run build:site && bun run build:client",
+    "cap:sync": "npm --prefix apps/client run cap:sync",
+    "test:api": "bun --filter @khatmine/api test",
+    "test:domain": "bun test packages/domain",
+    "check:data-boundary": "bun run scripts/check-data-boundary.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "version:check": "bun scripts/version.ts --check",
+    "version:bump": "bun scripts/version.ts --bump",
+    "check:mushaf-ui": "bun scripts/check-mushaf-ui.ts"
+  }
+}

@@ -1,0 +1,260 @@
+/* Quick Settings Drawer (v7.2 Native App Style - Pinned to Right) */
+
+.quick-settings-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100 !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  backdrop-filter: blur(4px) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: stretch !important;
+  animation: qsFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes qsFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.quick-settings-panel {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  width: min(360px, 86vw) !important;
+  max-width: 86vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background: var(--bg-panel) !important;
+  box-shadow: -8px 0 36px rgba(0, 0, 0, 0.32) !important;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  border-left: 1px solid var(--border) !important;
+  animation: qsSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes qsSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.quick-settings-header {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quick-settings-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+.quick-settings-profile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  background: var(--glass-2) !important;
+  border-radius: 16px !important;
+  margin-bottom: 20px !important;
+  border: 1px solid var(--border) !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  color: inherit !important;
+}
+
+.quick-settings-profile:hover {
+  background: var(--accent-soft) !important;
+}
+
+.quick-settings-profile .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.quick-settings-profile .profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quick-settings-profile strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.quick-settings-profile small {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.quick-settings-section {
+  margin-bottom: 22px;
+}
+
+.quick-settings-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--text);
+}
+
+.quick-settings-section .segmented {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 4px;
+  border: none !important;
+  box-sizing: border-box;
+}
+
+.quick-settings-section .segmented button {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 6px;
+  border: none !important;
+  background: transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.quick-settings-section .segmented button[aria-pressed="true"],
+.quick-settings-section .segmented button.active {
+  background: var(--bg-panel) !important;
+  color: var(--accent-text) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.quick-settings-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  border: none !important;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background .2s ease;
+}
+
+.quick-settings-switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.quick-settings-switch[aria-checked="true"] {
+  background: var(--accent);
+}
+
+.quick-settings-switch[aria-checked="true"] span {
+  transform: translateX(20px);
+}
+
+.quick-settings-note {
+  font-size: 11px;
+  color: var(--text-3);
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+
+/* Footer & Support Button (Item 8) */
+.quick-settings-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.quick-settings-footer .support-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 48px !important;
+  padding: 12px 18px !important;
+  border: 1px solid var(--accent, #3E7A47) !important;
+  border-radius: 999px !important;
+  background: rgba(181, 213, 138, 0.12) !important;
+  color: var(--text, #1E2B22) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease !important;
+}
+
+.quick-settings-footer .support-btn:hover,
+.quick-settings-footer .support-btn:focus,
+.quick-settings-footer .support-btn:active,
+.quick-settings-footer .support-btn:visited {
+  background: rgba(181, 213, 138, 0.22) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-2, #8FBF7E) !important;
+  text-decoration: none !important;
+}
+
+.quick-settings-footer .support-btn:active {
+  transform: scale(0.98);
+}
+
+.quick-settings-footer .btn-more {
+  width: 100% !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: var(--ink) !important;
+  color: var(--ink-on) !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 12px 18px !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  transition: transform 0.1s ease !important;
+}
+
+.quick-settings-footer .btn-more:active {
+  transform: scale(0.98);
+}

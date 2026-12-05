@@ -1,0 +1,6 @@
+[submodule "khatmine-data/quran-json"]
+    path = khatmine-data/quran-json
+    url = https://github.com/risan/quran-json.git
+[submodule "khatmine-data/adhan-js"]
+    path = khatmine-data/adhan-js
+    url = https://github.com/batoulapps/adhan-js.git

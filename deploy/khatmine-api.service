@@ -1,0 +1,38 @@
+[Unit]
+Description=Khatmine Canonical Backend API (Bun)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=khatmine
+Group=khatmine
+WorkingDirectory=/var/www/khatmine/apps/api
+ExecStart=/home/khatmine/.bun/bin/bun src/index.ts
+Restart=always
+RestartSec=5
+
+# Environment
+Environment=NODE_ENV=production
+Environment=PORT=3000
+EnvironmentFile=-/etc/khatmine/api.env
+
+# Hardening / Sandboxing
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictRealtime=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryDenyWriteExecute=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=khatmine-api
+
+[Install]
+WantedBy=multi-user.target

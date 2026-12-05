@@ -1,0 +1,26 @@
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  background: var(--bg-app);
+  color: var(--mark-a);
+  will-change: transform;
+}
+
+.overlay svg {
+  width: min(44vw, 220px);
+  max-width: 220px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}

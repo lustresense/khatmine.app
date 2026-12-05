@@ -1,0 +1,25 @@
+---
+import '../styles/site.css';
+const { title = 'Khatmine | Khatam yang Berlanjut', description = 'Baca Al-Qur’an dan bangun kebiasaan khatam yang konsisten bersama Khatmine.' } = Astro.props;
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://domain.com';
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f2e8" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body><slot /></body>
+</html>
