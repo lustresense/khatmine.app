@@ -20,14 +20,15 @@ packages/
   domain/         Khatam, Quran and prayer logic
   contracts/      Shared API and sync definitions
   platform/       Native/web capability interfaces
+automation/       Standalone Puppeteer poster/template renderer
 data/
-  github/         Intended gitlink source hierarchy and metadata
-  scraping/       Research quarantine with no release authorization
+  github/         Git-linked Quran and Adhan submodules
+  scraping/       Quarantine manifest (research archived outside repo)
 deploy/           Current deployment plus staged two-host templates
 docs/             Architecture, security and operations decisions
 ```
 
-The existing `khatmine/` React/Vite/Apps Script application, `khatmine-data/` gitlinks, `khatmine-datascrapping/` research, `khatmine-automation/` renderer, and `proto/` HTML references remain in their original locations. None were deleted or bulk moved.
+Legacy directories (`khatmine/`, `khatmine-data/`, `khatmine-datascrapping/`, `khatmine-automation/`, `proto/`) have been migrated to this clean V3 layout or archived outside the active repository.
 
 ## Domain ownership
 

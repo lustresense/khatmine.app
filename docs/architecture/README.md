@@ -12,18 +12,14 @@ khatmine.app/
 │   ├── domain/
 │   ├── contracts/
 │   └── platform/
+├── automation/     Puppeteer poster/template renderer (moved from khatmine-automation/)
 ├── data/
-│   ├── github/     upstream manifest, paths NOT YET moved
-│   └── scraping/   quarantine manifest, assets NOT YET moved
+│   ├── github/     quran-json & adhan-js submodules (moved from khatmine-data/)
+│   └── scraping/   quarantine manifest (research archived outside repo)
 ├── .claude/        project security review policy
 ├── .github/        CI validation
 ├── deploy/         live legacy config + staged two-host example
-├── scripts/
-├── khatmine/       old React + Vite 5 + Apps Script app, still preserved
-├── khatmine-data/  existing external gitlinks, still preserved
-├── khatmine-datascrapping/ large research data, still preserved
-├── khatmine-automation/ legacy template renderer, still preserved
-└── proto/          old HTML references, still preserved
+└── scripts/
 ```
 
 ### Runtime ownership

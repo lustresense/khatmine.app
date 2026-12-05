@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import kemenag from "../../../../khatmine-data/quran-json/data/kemenag/quran.json";
+import kemenag from "../../../../data/github/quran-json/data/kemenag/quran.json";
 import { CHAPTERS, TOTAL_PAGES, getChapterVerses, getPageVerses, formatAyahMarker } from "./loader";
 
 test("chapter and page readers preserve every Kemenag waqf sign and ayah marker", () => {
