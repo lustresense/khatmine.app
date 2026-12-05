@@ -1,6 +1,6 @@
 # Prototype Changelog
 
-All notable versions of the standalone `file://`-ready HTML prototypes under `prototype/` are documented in this file. Format follows newest-first chronological order, starting at `v0.0.1`.
+All notable versions of the standalone `file://`-ready HTML prototypes under `prototypes/` are documented in this file. Format follows newest-first chronological order, starting at `v0.0.1`.
 
 See [`README.md`](./README.md) for the latest version pointer, version overview table, and bumping rules.
 
@@ -12,7 +12,7 @@ See [`README.md`](./README.md) for the latest version pointer, version overview 
 **Generator:** `scripts/build-html-mpa.ts`
 
 ### Added
-- Created versioned multi-page HTML folder `prototype/v0.0.1/` runnable directly by opening `index.html` via `file://` (classic IIFE `<script defer>` bundles, zero `type="module"`, zero local server required).
+- Created versioned multi-page HTML folder `prototypes/v0.0.1/` runnable directly by opening `index.html` via `file://` (classic IIFE `<script defer>` bundles, zero `type="module"`, zero local server required).
 - Added 11 interlinked HTML route files:
   - `index.html` (redirects to `./dashboard.html`)
   - `dashboard.html`, `schedule.html`, `kitab.html`, `quran.html`, `prayer.html`, `account.html`

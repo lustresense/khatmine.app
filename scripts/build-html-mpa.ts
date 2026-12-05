@@ -18,7 +18,7 @@ function resolveTargetVersion(): string {
     }
     return v;
   }
-  const protoDir = resolve(ROOT, "prototype");
+  const protoDir = resolve(ROOT, "prototypes");
   if (existsSync(protoDir)) {
     const versions = readdirSync(protoDir, { withFileTypes: true })
       .filter((d) => d.isDirectory() && /^v\d+\.\d+\.\d+$/.test(d.name))
@@ -33,7 +33,7 @@ function resolveTargetVersion(): string {
   return "v0.0.1";
 }
 const TARGET_VERSION = resolveTargetVersion();
-const OUT_DIR = resolve(ROOT, "prototype", TARGET_VERSION);
+const OUT_DIR = resolve(ROOT, "prototypes", TARGET_VERSION);
 const STAGING = "/tmp/khatmine-mpa-staging";
 
 const PAGES = [
