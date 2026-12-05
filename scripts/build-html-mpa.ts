@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "vite";
 import preact from "@preact/preset-vite";
@@ -9,7 +9,31 @@ const CLIENT_PUBLIC = resolve(ROOT, "apps/client/public");
 const DOMAIN_ENTRY = resolve(ROOT, "packages/domain/src/index.ts");
 const CHAPTERS_JSON = resolve(ROOT, "data/github/quran-json/data/tanzil/chapters.json");
 const QURAN_JSON = resolve(ROOT, "data/github/quran-json/data/kemenag/quran.json");
-const OUT_DIR = resolve(ROOT, "html");
+function resolveTargetVersion(): string {
+  const idx = process.argv.indexOf("--version");
+  if (idx >= 0 && process.argv[idx + 1]) {
+    const v = process.argv[idx + 1].trim();
+    if (!/^v\d+\.\d+\.\d+$/.test(v)) {
+      throw new Error(`Invalid --version "${v}"; expected vMAJOR.MINOR.PATCH`);
+    }
+    return v;
+  }
+  const protoDir = resolve(ROOT, "prototype");
+  if (existsSync(protoDir)) {
+    const versions = readdirSync(protoDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && /^v\d+\.\d+\.\d+$/.test(d.name))
+      .map((d) => d.name)
+      .sort((a, b) => {
+        const pa = a.slice(1).split(".").map(Number);
+        const pb = b.slice(1).split(".").map(Number);
+        return (pa[0] - pb[0]) || (pa[1] - pb[1]) || (pa[2] - pb[2]);
+      });
+    if (versions.length > 0) return versions[versions.length - 1];
+  }
+  return "v0.0.1";
+}
+const TARGET_VERSION = resolveTargetVersion();
+const OUT_DIR = resolve(ROOT, "prototype", TARGET_VERSION);
 const STAGING = "/tmp/khatmine-mpa-staging";
 
 const PAGES = [

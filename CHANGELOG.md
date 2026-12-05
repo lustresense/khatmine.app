@@ -10,7 +10,7 @@
 - Migrated Git submodules from `khatmine-data/quran-json` and `khatmine-data/adhan-js` to `data/github/quran-json` and `data/github/adhan-js`, updating `.gitmodules`, `packages/domain/src/quran/loader.ts`, `packages/domain/src/quran/waqf.test.ts`, and `data/` metadata.
 - Removed legacy/clutter directories and unused UI transition files (`khatmine/`, `khatmine-datascrapping/`, `proto/`, root `debug*.ts`, `plan.md`, `KHATMINE-*.md`, `README-upstream-main.md`, unused Next/Astro route shells in `apps/client/src/`) after archiving them to `/home/user_06/projects/backups/khatmine-legacy-20261205/`.
 - Refreshed root `bun.lock`, `README.md`, and `docs/architecture/README.md`. Left `apps/api/` untouched (zero diff).
-- Added `file://`-ready multi-page HTML folder `html/` generated via `scripts/build-html-mpa.ts` (classic IIFE `<script defer>` per route + shared `assets/quran-data.js` and `./fonts/`, zero server required).
+- Added versioned `file://`-ready multi-page HTML prototypes under `prototype/` (`prototype/README.md`, `prototype/CHANGELOG.md`, `prototype/v0.0.1/`) generated via `scripts/build-html-mpa.ts`.
 
 ### Immersive Mushaf Reader Navigation (2026-11-15)
 
