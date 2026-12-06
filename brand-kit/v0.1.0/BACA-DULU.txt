@@ -1,0 +1,19 @@
+KHATMINE BRAND KIT v2  (Soft Glass Green)
+=========================================
+
+BARU di v2
+  BRAND-GUIDE.md          Aturan brand lengkap (logo, maskot, warna, tipografi, anti-stroke, shadow, CTA).
+  tokens/tokens.css       Satu sumber kebenaran: warna, shadow, radius, font. Terang + gelap.
+  fonts/                  Libre Baskerville + Inter, self-host (tanpa Google Fonts).
+  ui-kit/ui-kit.html      Komponen hidup: navbar, kalender, kartu, tombol, input, toggle. Ada toggle tema.
+  khatmine-landing.html   Landing yang sama (konten, ilustrasi, maskot, bahasa ID/EN) dengan sistem visual baru:
+                          tanpa border, kedalaman dari shadow, nav kaca melayang, jalur titik, CTA konsisten.
+
+TIDAK BERUBAH (sudah disetujui)
+  logo/  mascot-hijabi/  mascot-male/  png/ (logo, icon, maskot)  preview-sheet.*
+
+Cara buka: jalankan server statis di folder ini (mis. `python3 -m http.server`) lalu buka
+  /khatmine-landing.html  dan  /ui-kit/ui-kit.html
+(file:// juga jalan, tapi font dan token dimuat lewat path relatif, jangan dipindah-pindah foldernya.)
+
+Palet: ink #1E2B22, krem #F1F3DC, hijau #3E7A47, lime #BCE04C, aksen oranye #E8873A.

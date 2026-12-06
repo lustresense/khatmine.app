@@ -1,0 +1,157 @@
+/* ==========================================================================
+   KHATMINE TOKENS v2 — "Soft Glass Green"
+   Satu sumber kebenaran untuk landing, UI kit, dan app.
+   ATURAN INTI: tanpa stroke. Kedalaman = shadow berlapis (--sh-1, --sh-2). Hijau saja,
+   oranye (--spark) cuma aksen kecil. Detail lengkap: BRAND-GUIDE.md
+   ========================================================================== */
+:root {
+  --font-display:'Libre Baskerville','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --font-ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font:var(--font-display);
+  --r-s:14px; --r-m:20px; --r-l:28px; --r-xl:36px; --r-pill:999px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+
+  /* alias supaya spec app (02-VISUAL-STYLE.md) langsung nyambung */
+  --g-bg:var(--bg-app); --g-ink:var(--text); --g-ink-2:var(--text-2); --g-ink-3:var(--text-3);
+  --g-glass:var(--glass); --g-glass-strong:var(--glass-strong); --g-blur:var(--blur);
+  --g-accent:var(--accent); --g-accent-hi:var(--lime); --g-spark:var(--spark);
+
+  color-scheme: light;
+  --bg-app:#F1F3DC; --bg-panel:#FBFCF1; --frame:#F6F8E7;
+  --text:#1E2B22; --text-2:#3D5043; --text-3:#56695A;
+  --ink:#1E2B22; --ink-on:#F1F3DC;
+  --accent:#3E7A47; --accent-2:#5E9A5F; --accent-soft:#DDE8C4; --accent-ink:#FFFFFF; --accent-text:#2B6436;
+  --lime:#BCE04C; --lime-hi:#CDEB6A; --lime-ink:#14240F;
+  --spark:#E8873A;
+
+  /* tint surfaces: semua keluarga hijau, solid, TANPA border */
+  --t-cream:#F6F8E7; --t-sage:#DCE7C3; --t-mint:#CFE8D2; --t-lime:#E0F0A6; --t-moss:#B9D08A; --t-forest:#24402D;
+  --card:rgba(251,252,241,.80);
+
+  /* glass */
+  --glass:rgba(251,252,241,.62); --glass-2:rgba(247,250,234,.72); --glass-strong:rgba(251,252,241,.86);
+  --blur:blur(22px) saturate(150%); --blur-lg:blur(28px) saturate(160%);
+  --scrim:rgba(30,43,34,.38); --track:rgba(30,43,34,.10);
+
+  /* shadow = satu-satunya pembentuk kedalaman. Tinted hijau gelap, bukan hitam. */
+  --sh-ink:30,50,34;
+  --sh-1: 0 1px 2px rgba(30,50,34,.06), 0 6px 14px -4px rgba(30,50,34,.14), 0 18px 32px -14px rgba(30,50,34,.20),
+          inset 0 14px 18px -12px rgba(255,255,255,.60), inset 0 -12px 16px -12px rgba(30,50,34,.10);
+  --sh-2: 0 2px 4px rgba(30,50,34,.08), 0 12px 24px -6px rgba(30,50,34,.22), 0 32px 56px -20px rgba(30,50,34,.30),
+          inset 0 16px 20px -12px rgba(255,255,255,.70), inset 0 -14px 18px -12px rgba(30,50,34,.16);
+  --sh-in: inset 0 6px 10px -6px rgba(30,50,34,.20), inset 0 -4px 8px -6px rgba(255,255,255,.7);
+  --sh-lime: 0 10px 20px -6px rgba(150,190,40,.55), 0 2px 4px rgba(30,50,34,.10),
+             inset 0 12px 14px -10px rgba(255,255,255,.75), inset 0 -10px 12px -10px rgba(90,130,20,.35);
+  --sh-spark: 0 10px 20px -6px rgba(232,135,58,.55), 0 2px 4px rgba(30,50,34,.10),
+              inset 0 12px 14px -10px rgba(255,255,255,.45), inset 0 -10px 12px -10px rgba(150,70,10,.30);
+  --sh-ink-btn: 0 10px 20px -8px rgba(30,50,34,.50), 0 2px 4px rgba(30,50,34,.18),
+                inset 0 12px 14px -10px rgba(255,255,255,.28), inset 0 -10px 12px -10px rgba(0,0,0,.38);
+  --btn-ink-bg: linear-gradient(180deg,#2C4033 0%,#1E2B22 100%);
+
+  /* dark surfaces (panel forest, banner) */
+  --panel-dark:#24402D; --pd-text:#F1F3DC; --pd-t2:#C9D6B3; --pd-accent:#B9D98E;
+  --banner:#1E2B22; --banner-text:#F1F3DC;
+  --pill-mark-a:#BFDD96; --pill-mark-b:#8FBF7E;
+  --mark-a:var(--accent); --mark-b:var(--accent-2);
+
+  /* ilustrasi */
+  --il-base:#4B8A50; --il-base2:#54925A; --il-mid:#8BAE5F; --il-sand:#E2E4C3; --il-sand-in:#D0D3AB;
+  --il-dark:#25331F; --il-cream:#F3F5DF; --il-tea:#7A5230; --il-fig:#E8873A; --il-done:rgba(30,43,34,.36);
+
+  --mesh:
+    radial-gradient(1000px 620px at 8% -120px, rgba(86,128,78,.50), transparent 66%),
+    radial-gradient(900px 560px at 100% -60px, rgba(139,174,95,.50), transparent 62%),
+    radial-gradient(900px 520px at 70% 640px, rgba(139,174,95,.20), transparent 60%),
+    radial-gradient(800px 600px at 0% 62%, rgba(172,196,128,.28), transparent 62%),
+    radial-gradient(900px 600px at 100% 100%, rgba(120,160,100,.25), transparent 60%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app:#0F1812; --bg-panel:#1B261F; --frame:#18231C;
+  --text:#EEF2DC; --text-2:#C3CDB4; --text-3:#A3B198;
+  --ink:#EEF2DC; --ink-on:#16211A;
+  --accent:#B5D58A; --accent-2:#8FBF7E; --accent-soft:#2E4333; --accent-ink:#14200F; --accent-text:#B5D58A;
+  --lime:#C6F04E; --lime-hi:#D6F77A; --lime-ink:#14240F;
+  --spark:#F2A766;
+
+  --t-cream:#22342A; --t-sage:#2A4033; --t-mint:#27443A; --t-lime:#3A5233; --t-moss:#3C5A3A; --t-forest:#17261D;
+  --card:rgba(34,52,42,.72);
+
+  --glass:rgba(32,48,38,.56); --glass-2:rgba(34,47,39,.58); --glass-strong:rgba(28,42,33,.82);
+  --scrim:rgba(6,10,8,.62); --track:rgba(238,242,220,.14);
+
+  --sh-ink:0,0,0;
+  --sh-1: 0 1px 2px rgba(0,0,0,.28), 0 8px 16px -6px rgba(0,0,0,.40), 0 20px 34px -16px rgba(0,0,0,.45),
+          inset 0 14px 18px -12px rgba(255,255,255,.08), inset 0 -12px 16px -12px rgba(0,0,0,.30);
+  --sh-2: 0 2px 4px rgba(0,0,0,.30), 0 14px 26px -8px rgba(0,0,0,.50), 0 34px 58px -22px rgba(0,0,0,.55),
+          inset 0 16px 20px -12px rgba(255,255,255,.12), inset 0 -14px 18px -12px rgba(0,0,0,.34);
+  --sh-in: inset 0 6px 10px -6px rgba(0,0,0,.45), inset 0 -4px 8px -6px rgba(255,255,255,.05);
+  --sh-lime: 0 10px 22px -6px rgba(198,240,78,.28), 0 2px 4px rgba(0,0,0,.30),
+             inset 0 12px 14px -10px rgba(255,255,255,.55), inset 0 -10px 12px -10px rgba(90,130,20,.40);
+  --sh-spark: 0 10px 22px -6px rgba(242,167,102,.30), 0 2px 4px rgba(0,0,0,.30),
+              inset 0 12px 14px -10px rgba(255,255,255,.40), inset 0 -10px 12px -10px rgba(150,70,10,.34);
+  --sh-ink-btn: 0 10px 22px -8px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.30),
+                inset 0 12px 14px -10px rgba(255,255,255,.65), inset 0 -10px 12px -10px rgba(60,80,40,.30);
+  --btn-ink-bg: linear-gradient(180deg,#F6F8E7 0%,#E3E9CC 100%);
+
+  --panel-dark:#1A2B21; --pd-text:#EEF2DC; --pd-t2:#C3CDB4; --pd-accent:#B9D98E;
+  --banner:#0B120D; --banner-text:#EEF2DC;
+  --pill-mark-a:#3E7A47; --pill-mark-b:#5E9A5F;
+
+  --il-base:#2F4A38; --il-base2:#355340; --il-mid:#587B4B; --il-sand:#C9CDA5; --il-sand-in:#B3B88E;
+  --il-dark:#0F1712; --il-cream:#E3E8C8; --il-tea:#6B4A2C; --il-fig:#F2A766; --il-done:rgba(0,0,0,.34);
+
+  --mesh:
+    radial-gradient(1000px 620px at 8% -120px, rgba(88,123,75,.34), transparent 66%),
+    radial-gradient(900px 560px at 100% -60px, rgba(181,213,138,.10), transparent 62%),
+    radial-gradient(900px 520px at 70% 640px, rgba(88,123,75,.18), transparent 60%),
+    radial-gradient(800px 600px at 0% 62%, rgba(47,66,53,.50), transparent 62%),
+    radial-gradient(900px 600px at 100% 100%, rgba(88,123,75,.18), transparent 60%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg-app:#0F1812; --bg-panel:#1B261F; --frame:#18231C;
+  --text:#EEF2DC; --text-2:#C3CDB4; --text-3:#A3B198;
+  --ink:#EEF2DC; --ink-on:#16211A;
+  --accent:#B5D58A; --accent-2:#8FBF7E; --accent-soft:#2E4333; --accent-ink:#14200F; --accent-text:#B5D58A;
+  --lime:#C6F04E; --lime-hi:#D6F77A; --lime-ink:#14240F;
+  --spark:#F2A766;
+
+  --t-cream:#22342A; --t-sage:#2A4033; --t-mint:#27443A; --t-lime:#3A5233; --t-moss:#3C5A3A; --t-forest:#17261D;
+  --card:rgba(34,52,42,.72);
+
+  --glass:rgba(32,48,38,.56); --glass-2:rgba(34,47,39,.58); --glass-strong:rgba(28,42,33,.82);
+  --scrim:rgba(6,10,8,.62); --track:rgba(238,242,220,.14);
+
+  --sh-ink:0,0,0;
+  --sh-1: 0 1px 2px rgba(0,0,0,.28), 0 8px 16px -6px rgba(0,0,0,.40), 0 20px 34px -16px rgba(0,0,0,.45),
+          inset 0 14px 18px -12px rgba(255,255,255,.08), inset 0 -12px 16px -12px rgba(0,0,0,.30);
+  --sh-2: 0 2px 4px rgba(0,0,0,.30), 0 14px 26px -8px rgba(0,0,0,.50), 0 34px 58px -22px rgba(0,0,0,.55),
+          inset 0 16px 20px -12px rgba(255,255,255,.12), inset 0 -14px 18px -12px rgba(0,0,0,.34);
+  --sh-in: inset 0 6px 10px -6px rgba(0,0,0,.45), inset 0 -4px 8px -6px rgba(255,255,255,.05);
+  --sh-lime: 0 10px 22px -6px rgba(198,240,78,.28), 0 2px 4px rgba(0,0,0,.30),
+             inset 0 12px 14px -10px rgba(255,255,255,.55), inset 0 -10px 12px -10px rgba(90,130,20,.40);
+  --sh-spark: 0 10px 22px -6px rgba(242,167,102,.30), 0 2px 4px rgba(0,0,0,.30),
+              inset 0 12px 14px -10px rgba(255,255,255,.40), inset 0 -10px 12px -10px rgba(150,70,10,.34);
+  --sh-ink-btn: 0 10px 22px -8px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.30),
+                inset 0 12px 14px -10px rgba(255,255,255,.65), inset 0 -10px 12px -10px rgba(60,80,40,.30);
+  --btn-ink-bg: linear-gradient(180deg,#F6F8E7 0%,#E3E9CC 100%);
+
+  --panel-dark:#1A2B21; --pd-text:#EEF2DC; --pd-t2:#C3CDB4; --pd-accent:#B9D98E;
+  --banner:#0B120D; --banner-text:#EEF2DC;
+  --pill-mark-a:#3E7A47; --pill-mark-b:#5E9A5F;
+
+  --il-base:#2F4A38; --il-base2:#355340; --il-mid:#587B4B; --il-sand:#C9CDA5; --il-sand-in:#B3B88E;
+  --il-dark:#0F1712; --il-cream:#E3E8C8; --il-tea:#6B4A2C; --il-fig:#F2A766; --il-done:rgba(0,0,0,.34);
+
+  --mesh:
+    radial-gradient(1000px 620px at 8% -120px, rgba(88,123,75,.34), transparent 66%),
+    radial-gradient(900px 560px at 100% -60px, rgba(181,213,138,.10), transparent 62%),
+    radial-gradient(900px 520px at 70% 640px, rgba(88,123,75,.18), transparent 60%),
+    radial-gradient(800px 600px at 0% 62%, rgba(47,66,53,.50), transparent 62%),
+    radial-gradient(900px 600px at 100% 100%, rgba(88,123,75,.18), transparent 60%);
+  }
+}
