@@ -1,0 +1,19 @@
+KHATMINE BRAND KIT
+==================
+
+logo/            Logo "خاتم" + senyum (SVG). Hasil rapihin dari logo yang dikirim:
+                 dari raster di-trace jadi vector, tepi dihaluskan, tiga titik dibuat
+                 simetris, senyum dibuat bulan sabit presisi (layer terpisah: logo-huruf,
+                 logo-titik, logo-senyum). Varian: warna (terang/gelap), hijau, 1 warna,
+                 dan icon (gelap/krem/hijau).
+mascot-hijabi/   Maskot cewek berhijab. File lengkap + parts/ (1 file per layer, kanvas
+                 sama 300x360 jadi bisa ditumpuk lagi).
+mascot-male/     Maskot cowok (peci + jenggot tipis), struktur sama.
+png/             Ekspor PNG transparan (maskot 1440px tinggi, logo 1600px lebar, icon 1024px)
+                 + preview-sheet.png
+preview-sheet.svg  Ringkasan semua aset.
+khatmine-landing.html  Landing page terbaru (menu garis tiga di semua layar, logo baru,
+                 dua maskot di footer).
+
+Palet: ink #1E2B22, krem #F1F3DC, hijau #3E7A47, aksen oranye #E8873A.
+Logo di sampul mushaf kedua maskot memakai file logo yang sama.

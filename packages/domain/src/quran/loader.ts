@@ -1,6 +1,6 @@
 import type { ChapterMeta, AyahItem } from "./types.ts";
-import chaptersData from "../../../../khatmine-data/quran-json/data/tanzil/chapters.json";
-import kemenagData from "../../../../khatmine-data/quran-json/data/kemenag/quran.json";
+import chaptersData from "../../../../data/github/quran-json/data/tanzil/chapters.json";
+import kemenagData from "../../../../data/github/quran-json/data/kemenag/quran.json";
 import pageMapData from "./page_map.json";
 
 export const TOTAL_PAGES = 604;

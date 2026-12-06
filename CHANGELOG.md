@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### V3 Clean Architecture Consolidation (2026-12-05)
+
+#### Changed
+- Added non-visual DoD security, architecture, supply-chain, and reliability audit report at `docs/security/security-critics.md`.
+- Migrated `khatmine-automation/` into `automation/` (`templates/` for HTML/SVG templates, `.gitignore` excluding `node_modules/` and `outputs/`), removing 2,843 tracked `node_modules` files from Git.
+- Migrated Git submodules from `khatmine-data/quran-json` and `khatmine-data/adhan-js` to `data/github/quran-json` and `data/github/adhan-js`, updating `.gitmodules`, `packages/domain/src/quran/loader.ts`, `packages/domain/src/quran/waqf.test.ts`, and `data/` metadata.
+- Removed legacy/clutter directories and unused UI transition files (`khatmine/`, `khatmine-datascrapping/`, `proto/`, root `debug*.ts`, `plan.md`, `KHATMINE-*.md`, `README-upstream-main.md`, unused Next/Astro route shells in `apps/client/src/`) after archiving them to `/home/user_06/projects/backups/khatmine-legacy-20261205/`.
+- Refreshed root `bun.lock`, `README.md`, and `docs/architecture/README.md`. Left `apps/api/` untouched (zero diff).
+- Added versioned `file://`-ready multi-page HTML prototypes under `prototypes/` (`prototypes/README.md`, `prototypes/CHANGELOG.md`, `prototypes/v0.0.1/`) generated via `scripts/build-html-mpa.ts`.
+
 ### Immersive Mushaf Reader Navigation (2026-11-15)
 
 #### Changed

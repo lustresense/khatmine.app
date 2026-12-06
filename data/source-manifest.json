@@ -1,40 +1,40 @@
 {
   "version": 1,
-  "notice": "Inventory is provisional. No scraping assets have release approval.",
+  "notice": "Inventory updated after V3 clean migration. Scraping research archived outside repository; no scraping assets have release approval.",
   "sources": [
     {
       "id": "quran-json",
-      "currentPath": "khatmine-data/quran-json",
+      "currentPath": "data/github/quran-json",
       "targetPath": "data/github/quran-json",
       "kind": "gitlink",
-      "status": "existing-path-maintained",
+      "status": "migrated-to-data-github",
       "releaseApproved": false,
-      "verification": "upstream-commit-verified-submodule-checkout-unverified"
+      "verification": "upstream-commit-verified-submodule-checkout-verified"
     },
     {
       "id": "adhan-js",
-      "currentPath": "khatmine-data/adhan-js",
+      "currentPath": "data/github/adhan-js",
       "targetPath": "data/github/adhan-js",
       "kind": "gitlink",
-      "status": "existing-path-maintained",
+      "status": "migrated-to-data-github",
       "releaseApproved": false,
-      "verification": "upstream-commit-verified-submodule-checkout-unverified"
+      "verification": "upstream-commit-verified-submodule-checkout-verified"
     },
     {
       "id": "mushafmakkah-research",
-      "currentPath": "khatmine-datascrapping/mushaf",
+      "currentPath": "archived-outside-repo",
       "targetPath": "data/scraping/mushafmakkah",
       "kind": "scraped-research",
-      "status": "quarantined-in-place",
+      "status": "archived-outside-repo",
       "releaseApproved": false,
       "verification": "rights-pending"
     },
     {
       "id": "azkar-research",
-      "currentPath": "khatmine-datascrapping/azkar",
+      "currentPath": "archived-outside-repo",
       "targetPath": "data/scraping/azkar",
       "kind": "scraped-research",
-      "status": "quarantined-in-place",
+      "status": "archived-outside-repo",
       "releaseApproved": false,
       "verification": "rights-pending"
     }
